@@ -72,4 +72,4 @@ We have multiple roommates and sometimes it is difficult to keep track of what b
 
 ---
 ### Navigation Diagram
-![Diagram] diagram/NavigationDiagram.jpg
+![Diagram] (diagram/NavigationDiagram.jpg)
