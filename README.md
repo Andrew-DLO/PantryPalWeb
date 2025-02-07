@@ -71,5 +71,3 @@ We have multiple roommates and sometimes it is difficult to keep track of what b
     - Removes items from the list when inventory is replenished above the threshold.
 
 ---
-### Navigation Diagram
-![Diagram] (../diagram/NavigationDiagram.jpg)
