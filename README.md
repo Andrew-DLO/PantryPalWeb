@@ -77,3 +77,6 @@ We have multiple roommates and sometimes it is difficult to keep track of what b
 ### UML Diagram
 <img src="UML Diagram.jpg" alt="UML Diagram" width="500">
 
+### Screen Layout
+
+
