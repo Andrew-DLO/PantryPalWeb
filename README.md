@@ -79,26 +79,26 @@ We have multiple roommates and sometimes it is difficult to keep track of what b
 
 ---
 
-### Screen Layout
-## Screen 1: Home Screen
+## Screen Layout
+### Screen 1: Home Screen
 - Greeting: “Welcome to Pantry Pal”
 - Under greeting, a question for user input: “Which Screen would you like to access: 1 - Recipes, 2 - View Inventory, 3 - View Grocery List?”
 - Once  user has entered the number of the screen they'd like to access, they will switch to that specific screen
-## Screen 2: Recipe Screen
+### Screen 2: Recipe Screen
 - Screen to be able to add, edit, or delete a recipe
 - The recipe will be composed of ingredients/items in the inventory
 - If an ingredient not available in our inventory list,the  ingredient will be added to the grocery list to be purchased
 - If all the ingredients are available, we can cook the recipe, which will subtract the quantity of the ingredient that is available in the inventory list
 - Notification at the top of the screen to indicate the item is expiring soon
 - Option to go back to main menu/different screen
-## Screen 3: Inventory Screen
+### Screen 3: Inventory Screen
 - A list of ingredients currently in the inventory
 - Each ingredient shows its quantity, category, and expiration date
 - Allows viewing of ingredients by category
 - Options to add, edit, and delete inventory ingredients
 - Option to view grocery list
 - Options to go back to the main menu/different screen
-## Screen 4: Grocery List Screen
+### Screen 4: Grocery List Screen
 - Options to add/delete ingredients from grocery list
 - Option to edit ingredients from grocery list
 - Option to check off that item and add that item to inventory list; will automatically remove from grocery list
