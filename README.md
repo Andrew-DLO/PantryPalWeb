@@ -97,7 +97,6 @@ We have multiple roommates and sometimes it is difficult to keep track of what b
 - Allows viewing of ingredients by category
 - Options to add, edit, and delete inventory ingredients
 - Option to view grocery list
-- Options to go back to the main menu/different screen
 ### Screen 4: Grocery List Screen
 - Options to add/delete ingredients from grocery list
 - Option to edit ingredients from grocery list
