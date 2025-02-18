@@ -104,7 +104,7 @@ We have multiple roommates and sometimes it is difficult to keep track of what b
 - Options to add, edit, and delete inventory ingredients
 - Option to view grocery list
 
-<img src="InventoryScreen.png" alt="InventoryScreen" width="500">
+<img src="diagrams/InventoryScreen.png" alt="InventoryScreen" width="500">
 
 ### Screen 4: Grocery List Screen
 - Options to add/delete ingredients from grocery list
