@@ -72,10 +72,10 @@ We have multiple roommates and sometimes it is difficult to keep track of what b
 
 ---
 ### Navigation Diagram
-<img src="Navigation Diagram.jpg" alt="Nav Diagram" width="500">
+<img src="diagrams/Navigation Diagram.jpg" alt="Nav Diagram" width="500">
 
 ### UML Diagram
-<img src="UML Diagram.jpg" alt="UML Diagram" width="500">
+<img src="diagrams/UML Diagram.jpg" alt="UML Diagram" width="500">
 
 ---
 
@@ -85,7 +85,7 @@ We have multiple roommates and sometimes it is difficult to keep track of what b
 - Under greeting, a question for user input: “Which Screen would you like to access: 1 - Recipes, 2 - View Inventory, 3 - View Grocery List?”
 - Once  user has entered the number of the screen they'd like to access, they will switch to that specific screen
   
-<img src="HomeScreen.png" alt="HomeScreen" width="500">
+<img src="diagrams/HomeScreen.png" alt="HomeScreen" width="500">
 
 ### Screen 2: Recipe Screen
 - Screen to be able to add, edit, or delete a recipe
@@ -95,7 +95,7 @@ We have multiple roommates and sometimes it is difficult to keep track of what b
 - Notification at the top of the screen to indicate the item is expiring soon
 - Option to go back to main menu/different screen
 
-<img src="RecipeScreen.png" alt="RecipeScreen" width="500">
+<img src="diagrams/RecipeScreen.png" alt="RecipeScreen" width="500">
 
 ### Screen 3: Inventory Screen
 - A list of ingredients currently in the inventory
@@ -112,4 +112,4 @@ We have multiple roommates and sometimes it is difficult to keep track of what b
 - Option to check off that item and add that item to inventory list; will automatically remove from grocery list
 - Option to go back to menu/different screen
 
-<img src="GroceryList.png" alt="GroceryList" width="500">
+<img src="diagrams/GroceryList.png" alt="GroceryList" width="500">
