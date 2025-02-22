@@ -31,13 +31,6 @@ namespace grocerylist {
 int mainMenu() {
     int choice = 0;
 
-    cout << "\n===== Welcome to Pantry Pal! =====" << endl;
-    cout << "This program is meant to help:" << endl;
-    cout << "- Manage a household kitchen inventory," << endl;
-    cout << "- Assisting with recipe preparation by creating, editing, and checking current inventory," << endl;
-    cout << "- And simplifying grocery shopping for items that are needed to make recipes" << endl;
-    cout << "\nPlease select from the following options:\n";
-
     while (choice != 4) {
         cout << "\n===== Pantry Pal Main Menu =====" << endl;
         cout << "1. Inventory" << endl;
