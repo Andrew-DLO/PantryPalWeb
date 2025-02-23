@@ -1,4 +1,4 @@
-#include "../include/Ingredient.h"
+#include "../header/Ingredient.h"
 using namespace std;
 
 bool Ingredient::isExpired() const {
