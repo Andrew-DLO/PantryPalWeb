@@ -1,23 +1,38 @@
 cmake_minimum_required(VERSION 3.2)
-project(unit-test-exercise)
+project(IngredientClass)
 
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/bin")
-set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/lib")
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/lib")
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++1y")
+# Set output directories
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/bin)
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/lib)
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/lib)
 
-add_subdirectory(${CMAKE_SOURCE_DIR}/googletest)
+# Locate GoogleTest
+add_subdirectory(${CMAKE_SOURCE_DIR}/tests/googletest) 
 
-include_directories(${CMAKE_SOURCE_DIR}/include)
-include_directories(${CMAKE_SOURCE_DIR}/googletest/include)
-include_directories(${CMAKE_SOURCE_DIR}/googletest/googlemock/include)
+# Include necessary directories
+include_directories(${CMAKE_SOURCE_DIR}/header)
+include_directories(${CMAKE_SOURCE_DIR}/test/googletest/googletest/include)
+include_directories(${CMAKE_SOURCE_DIR}/test/googletest/googlemock/include)
 
-# Define TESTING when compiling tests
-add_executable(runTests tests/test.cpp src/mainMenu.cpp src/main.cpp)
-target_compile_definitions(runTests PRIVATE TESTING)
+# Add the main library
+add_library(IngredientLib src/Ingredient.cpp)
 
-target_link_libraries(runTests gtest gmock pthread)
+# Add test executable
+add_executable(runTests tests/ingredientClassTest.cpp)
+add_executable(runMainFunctionTests tests/test.cpp src/mainMenu.cpp src/main.cpp)
+
+# Link test executable with IngredientLib, GoogleTest, and GoogleMock
+target_link_libraries(runTests IngredientLib gtest gtest_main gmock gmock_main pthread)
+
+# Enable testing framework
+enable_testing()
+
+# Register the test executable with CTest
+add_test(NAME IngredientTests COMMAND runTests)
+add_test(NAME MainTests COMMAND runMainFunctionTestsTests)
 
 enable_testing()
-add_test(NAME PantryPalTests COMMAND runTests)
+
