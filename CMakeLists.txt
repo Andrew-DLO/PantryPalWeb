@@ -22,6 +22,7 @@ add_library(IngredientLib src/Ingredient.cpp)
 
 # Add test executable
 add_executable(runTests tests/ingredientClassTest.cpp)
+add_executable(runMainFunctionTests tests/test.cpp src/mainMenu.cpp src/main.cpp)
 
 # Link test executable with IngredientLib, GoogleTest, and GoogleMock
 target_link_libraries(runTests IngredientLib gtest gtest_main gmock gmock_main pthread)
@@ -31,3 +32,7 @@ enable_testing()
 
 # Register the test executable with CTest
 add_test(NAME IngredientTests COMMAND runTests)
+add_test(NAME MainTests COMMAND runMainFunctionTestsTests)
+
+enable_testing()
+
