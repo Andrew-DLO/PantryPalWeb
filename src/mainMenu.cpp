@@ -3,30 +3,9 @@
 
 using namespace std;
 
-// Declare namespaces to avoid compilation errors
-#ifdef TESTING
-namespace inventory { void run(); }  // Declare without defining
+namespace inventory { void run(); }  
 namespace recipe { void run(); }
 namespace grocerylist { void run(); }
-#else
-namespace inventory {
-    void run() {
-        std::cout << "Inventory screen stub function.\n";
-    }
-}
-
-namespace recipe {
-    void run() {
-        std::cout << "Recipe screen stub function.\n";
-    }
-}
-
-namespace grocerylist {
-    void run() {
-        std::cout << "Grocery List stub function.\n";
-    }
-}
-#endif // TESTING
 
 int mainMenu() {
     int choice = 0;
