@@ -29,7 +29,7 @@ class Ingredient {
         int getQuantity() { return quantity; }
         void setQuantity(int qty) { quantity = qty;}
 
-        string getName() { return ingredientName; }
+        string getName() const { return ingredientName; }
         void setName(string& name) { ingredientName = name; }
 
         static tm userTimeInput(string& expirationInput);
