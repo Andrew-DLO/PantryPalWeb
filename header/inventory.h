@@ -12,6 +12,7 @@ class Inventory {
     public:
         void addIngredient();
         bool checkExist(const string& name) const;
+        //bool isValidDate(const string& date) const;
         void displayMenu();
         void displayInventory();
         void updateIngredient();

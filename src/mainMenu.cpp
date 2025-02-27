@@ -4,13 +4,12 @@
 
 using namespace std;
 
-namespace inventory { void run(); }  
+namespace inventory { void run(Inventory* inv);}  
 namespace recipe { void run(); }
 namespace grocerylist { void run(); }
 
-int mainMenu() {
+int mainMenu(Inventory* inv) {
     int choice = 0;
-
     while (choice != 4) {
         cout << "\n===== Pantry Pal Main Menu =====" << endl;
         cout << "1. Inventory" << endl;
@@ -27,7 +26,7 @@ int mainMenu() {
             continue;
         }
 
-        if (choice == 1) inventory::run();
+        if (choice == 1) inventory::run(inv);
         else if (choice == 2) recipe::run();
         else if (choice == 3) grocerylist::run();
         else if (choice == 4) cout << "Exiting Pantry Pal. Goodbye!" << endl;

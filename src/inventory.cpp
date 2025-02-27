@@ -201,7 +201,7 @@ void Inventory::run() { //DONE
             continue;
         } else if (choice == 5) {
             cout << "Viewing Grocery list..." << endl;
-            return; //change once grocery list is implemented
+            return; //change once grocery list is implemented, currently just returns to main menu screen
         } else if (choice == 6) {
             cout << "Returning to Main Menu..." << endl;
             return;
