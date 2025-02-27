@@ -101,7 +101,7 @@ We have multiple roommates and sometimes it is difficult to keep track of what b
 <img src="diagrams/InventoryScreen.png" alt="InventoryScreen" width="500">
 <img src="diagrams/AddIngredient.png" alt="AddIngredient" width="500">
 <img src="diagrams/InventoryScreenWithInventory.png" alt="InventoryScreenWithInventory" width="500">
-<img src="diagrams/UpdateInventory.jpg" alt="UpdateInventory" width="500">
+<img src="diagrams/UpdateInventory.png" alt="UpdateInventory" width="500">
 
 ### Screen 4: Grocery List Screen
 - Options to add/delete ingredients from grocery list
