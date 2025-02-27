@@ -1,5 +1,6 @@
 #include <iostream>
 #include "../header/mainMenu.h"
+#include "../header/inventory.h"
 
 using namespace std;
 

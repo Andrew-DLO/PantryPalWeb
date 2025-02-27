@@ -3,15 +3,21 @@
 
 #include <string>
 #include <ctime>
+#include <vector>
 #include "ingredient.h"
 
-namespace inventory {
-    void displayInventory();
-    void addIngredient();
-    void editIngredient();
-    void deleteIngredient();
-    void run();
-}
+class Inventory {
+    private:
+        vector<Ingredient> inventory;
+    public:
+        void addIngredient();
+        bool checkExist(const string& name) const;
+        void displayMenu();
+        void displayInventory();
+        void updateIngredient();
+        void deleteIngredient();
+        void run();
+};
 
 
 #endif // INVENTORY_H

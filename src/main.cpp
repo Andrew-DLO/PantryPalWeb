@@ -1,5 +1,6 @@
 #include <iostream>
 #include "../header/mainMenu.h"
+#include "../header/inventory.h"
 
 using namespace std;
 
@@ -7,6 +8,8 @@ using namespace std;
 namespace inventory {
     void run() {
         std::cout << "Inventory screen stub function.\n";
+        Inventory inv;
+        inv.run();
     }
 }
 
