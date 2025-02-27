@@ -78,7 +78,7 @@ We have multiple roommates and sometimes it is difficult to keep track of what b
 - Under greeting, a question for user input: “Which Screen would you like to access: 1 - Inventory, 2 - Recipes, 3 - Grocery List”
 - Once  user has entered the number of the screen they'd like to access, they will switch to that specific screen
   
-<img src="diagrams/HomeScreen.png" alt="HomeScreen" width="500">
+<img src="diagrams/WelcomeScreen.png" alt="WelcomeScreen" width="500">
 
 ### Screen 2: Recipe Screen
 - Screen to be able to add, edit, or delete a recipe
@@ -99,6 +99,9 @@ We have multiple roommates and sometimes it is difficult to keep track of what b
 - Option to go back to main menu
 
 <img src="diagrams/InventoryScreen.png" alt="InventoryScreen" width="500">
+<img src="diagrams/AddIngredient.png" alt="AddIngredient" width="500">
+<img src="diagrams/InventoryScreenWithInventory.png" alt="InventoryScreenWithInventory" width="500">
+<img src="diagrams/UpdateInventory.jpg" alt="UpdateInventory" width="500">
 
 ### Screen 4: Grocery List Screen
 - Options to add/delete ingredients from grocery list
