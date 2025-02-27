@@ -29,7 +29,7 @@ We have multiple roommates and sometimes it is difficult to keep track of what b
 ## Input/Output of the Project
 - **Input**:
   - Recipes
-  - Ingredients (categorized with amounts and expiration dates)
+  - Ingredients (with amounts and expiration dates)
 - **Output**:
   - Viewable inventory.
   - Available and unavailable recipe ingredients based on the current inventory.
@@ -40,15 +40,8 @@ We have multiple roommates and sometimes it is difficult to keep track of what b
 ## Features
 
 ### Inventory Management
-- **View Inventory**: Categorized list of ingredients with amounts.
+- **View Inventory**: List of ingredients with amounts and expiration dates.
 - **Input Ingredients**:
-  - Categorized into:
-    - Spices
-    - Vegetables
-    - Fruits
-    - Meat
-    - Condiments
-    - Other
   - Include expiration dates, with:
     - Notifications for expired ingredients.
     - Automatic deletion of expired items and addition to the grocery list.
@@ -82,7 +75,7 @@ We have multiple roommates and sometimes it is difficult to keep track of what b
 ## Screen Layout
 ### Screen 1: Home Screen
 - Greeting: “Welcome to Pantry Pal”
-- Under greeting, a question for user input: “Which Screen would you like to access: 1 - Recipes, 2 - View Inventory, 3 - View Grocery List?”
+- Under greeting, a question for user input: “Which Screen would you like to access: 1 - Inventory, 2 - Recipes, 3 - Grocery List”
 - Once  user has entered the number of the screen they'd like to access, they will switch to that specific screen
   
 <img src="diagrams/HomeScreen.png" alt="HomeScreen" width="500">
@@ -99,10 +92,11 @@ We have multiple roommates and sometimes it is difficult to keep track of what b
 
 ### Screen 3: Inventory Screen
 - A list of ingredients currently in the inventory
-- Each ingredient shows its quantity, category, and expiration date
-- Allows viewing of ingredients by category
+- Each ingredient shows its quantity and expiration date
+- Allows viewing of ingredients by alphabetized list, quantity, and expiration date (most soon)
 - Options to add, edit, and delete inventory ingredients
 - Option to view grocery list
+- Option to go back to main menu
 
 <img src="diagrams/InventoryScreen.png" alt="InventoryScreen" width="500">
 
