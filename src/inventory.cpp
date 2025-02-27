@@ -24,7 +24,7 @@ vector<string> inventory::getExpiringSoon() {
     vector<string> expiringItems;
     
     for (const auto& ingredient : ingredients) {
-        if (ingredient.isExpiringSoon()) {
+        if (ingredient.ExpiringSoon()) {
             expiringItems.push_back(ingredient.getName());
         }
     }

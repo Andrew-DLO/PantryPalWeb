@@ -3,13 +3,14 @@
 
 #include <string>
 #include <ctime>
+#include <vector>
 #include "Ingredient.h"
 
 using namespace std;
 
 namespace inventory {
     extern vector<Ingredient> ingredients;
-    extern vector<string> getExpiringSoon();
+    vector<string> getExpiringSoon();
     void displayInventory();
     void addIngredient();
     void editIngredient();
