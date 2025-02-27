@@ -25,13 +25,16 @@ class Ingredient {
 
         void display() const;
 
-        int getQuantity() { return quantity; }
+        int getQuantity() const { return quantity; }
         void setQuantity(int qty) { quantity = qty;}
 
-        string getName() { return ingredientName; }
+        string getName() const { return ingredientName; }
         void setName(string& name) { ingredientName = name; }
+
+        const tm& getexpirationDate() const { return expirationDate; }
+        void setexpirationDate(const tm& expDate) { expirationDate = expDate; }
 
         static tm userTimeInput(string& expirationInput);
 };
 
-#endif
+#endif // INGREDIENT_H
