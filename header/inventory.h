@@ -1,14 +1,20 @@
 #ifndef INVENTORY_H
 #define INVENTORY_H
 
+#include <string>
+#include <ctime>
 #include "Ingredient.h"
-#include <vector>
 
-class Inventory {
-    private:
-        vector<Ingredient> ingredients;
-    public:
-        void deleteIngredient(const string& name);
-};
+using namespace std;
+
+namespace inventory {
+    extern vector<Ingredient> ingredients;
+    extern vector<string> getExpiringSoon();
+    void displayInventory();
+    void addIngredient();
+    void editIngredient();
+    void deleteIngredient(const string& name);
+    void run();
+}
 
 #endif
