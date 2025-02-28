@@ -12,7 +12,6 @@
 
 using namespace std;
 
-
 bool Inventory::checkExist(const string& name) const { //DONE
     for (int i = 0; i < inventory.size(); i++) {
         if (inventory[i].getName() == name) {
