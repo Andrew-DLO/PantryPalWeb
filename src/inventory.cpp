@@ -263,3 +263,18 @@ void Inventory::run() { //DONE
         }
     }
 }
+
+Ingredient Inventory::getIngredientFromInventoryList(const string& name) const {
+    string upperName = name;
+    
+    for (char& c : upperName) {
+        c = toupper(c);
+    }
+
+    for (int i = 0; i < inventory.size(); i++) {
+        if (inventory[i].getName() == upperName) {
+            return inventory[i];
+        }
+    }
+    return Ingredient();
+}
