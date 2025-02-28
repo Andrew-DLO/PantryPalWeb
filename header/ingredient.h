@@ -22,6 +22,7 @@ class Ingredient {
             : ingredientName(name), quantity(qty) {}
 
         bool isExpired() const;
+        bool ExpiringSoon() const;
 
         void display() const;
 

@@ -5,6 +5,7 @@
 #include <ctime>
 #include <vector>
 #include "ingredient.h"
+using namespace std;
 
 class Inventory {
     private:
@@ -17,8 +18,8 @@ class Inventory {
         void displayInventory();
         void updateIngredient();
         void deleteIngredient();
+        const vector<Ingredient>& getIngredients() const { return inventory; }
         void run();
 };
-
 
 #endif // INVENTORY_H

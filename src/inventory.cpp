@@ -12,7 +12,6 @@
 
 using namespace std;
 
-
 bool Inventory::checkExist(const string& name) const { //DONE
     for (int i = 0; i < inventory.size(); i++) {
         if (inventory[i].getName() == name) {
@@ -121,7 +120,23 @@ void Inventory::updateIngredient() {
 }
 
 void Inventory::deleteIngredient() {
+    cout << "Enter the name of the ingredient to delete: ";
+    string name;
+    cin >> name;
 
+    for (int i = 0; i < name.length(); i++) {
+        name[i] = toupper(name[i]);
+    }
+
+    // Loop through inventory and delete the ingredient by name
+    for (auto it = inventory.begin(); it != inventory.end(); ++it) {
+        if (it->getName() == name) {
+            inventory.erase(it);
+            cout << "Ingredient '" << name << "' deleted successfully." << endl;
+            return;
+        }
+    }
+    cout << "Ingredient '" << name << "' not found." << endl;
 }
 
 void Inventory::displayMenu() { //DONE

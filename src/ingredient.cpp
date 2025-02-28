@@ -7,6 +7,17 @@ bool Ingredient::isExpired() const {
     return now > expTime;
 }
 
+bool Ingredient::ExpiringSoon() const {
+    time_t now = time(nullptr);
+    tm nextWeek = *localtime(&now);
+    nextWeek.tm_mday += 7;  //move the date 7 days ahead
+    mktime(&nextWeek); // Normalize the date structure
+
+    time_t expTime = mktime(const_cast<tm*>(&expirationDate));
+
+    return expTime <= mktime(&nextWeek) && expTime > now;
+}
+
 // mm/dd/yyyy
 tm Ingredient::userTimeInput(string& expirationInput) {
     tm timeStruct = {};  // initialize empty time structure
