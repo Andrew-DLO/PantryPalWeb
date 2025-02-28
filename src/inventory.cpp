@@ -133,6 +133,12 @@ void Inventory::updateIngredient() { //DONE
 }
 
 void Inventory::deleteIngredient() {
+
+    if (inventory.size() == 0) {
+        cout << "Inventory is empty, cannot delete any ingredients." << endl;
+        return;
+    }
+
     cout << "Enter the name of the ingredient to delete: ";
     string name;
     cin >> name;
@@ -146,7 +152,15 @@ void Inventory::deleteIngredient() {
         if (it->getName() == name) {
             inventory.erase(it);
             cout << "Ingredient '" << name << "' deleted successfully." << endl;
-            return;
+            cout << "Would you like to delete another ingredient? (Y/N): ";
+            char choice;
+            cin >> choice;
+            if (toupper(choice) == 'Y') {
+                deleteIngredient();
+            }
+            else {
+                return;
+            }
         }
         else {
             cout << "Ingredient '" << name << "' not found." << endl;
