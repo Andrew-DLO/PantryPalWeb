@@ -111,12 +111,16 @@ Finally, the relationship between RecipeScreen and Recipe is a light diamond on 
 - Options to add, edit, and delete inventory ingredients
 - Option to view grocery list
 - Option to go back to main menu
+
 ### Loaded Empty Inventory:
 <img src="diagrams/InventoryScreen.png" alt="InventoryScreen" width="500">
+
 ### Adding Ingredient to Inventory List: 
 <img src="diagrams/AddIngredient.png" alt="AddIngredient" width="500">
+
 ### Inventory with Ingredients:
 <img src="diagrams/InventoryScreenWithInventory.png" alt="InventoryScreenWithInventory" width="500">
+
 ### Update Ingredient Screen:
 <img src="diagrams/UpdateInventory.png" alt="UpdateInventory" width="500">
 
