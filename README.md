@@ -89,7 +89,7 @@ Finally, the relationship between RecipeScreen and Recipe is a light diamond on 
 ## Screen Layout
 ### Screen 1: Home Screen
 - Greeting: “Welcome to Pantry Pal”
-- Under greeting, a question for user input: “Which Screen would you like to access: 1 - Inventory, 2 - Recipes, 3 - Grocery List”
+- Under greeting, a question for user input: “Which Screen would you like to access: 1 - Inventory, 2 - Recipes, 3 - Grocery List, 4 - Exit”
 - Once  user has entered the number of the screen they'd like to access, they will switch to that specific screen
   
 <img src="diagrams/WelcomeScreen.png" alt="WelcomeScreen" width="500">
@@ -100,27 +100,31 @@ Finally, the relationship between RecipeScreen and Recipe is a light diamond on 
 - If an ingredient not available in our inventory list,the  ingredient will be added to the grocery list to be purchased
 - If all the ingredients are available, we can cook the recipe, which will subtract the quantity of the ingredient that is available in the inventory list
 - Notification at the top of the screen to indicate the item is expiring soon
-- Option to go back to main menu/different screen
+- Option to go back to main menu
 
 <img src="diagrams/RecipeScreen.png" alt="RecipeScreen" width="500">
 
 ### Screen 3: Inventory Screen
 - A list of ingredients currently in the inventory
-- Each ingredient shows its quantity and expiration date
-- Allows viewing of ingredients by alphabetized list, quantity, and expiration date (most soon)
+- Each ingredient shows name, quantity and expiration date
+- Allows viewing of list of ingredients
 - Options to add, edit, and delete inventory ingredients
 - Option to view grocery list
 - Option to go back to main menu
-
+Loaded Empty Inventory:
 <img src="diagrams/InventoryScreen.png" alt="InventoryScreen" width="500">
+Adding Ingredient to Inventory List: 
 <img src="diagrams/AddIngredient.png" alt="AddIngredient" width="500">
+Inventory with Ingredients:
 <img src="diagrams/InventoryScreenWithInventory.png" alt="InventoryScreenWithInventory" width="500">
+Update Ingredient Screen:
 <img src="diagrams/UpdateInventory.png" alt="UpdateInventory" width="500">
 
 ### Screen 4: Grocery List Screen
 - Options to add/delete ingredients from grocery list
 - Option to edit ingredients from grocery list
-- Option to check off that item and add that item to inventory list; will automatically remove from grocery list
+- Option to purchase selected ingredients and all ingredients options; will automatically remove ingredient/ingredients from grocery list
+- Automatically add quantity to specified ingredient in the Inventory List. If ingredient does not exist in the Inventory list, the ingredient will be added to the Inventory List
 - Option to go back to menu/different screen
 
 <img src="diagrams/GroceryList.png" alt="GroceryList" width="500">
