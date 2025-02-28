@@ -93,6 +93,12 @@ Finally, the relationship between RecipeScreen and Recipe is a light diamond on 
 ### SOLID Principles UML Diagram
 <img src="diagrams/SOLID UML Diagram.jpg" alt="SOLID Diagram" width="500">
 
+Initially, when we created the main.cpp, we had everything explicitly written out in there. We had a main menu navigator in each of our classes. To combat this using the dependency inversion principle, we created a main menu function that operates in each of our screens. We also separated the welcome message from the mainMenu so that it is only called once when the program starts. This way, the mainMenu function is not dependent on low level modules.
+
+We applied the Single Responsibility Principle(SRP) by separating the ingredient attributes from the ingredient operations. Originally, the Ingredient Class handled both storing properties like the name, quantity, and expiration date of each ingredient and also performing actions like getters and setters for each attribute. To improve this, we have a data-focused class and a behavior-focused class so we can allow our code to be more flexible for any additional features we want to add, like ingredient category, without modifying the existing code. 
+
+We applied the Open-Closed Principle (O) in  our inventory list screen. This new function is a getter/search function that returns an ingredient from the inventory. Other classes can use this function without changing other implementations. This change makes the code more reusable and maintainable because other functions  won't need to change any ingredient or inventory implementations to find an ingredient.
+
 ---
 
 ## Screen Layout
