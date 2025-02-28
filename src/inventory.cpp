@@ -132,8 +132,8 @@ void Inventory::updateIngredient() { //DONE
     }
 }
 
-void Inventory::deleteIngredient() { //DONE
-    cout << "What ingredient would you like to delete? ";
+void Inventory::deleteIngredient() {
+    cout << "Enter the name of the ingredient to delete: ";
     string name;
     cin >> name;
 
@@ -141,6 +141,7 @@ void Inventory::deleteIngredient() { //DONE
         name[i] = toupper(name[i]);
     }
 
+    // Loop through inventory and delete the ingredient by name
     for (auto it = inventory.begin(); it != inventory.end(); ++it) {
         if (it->getName() == name) {
             inventory.erase(it);

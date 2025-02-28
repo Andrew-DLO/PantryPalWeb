@@ -3,11 +3,12 @@
 
 #include <vector>
 #include <string>
+#include "inventory.h"
 
-namespace recipe {
-    void displayExpiringItems();
+class Recipe {
+    void displayExpiringItems(const Inventory& inv) const;
     void displayRecipeScreen();
-}
+};
 
 #endif
 

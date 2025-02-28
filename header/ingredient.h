@@ -22,6 +22,7 @@ class Ingredient {
             : ingredientName(name), quantity(qty) {}
 
         bool isExpired() const;
+        bool ExpiringSoon() const;
 
         void display() const;
 
@@ -33,8 +34,6 @@ class Ingredient {
 
         const tm& getexpirationDate() const { return expirationDate; }
         void setexpirationDate(const tm& expDate) { expirationDate = expDate; }
-
-        bool ExpiringSoon() const;
 
         static tm userTimeInput(string& expirationInput);
 };
