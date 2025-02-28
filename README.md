@@ -91,7 +91,7 @@ A dark diamond on the Ingredient side represents the aggregation relationship be
 Finally, the relationship between RecipeScreen and Recipe is a light diamond on the RecipeScreen side. This shows that RecipeScreen is responsible for managing and displaying Recipe objects. This is a composition relationship where RecipeScreen controls the lifecycle of the Recipe objects, as the recipes are directly handled within the screen. A solid line from RecipeScreen to Recipe, with a light diamond near the RecipeScreen, indicates that the RecipeScreen holds and manages Recipe objects in the RecipeList. Similar to Inventory and GroceryList, the RecipeScreen can exist without any recipes, but once recipes are added, the screen will manage them.
 
 ### SOLID Principles UML Diagram
-
+<img src="diagrams/SOLID UML Diagram.png" alt="SOLID Diagram" width="500">
 
 ---
 
