@@ -1,12 +1,14 @@
 #include <iostream>
 #include "../header/mainMenu.h"
+#include "../header/inventory.h"
 
 using namespace std;
 
 #ifndef TESTING  // Exclude stub functions during testing
 namespace inventory {
-    void run() {
-        std::cout << "Inventory screen stub function.\n";
+    void run(Inventory* inv) {
+        // std::cout << "Inventory screen stub function.\n";
+        inv->run();
     }
 }
 
@@ -25,6 +27,7 @@ namespace grocerylist {
 
 #ifndef TESTING  // Exclude main() during testing
 int main() {
+    Inventory inv;
     cout << "\n===== Welcome to Pantry Pal! =====" << endl;
     cout << "This program is meant to help:" << endl;
     cout << "- Manage a household kitchen inventory," << endl;
@@ -32,6 +35,6 @@ int main() {
     cout << "- Simplify grocery shopping for items needed to make recipes" << endl;
     cout << "\nPlease select from the following options:\n";
 
-    return mainMenu();
+    return mainMenu(&inv);
 }
 #endif  // TESTING

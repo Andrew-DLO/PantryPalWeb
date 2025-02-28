@@ -1,33 +1,250 @@
 #include "../header/inventory.h"
-#include "../header/Ingredient.h"
+#include "../header/ingredient.h"
+#include "../header/mainMenu.h"
+
 #include <iostream>
+#include <string>
+#include <algorithm>
+#include <limits>
 #include <vector>
+#include <iomanip>
+#include <ctime>
+#include <cctype>
 
 using namespace std;
 
-namespace inventory {
-    vector<Ingredient> ingredients; // define the ingredient list
-
-    void deleteIngredient(const string& name) {
-        for (auto it = ingredients.begin(); it != ingredients.end(); ++it) {
-            if (it->getName() == name) {
-                ingredients.erase(it);
-                cout << "Ingredient '" << name << "' deleted successfully." << endl;
-                return;
-            }
-        }
-        cout << "Ingredient '" << name << "' not found." << endl;
-    }
-}
-
-vector<string> inventory::getExpiringSoon() {
+vector<string> Inventory::getExpiringSoon() {
     vector<string> expiringItems;
     
-    for (const auto& ingredient : ingredients) {
+    for (const auto& ingredient : inventory) {
         if (ingredient.ExpiringSoon()) {
             expiringItems.push_back(ingredient.getName());
         }
     }
 
     return expiringItems;
+}
+
+bool Inventory::checkExist(const string& name) const { //DONE
+    for (int i = 0; i < inventory.size(); i++) {
+        if (inventory[i].getName() == name) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void Inventory::addIngredient() {//DONE
+    cout << "Enter the name of the ingredient you would like to add (singular): ";
+    string name;
+    cin >> name;
+
+    for (int i = 0; i < name.length(); i++) {
+        name[i] = toupper(name[i]);
+    }
+    
+    if (checkExist(name)) {
+        cout << "Ingredient (" << name << ") already exists in inventory - Updating instead..." << endl;
+        updateIngredient();
+        return;
+    }
+
+    cout << "Enter the quantity of the ingredient you would like to add: ";
+    double quantity;
+    cin >> quantity;
+    
+    cout << "Enter the expiration date of the ingredient (mm/dd/yyyy): ";
+    string expirationInput;
+    cin >> expirationInput;
+    tm expDate = Ingredient::userTimeInput(expirationInput);
+
+    inventory.push_back(Ingredient(name, quantity, expDate));
+    cout << "Ingredient (" << name << ") added to inventory." << endl;
+
+    cout << "Would you like to add another ingredient? (Y/N): ";
+    char choice;
+    cin >> choice;
+    
+    if (toupper(choice) == 'Y') {
+        addIngredient();
+    }
+}
+
+void Inventory::updateIngredient() { //DONE
+    cout << "What is the name of the ingredient you would like to update? ";
+    string name;
+    cin >> name;
+
+    for (int i = 0; i < name.length(); i++) {
+        name[i] = toupper(name[i]);
+    }
+
+    for (int i = 0; i < inventory.size(); i++) {
+        if (inventory[i].getName() == name) {
+            cout << "Ingredient found." << endl;
+            
+            cout << "Current Ingredient Information (Name, Quantity, and Expiration Date)" << inventory[i].getName() << ", " << inventory[i].getQuantity() << ", " << put_time(&inventory[i].getexpirationDate(), "%Y-%m-%d") << endl;
+            cout << "Would you like to update Name? (Y/N): ";
+            char choice;
+            cin >> choice;
+            if (toupper(choice) == 'Y') {
+                cout << "Enter the new name: ";
+                string newName;
+                cin >> newName;
+                inventory[i].setName(newName);
+                cout << "Name updated." << endl;
+            }
+
+            cout << "Would you like to update Quantity? (Y/N): ";
+            cin >> choice;
+            if (toupper(choice) == 'Y') {
+                cout << "Enter the new quantity: ";
+                double quantity;
+                cin >> quantity;
+                inventory[i].setQuantity(quantity);
+                cout << "Quantity updated." << endl;
+            }
+
+            cout << "Would you like to update Expiration Date? (Y/N): ";
+            cin >> choice;
+            if (toupper(choice) == 'Y') {
+                cout << "Enter the new expiration date (mm/dd/yyyy): ";
+                string expirationInput;
+                cin >> expirationInput;
+                tm expDate = Ingredient::userTimeInput(expirationInput);
+                inventory[i].setexpirationDate(expDate);
+                cout << "Expiration date updated." << endl;
+            }
+            return;
+        }
+        else {
+            cout << "Ingredient not found." << endl;
+            cout << "Would you like to try again? (Y/N): ";
+            char choice;
+            cin >> choice;
+            if (toupper(choice) == 'Y') {
+                updateIngredient();
+            }
+            else {
+                return;
+            }
+        }
+    }
+}
+
+void Inventory::deleteIngredient() { //DONE
+    cout << "What ingredient would you like to delete? ";
+    string name;
+    cin >> name;
+
+    for (int i = 0; i < name.length(); i++) {
+        name[i] = toupper(name[i]);
+    }
+
+    for (auto it = inventory.begin(); it != inventory.end(); ++it) {
+        if (it->getName() == name) {
+            inventory.erase(it);
+            cout << "Ingredient '" << name << "' deleted successfully." << endl;
+            return;
+        }
+        else {
+            cout << "Ingredient '" << name << "' not found." << endl;
+            cout << "Would you like to try again? (Y/N): ";
+            char choice;
+            cin >> choice;
+            if (toupper(choice) == 'Y') {
+                deleteIngredient();
+            }
+            else {
+                return;
+            }
+        }
+    }
+}
+
+void Inventory::displayMenu() { //DONE
+    cout << "Please select an option: " << endl;
+    cout << "1. Add Ingredient" << endl;
+    cout << "2. Update Ingredient" << endl;
+    cout << "3. Delete Ingredient" << endl;
+    cout << "4. Display Inventory" << endl;
+    cout << "5. View Grocery List" << endl;
+    cout << "6. Return to Main Menu" << endl;
+    cout << endl;
+    cout << "Enter your choice: "; 
+}
+
+void Inventory::displayInventory() { //DONE
+    if (inventory.empty()) {
+        cout << "Inventory is empty." << endl;
+        return;
+    }
+
+    //screen header
+    cout << "----------------------------------------------" << endl;
+    cout << "--                                          --" << endl;
+    cout << "--                 INVENTORY                --" << endl;
+    cout << "--                                          --" << endl;
+    cout << "----------------------------------------------" << endl;
+
+    cout << "Current Inventory: " << endl;
+    cout << "----------------------------------------------" << endl;
+    cout << "| " << setw(12) << left << "Ingredient" << " | " << setw(8) << left << "Quantity" << " | " << setw(15) << left << "Expiration Date"  << "  | " << endl;
+    cout << "|--------------|----------|------------------|" << endl;
+    
+    for (int i = 0; i < inventory.size(); i++) {
+        cout << "| " << setw(12) << left << inventory[i].getName() << " | " << setw(8) << left << inventory[i].getQuantity() << " | " << put_time(&inventory[i].getexpirationDate(), "%Y-%m-%d") << "       | " << endl;
+    }
+    cout << "----------------------------------------------" << endl;
+    cout << endl;
+    
+}
+
+void Inventory::run() { //DONE
+    int choice = 0;
+    cout << "===== Inventory Screen =====" << endl;
+        cout << endl;
+        displayInventory();
+        cout << endl;
+        displayMenu();
+    while(true) {
+        cin >> choice;
+
+        if (choice == 1) {
+            cout << "Adding ingredient..." << endl;
+            cout << endl;
+            addIngredient();
+            cout << endl;
+            displayMenu();
+            continue;
+        } else if (choice == 2) {
+            cout << "Updating ingredient..." << endl;
+            cout << endl;
+            updateIngredient();
+            cout << endl;
+            displayMenu();
+            continue;
+        } else if (choice == 3) {
+            cout << "Deleting ingredient..." << endl;
+            cout << endl;
+            deleteIngredient();
+            cout << endl;
+            displayMenu();
+            continue;
+        } else if (choice == 4) {
+            cout << "Displaying inventory..." << endl;
+            cout << endl;
+            displayInventory();
+            displayMenu();
+            continue;
+        } else if (choice == 5) {
+            cout << "Viewing Grocery list..." << endl;
+            return; //change once grocery list is implemented, currently just returns to main menu screen
+        } else if (choice == 6) {
+            cout << "Returning to Main Menu..." << endl;
+            return;
+        } else {
+            cout << "Invalid choice. Please enter a number between 1 and 6." << endl;
+        }
+    }
 }

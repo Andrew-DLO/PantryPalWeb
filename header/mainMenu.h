@@ -1,7 +1,9 @@
 #ifndef MAIN_MENU_H
 #define MAIN_MENU_H
 
-int mainMenu();  // Forward declaration of mainMenu function
+#include "inventory.h"
+
+int mainMenu(Inventory* inv);  // Forward declaration of mainMenu function
 
 namespace inventory {
     void run();

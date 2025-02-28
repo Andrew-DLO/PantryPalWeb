@@ -4,18 +4,22 @@
 #include <string>
 #include <ctime>
 #include <vector>
-#include "Ingredient.h"
+#include "ingredient.h"
 
-using namespace std;
+class Inventory {
+    private:
+        vector<Ingredient> inventory;
+    public:
+        vector<string> getExpiringSoon();
+        void addIngredient();
+        bool checkExist(const string& name) const;
+        //bool isValidDate(const string& date) const;
+        void displayMenu();
+        void displayInventory();
+        void updateIngredient();
+        void deleteIngredient();
+        void run();
+};
 
-namespace inventory {
-    extern vector<Ingredient> ingredients;
-    vector<string> getExpiringSoon();
-    void displayInventory();
-    void addIngredient();
-    void editIngredient();
-    void deleteIngredient(const string& name);
-    void run();
-}
 
-#endif
+#endif // INVENTORY_H

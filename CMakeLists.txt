@@ -18,15 +18,11 @@ include_directories(${CMAKE_SOURCE_DIR}/googletest/googletest/include)
 include_directories(${CMAKE_SOURCE_DIR}/googletest/googlemock/include)
 
 # Add the main library
-add_library(IngredientLib src/Ingredient.cpp)
-
-# Add main executable (DO NOT compile this for tests)
-add_executable(runMain src/main.cpp src/mainMenu.cpp)
-target_link_libraries(runMain IngredientLib)
+add_library(IngredientLib src/ingredient.cpp)
 
 # Add test executables
 add_executable(runTests tests/ingredientClassTest.cpp)
-add_executable(runMainFunctionTests tests/test.cpp src/mainMenu.cpp)  # No main.cpp here!
+add_executable(runMainFunctionTests src/main.cpp src/mainMenu.cpp src/inventory.cpp) # No main.cpp here!
 
 # Link test executables with IngredientLib, GoogleTest, and GoogleMock
 target_link_libraries(runTests IngredientLib gtest gtest_main gmock gmock_main pthread)
