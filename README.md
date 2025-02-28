@@ -67,6 +67,12 @@ We have multiple roommates and sometimes it is difficult to keep track of what b
 ### Navigation Diagram
 <img src="diagrams/Navigation Diagram.jpg" alt="Nav Diagram" width="500">
 
+The navigation diagram for the software application designed to manage recipes, grocery lists, and inventory outlines the user flow across four main screens: the Home Screen, Recipe Screen, Inventory Screen, and Grocery List Screen. Each screen is represented by a blue box, with arrows indicating the possible navigation paths and actions that users can perform.
+
+The Home Screen serves as the main entry point, allowing users to view recipes or check the grocery list when inventory is low. Users can add, edit, and view recipes from the Recipe Screen. Additionally, this screen allows users to add missing ingredients to their grocery list. The Inventory Screen provides a detailed view of current inventory, enabling users to see low and high stock items, add newly bought groceries, and manage items, including adding, editing, and viewing all inventory items. Users can also navigate from this screen to the grocery list. Lastly, the Grocery List Screen focuses on managing the grocery list itself, where users can edit items, check off completed items, and add newly bought groceries to the inventory.
+
+In summary, the Home Screen acts as the starting point for users to navigate to either the Recipe or Grocery List screens, depending on their needs. The Recipe Screen allows users to manage recipes and add missing ingredients to the grocery list. The Inventory Screen provides a comprehensive view of inventory management, while the Grocery List Screen focuses on grocery list management and adding groceries to the inventory.
+
 ### UML Diagram
 <img src="diagrams/UML Diagram.jpg" alt="UML Diagram" width="500">
 
