@@ -70,6 +70,20 @@ We have multiple roommates and sometimes it is difficult to keep track of what b
 ### UML Diagram
 <img src="diagrams/UML Diagram.jpg" alt="UML Diagram" width="500">
 
+In the system, the MainMenu is a navigation hub allowing the user to move between InventoryScreen, RecipeScreen, and GroceryListScreen screens. The MainMenu does not modify any data itself but only facilitates navigation to these screens. The relationship between the MainMenu and each of these screens is an Association (Navigation), represented by solid lines from the MainMenu to InventoryScreen, RecipeScreen, and GroceryListScreen. This indicates that the MainMenu helps users navigate to these screens without interacting with their data.
+
+The InventoryScreen directly interacts with the Inventory to manage and display the list of ingredients. This includes adding, removing, and updating ingredient quantities. The relationship between the InventoryScreen and Inventory is an Association (Direct Modification and Display of Inventory), represented by a solid line from the InventoryScreen to the Inventory. This relationship allows the InventoryScreen to manipulate and display the inventory data.
+
+Similarly, GroceryListScreen directly interacts with the GroceryList to manage grocery items, such as adding missing ingredients or checking off purchased items. The relationship between GroceryListScreen and GroceryList is an Association (Direct Modification and Display of Grocery List), represented by a solid line from GroceryListScreen to GroceryList. This relationship enables GroceryListScreen to handle the grocery list data directly.
+
+In terms of the inventory-ingredient relationship, Inventory contains a collection of Ingredient objects. This is represented by a light diamond on the Inventory side, which shows a composition relationship. This indicates that Inventory comprises Ingredient objects, and the inventory controls the lifecycle of the ingredients. A solid line from Inventory to Ingredient with a light diamond near the Inventory shows that one Inventory contains multiple Ingredient objects.
+
+Similarly, GroceryList is also related to Ingredient in a composition relationship, represented by a light diamond on the GroceryList side. When an ingredient’s quantity in the Inventory is low, it is automatically added to the GroceryList, and this relationship indicates that the GroceryList is composed of Ingredient objects that need replenishment. This is also represented by a solid line with a light diamond near the GroceryList, indicating that GroceryList holds Ingredient objects.
+
+A dark diamond on the Recipe side represents the relationship between Ingredient and Recipe. This indicates that Recipe is a composition of Ingredient objects, meaning that the ingredients are part of the recipe, and their lifecycle depends on the recipe. A solid line from Ingredient to Recipe, with a dark diamond on the Recipe side, shows that each recipe comprises several ingredients.
+
+Finally, the relationship between RecipeScreen and Recipe is a light diamond on the RecipeScreen side. This shows that RecipeScreen is responsible for managing and displaying Recipe objects. This is a composition relationship where RecipeScreen controls the lifecycle of the Recipe objects, as the recipes are directly handled within the screen. A solid line from RecipeScreen to Recipe, with a light diamond near the RecipeScreen, indicates that the RecipeScreen holds and manages Recipe objects.
+
 ---
 
 ## Screen Layout
