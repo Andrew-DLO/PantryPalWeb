@@ -9,12 +9,14 @@ class Recipe {
     private:
         string recipeName = "";
         vector<Ingredient> recipe;
-        void displayExpiringItems(const Inventory& inv) const;
     public:
+        Recipe(const string& name) : recipeName(name)  {}
         void addIngredientToRecipe(Inventory& inv);
         void updateIngredientInRecipe();
         void deleteIngredientInRecipe();
+        int getRecipeSize() const { return recipe.size(); }
+        const Ingredient& getIngredientAt(int index) const { return recipe[index]; }
+        void displayExpiringItems(const Inventory& inv) const;
 };
 
 #endif
-
