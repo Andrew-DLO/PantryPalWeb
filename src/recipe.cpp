@@ -34,7 +34,7 @@ void Recipe::displayExpiringItems(const Inventory& inv) const {
 void Recipe::addIngredientToRecipe(Inventory& inv) {
     cout << "Enter the name of the ingredient you would like to add (singular): ";
     string name;
-    cin >> name;
+    getline(cin >> ws, name);
 
     for (int i = 0; i < name.length(); i++) {
         name[i] = toupper(name[i]);
@@ -94,7 +94,7 @@ void Recipe::addIngredientToRecipe(Inventory& inv) {
 void Recipe::updateIngredientInRecipe() {
     cout << "What is the name of the ingredient you would like to update? ";
     string name;
-    cin >> name;
+    getline(cin >> ws, name);
 
     for (int i = 0; i < name.length(); i++) {
         name[i] = toupper(name[i]);
@@ -116,7 +116,7 @@ void Recipe::updateIngredientInRecipe() {
             if (toupper(choice) == 'Y') {
                 cout << "Enter the new name: ";
                 string newName;
-                cin >> newName;
+                getline(cin >> ws, newName);
                 recipe[i].setName(newName);
                 cout << "Name updated." << endl;
             }
@@ -156,7 +156,7 @@ void Recipe::deleteIngredientInRecipe() {
 
     cout << "Enter the name of the ingredient to delete: ";
     string name;
-    cin >> name;
+    getline(cin >> ws, name);
 
     for (int i = 0; i < name.length(); i++) {
         name[i] = toupper(name[i]);
