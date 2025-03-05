@@ -6,8 +6,14 @@
 #include "inventory.h"
 
 class Recipe {
-    void displayExpiringItems(const Inventory& inv) const;
-    void displayRecipeScreen();
+    private:
+        string recipeName = "";
+        vector<Ingredient> recipe;
+        void displayExpiringItems(const Inventory& inv) const;
+    public:
+        void addIngredientToRecipe(Inventory& inv);
+        void updateIngredientInRecipe();
+        void deleteIngredientInRecipe();
 };
 
 #endif
