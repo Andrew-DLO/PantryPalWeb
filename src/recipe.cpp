@@ -92,6 +92,11 @@ void Recipe::addIngredientToRecipe(Inventory& inv) {
 }
 
 void Recipe::updateIngredientInRecipe() {
+    if (recipe.size() == 0) {
+        cout << "Recipe is empty, cannot update any ingredients." << endl;
+        return;
+    }
+
     cout << "What is the name of the ingredient you would like to update? ";
     string name;
     getline(cin >> ws, name);
