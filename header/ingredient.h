@@ -15,6 +15,8 @@ class Ingredient {
         bool hasExpirationDate = false;
         bool _isExpired;
     public:
+        Ingredient() 
+            : ingredientName(""), quantity(0) {}
         Ingredient(const string& name, int qty, tm expDate)
             : ingredientName(name), quantity(qty), expirationDate(expDate) {}
 
