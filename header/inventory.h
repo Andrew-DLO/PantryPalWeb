@@ -14,6 +14,7 @@ class Inventory {
         vector<string> getExpiringSoon();
         void addIngredient();
         bool checkExist(const string& name) const;
+        Ingredient getIngredientFromInventoryList(const string& name) const;
         //bool isValidDate(const string& date) const;
         void displayMenu();
         void displayInventory();
