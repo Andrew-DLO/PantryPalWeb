@@ -10,6 +10,7 @@ class Recipe {
         string recipeName = "";
         vector<Ingredient> recipe;
     public:
+        Recipe() = default;
         Recipe(const string& name) : recipeName(name)  {}
         void addIngredientToRecipe(Inventory& inv);
         void updateIngredientInRecipe();
