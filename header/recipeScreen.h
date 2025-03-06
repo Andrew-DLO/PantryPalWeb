@@ -8,8 +8,9 @@
 class RecipeScreen {
     private:
         vector<Recipe> recipeList;
+        Inventory& inventory;
     public:
-        RecipeScreen() = default;
+        RecipeScreen(Inventory& inv) : inventory(inv) {}
         void addRecipe();
         void editRecipe();
         void deleteRecipe();
