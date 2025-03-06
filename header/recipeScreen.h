@@ -16,6 +16,9 @@ class RecipeScreen {
         void deleteRecipe();
         void displayRecipes() const;
         void run();
+
+        int getRecipeListSize() const { return recipeList.size(); }
+        const Recipe& getRecipeAt(int index) const { return recipeList[index]; }
 };
 
 #endif
