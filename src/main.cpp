@@ -1,6 +1,7 @@
 #include <iostream>
 #include "../header/mainMenu.h"
 #include "../header/inventory.h"
+#include "../header/recipeScreen.h"
 
 using namespace std;
 
@@ -12,9 +13,10 @@ namespace inventory {
     }
 }
 
-namespace recipe {
-    void run() {
-        std::cout << "Recipe screen stub function.\n";
+namespace recipe { 
+    void run(Inventory *inv) {
+        RecipeScreen recipeScreen(*inv);
+        recipeScreen.run();
     }
 }
 
