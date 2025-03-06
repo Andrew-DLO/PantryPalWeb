@@ -10,7 +10,7 @@ void RecipeScreen::addRecipe() {
     }
 
     for (int i = 0; i < recipeList.size(); i++) {
-        if (recipeList[i].getIngredientAt(0).getName() == name) {
+        if (recipeList[i].getName() == name) {
             cout << "Recipe '" << name << "' already exists." << endl;
             return;
         }
@@ -35,7 +35,7 @@ void RecipeScreen::editRecipe() {
     }
 
     for (int i = 0; i < recipeList.size(); i++) {
-        if (recipeList[i].getRecipeSize() > 0 && recipeList[i].getIngredientAt(0).getName() == name) {
+        if (recipeList[i].getRecipeSize() > 0 && recipeList[i].getName() == name) {
             cout << "Editing recipe: " << name << endl;
             cout << "Options:" << endl << "1. Add Ingredient" << endl << "2. Update Ingredient" << endl << "3. Delete Ingredient" << endl << "4. Cancel" << endl;
             cout << "Choose an option: ";
@@ -59,6 +59,17 @@ void RecipeScreen::editRecipe() {
                     cout << "Invalid option." << endl;
             }
             return;
+        } else if(recipeList[i].getName() == name) {
+            cout << "Recipe '" << name << "' has no ingredients to edit." << endl
+                << "Would you like to add an ingredient to this recipe? (Y/N): ";
+
+            char choice;
+            cin >> choice;
+            if (toupper(choice) == 'Y') {
+                recipeList[i].addIngredientToRecipe(inventory);
+                return;
+            }
+            return;
         }
     }
     cout << "Recipe '" << name << "' not found." << endl;
@@ -79,7 +90,7 @@ void RecipeScreen::deleteRecipe() {
     }
 
     for (int i = 0; i < recipeList.size(); i++) {
-        if (recipeList[i].getIngredientAt(0).getName() == name) {
+        if (recipeList[i].getName() == name) {
             recipeList.erase(recipeList.begin() + i);
             cout << "Recipe '" << name << "' deleted successfully." << endl;
             return;
@@ -89,19 +100,20 @@ void RecipeScreen::deleteRecipe() {
 }
 
 void RecipeScreen::displayRecipes() const {
-    if (recipeList.empty()) {
-        cout << "No recipes available." << endl;
-        return;
-    }
-
+    
     cout << "----------------------------------------------" << endl;
     cout << "--                                          --" << endl;
     cout << "--                 RECIPES                  --" << endl;
     cout << "--                                          --" << endl;
     cout << "----------------------------------------------" << endl;
+    
+    if (recipeList.empty()) {
+        cout << "No recipes available." << endl;
+        return;
+    }
 
     for (int i = 0; i < recipeList.size(); i++) {
-        cout << "Recipe: " << recipeList[i].getIngredientAt(0).getName() << endl;
+        cout << "Recipe: " << recipeList[i].getName() << endl;
 
         cout << "Ingredients:" << endl;
 
@@ -114,7 +126,7 @@ void RecipeScreen::displayRecipes() const {
             }
         }
 
-        cout << "--------------------------------------------\n";
+        cout << "--------------------------------------------" << endl;
     }
 }
 
