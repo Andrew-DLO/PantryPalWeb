@@ -15,6 +15,7 @@ class RecipeScreen {
         void editRecipe();
         void deleteRecipe();
         void displayRecipes() const;
+        void run();
 };
 
 #endif
