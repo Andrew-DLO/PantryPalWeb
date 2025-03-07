@@ -19,7 +19,7 @@ bool Ingredient::ExpiringSoon() const {
 }
 
 // mm/dd/yyyy
-tm Ingredient::userTimeInput(string& expirationInput) {
+tm Ingredient::userTimeInput(const string& expirationInput) {
     tm timeStruct = {};  // initialize empty time structure
     istringstream ss(expirationInput); 
     char seperator;  // To store '/' separators
