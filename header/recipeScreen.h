@@ -10,6 +10,8 @@ class RecipeScreen {
         vector<Recipe> recipeList;
         Inventory& inventory;
     public:
+        void saveToFile(const string& filename) const;
+        void loadFromFile(const string& filename);
         RecipeScreen(Inventory& inv) : inventory(inv) {}
         void addRecipe();
         void editRecipe();

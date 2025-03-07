@@ -14,11 +14,11 @@ namespace inventory {
 }
 
 namespace recipe { 
-    void run(Inventory *inv) {
-        RecipeScreen recipeScreen(*inv);
-        recipeScreen.run();
+    void run(Inventory* inv, RecipeScreen* recipeScreen) {
+        recipeScreen->run(); 
     }
 }
+
 
 namespace grocerylist {
     void run() {
@@ -30,6 +30,11 @@ namespace grocerylist {
 #ifndef TESTING  // Exclude main() during testing
 int main() {
     Inventory inv;
+    RecipeScreen recipeScreen(inv);
+
+    inv.loadFromFile("inventoryList.txt");
+    recipeScreen.loadFromFile("recipeList.txt");
+
     cout << "\n===== Welcome to Pantry Pal! =====" << endl;
     cout << "This program is meant to help:" << endl;
     cout << "- Manage a household kitchen inventory," << endl;
@@ -37,6 +42,6 @@ int main() {
     cout << "- Simplify grocery shopping for items needed to make recipes" << endl;
     cout << "\nPlease select from the following options:\n";
 
-    return mainMenu(&inv);
+    return mainMenu(&inv, &recipeScreen);
 }
 #endif  // TESTING

@@ -22,6 +22,8 @@ class Recipe {
         int getRecipeSize() const { return recipe.size(); }
         const Ingredient& getIngredientAt(int index) const { return recipe[index]; }
         void displayExpiringItems(const Inventory& inv) const;
+        void loadIngredientToRecipe(const Ingredient& ing);
+
 };
 
 #endif

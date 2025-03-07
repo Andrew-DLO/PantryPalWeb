@@ -11,6 +11,8 @@ class Inventory {
     private:
         vector<Ingredient> inventory;
     public:
+        void saveToFile(const string& filename) const;
+        void loadFromFile(const string& filename);
         vector<string> getExpiringSoon();
         void addIngredient();
         void addIngredient(const Ingredient& newIngredient) {
