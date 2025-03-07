@@ -5,7 +5,7 @@
 using namespace std;
 
 namespace inventory { void run(Inventory* inv);}  
-namespace recipe { void run(); }
+namespace recipe { void run(Inventory* inv); }
 namespace grocerylist { void run(); }
 
 int mainMenu(Inventory* inv) {
@@ -27,7 +27,7 @@ int mainMenu(Inventory* inv) {
         }
 
         if (choice == 1) inventory::run(inv);
-        else if (choice == 2) recipe::run();
+        else if (choice == 2) recipe::run(inv);
         else if (choice == 3) grocerylist::run();
         else if (choice == 4) cout << "Exiting Pantry Pal. Goodbye!" << endl;
         else cout << "Invalid choice. Please enter a number between 1 and 4." << endl;

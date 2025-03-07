@@ -15,6 +15,10 @@ class Recipe {
         void addIngredientToRecipe(Inventory& inv);
         void updateIngredientInRecipe();
         void deleteIngredientInRecipe();
+
+        string getName() const { return recipeName; }
+        void setName(string& name) { recipeName = name; }
+
         int getRecipeSize() const { return recipe.size(); }
         const Ingredient& getIngredientAt(int index) const { return recipe[index]; }
         void displayExpiringItems(const Inventory& inv) const;
