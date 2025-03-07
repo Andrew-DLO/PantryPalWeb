@@ -1,4 +1,5 @@
 #include "../header/recipeScreen.h"
+#include <fstream>
 
 void RecipeScreen::addRecipe() {
     cout << "Enter the name of the new recipe: ";
@@ -128,6 +129,64 @@ void RecipeScreen::displayRecipes() const {
 
         cout << "--------------------------------------------" << endl;
     }
+}
+
+void RecipeScreen::saveToFile(const string& filename) const {
+    // Step 1: Open & close file in truncation mode to clear it
+    ofstream clearFile(filename);
+    clearFile.close();
+
+    // Step 2: Open again to write new data
+    ofstream outFile(filename);
+    if (!outFile) {
+        cerr << "Error opening file for writing: " << filename << endl;
+        return;
+    }
+
+    for (const Recipe& recipe : recipeList) {
+        outFile << recipe.getName() << endl;
+        outFile << recipe.getRecipeSize() << endl;
+
+        for (int i = 0; i < recipe.getRecipeSize(); i++) {
+            const Ingredient& ing = recipe.getIngredientAt(i);
+            outFile << ing.getName() << " " << ing.getQuantity() << endl;
+        }
+    }
+
+    outFile.close();
+}
+
+
+void RecipeScreen::loadFromFile(const string& filename) {
+    ifstream inFile(filename);
+    if (!inFile) {
+        cerr << "Error opening file for reading: " << filename << endl;
+        return;
+    }
+
+    recipeList.clear();
+    string name;
+    int numIngredients;
+    
+    while (getline(inFile, name)) {
+        inFile >> numIngredients;
+        inFile.ignore();
+
+        Recipe newRecipe(name);
+
+        for (int i = 0; i < numIngredients; i++) {
+            string ingName;
+            double ingQuantity;
+            inFile >> ingName >> ingQuantity;
+            inFile.ignore();
+            Ingredient newIng(ingName, ingQuantity);
+            newRecipe.loadIngredientToRecipe(newIng);
+        }
+
+        recipeList.push_back(newRecipe);
+    }
+
+    inFile.close();
 }
 
 void RecipeScreen::run() {

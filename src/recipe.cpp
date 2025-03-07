@@ -91,6 +91,10 @@ void Recipe::addIngredientToRecipe(Inventory& inv) {
     }
 }
 
+void Recipe::loadIngredientToRecipe(const Ingredient& ing) {
+    recipe.push_back(ing);
+}
+
 void Recipe::updateIngredientInRecipe() {
     if (recipe.size() == 0) {
         cout << "Recipe is empty, cannot update any ingredients." << endl;

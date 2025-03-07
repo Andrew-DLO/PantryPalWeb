@@ -22,7 +22,7 @@ add_library(IngredientLib src/ingredient.cpp)
 
 # Add test executables
 add_executable(runTests tests/ingredientClassTest.cpp)
-add_executable(runMainFunctionTests src/main.cpp src/mainMenu.cpp src/inventory.cpp) # No main.cpp here!
+add_executable(runMainFunctionTests src/main.cpp src/mainMenu.cpp src/inventory.cpp src/recipeScreen.cpp src/recipe.cpp) # No main.cpp here!
 add_executable(runRecipeClassTests tests/RecipeClassTests.cpp src/recipe.cpp src/inventory.cpp src/ingredient.cpp)
 add_executable(runRecipeScreenTests tests/RecipeScreenTests.cpp src/recipeScreen.cpp src/recipe.cpp src/inventory.cpp src/ingredient.cpp)
 

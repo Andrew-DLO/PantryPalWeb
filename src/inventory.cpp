@@ -10,6 +10,7 @@
 #include <iomanip>
 #include <ctime>
 #include <cctype>
+#include <fstream>
 
 using namespace std;
 
@@ -219,38 +220,49 @@ void Inventory::saveToFile(const string& filename) const {
     ofstream outFile(filename);
 
     if (!outFile) {
-        cerr << "Error: Unable to open file for saving inventory!" << endl;
+        cerr << "Error opening file for saving inventory.\n";
         return;
     }
 
-    for (const auto& ingredient : inventory) {
+    outFile << inventory.size() << "\n";  // Save number of ingredients
+
+    for (const Ingredient& ingredient : inventory) {
         outFile << ingredient.getName() << " "
                 << ingredient.getQuantity() << " "
-                << put_time(&ingredient.getexpirationDate(), "%Y-%m-%d") << endl;
+                << put_time(&ingredient.getexpirationDate(), "%m/%d/%Y") << "\n";
     }
 
     outFile.close();
+    cout << "Inventory successfully saved to " << filename << endl;
 }
 
 void Inventory::loadFromFile(const string& filename) {
     ifstream inFile(filename);
 
     if (!inFile) {
-        cerr << "No saved inventory found. Starting with an empty inventory." << endl;
+        cerr << "Error opening file for loading inventory.\n";
         return;
     }
 
-    inventory.clear();  // Clear existing inventory before loading
+    int numIngredients;
+    inFile >> numIngredients;
+    inFile.ignore();
 
-    string name, expirationStr;
-    double quantity;
-    
-    while (inFile >> name >> quantity >> expirationStr) {
-        tm expDate = Ingredient::userTimeInput(expirationStr);
-        inventory.push_back(Ingredient(name, quantity, expDate));
+    inventory.clear();  // Clear current inventory before loading
+
+    for (int i = 0; i < numIngredients; i++) {
+        string name, expirationStr;
+        double quantity;
+        inFile >> name >> quantity;
+        inFile.ignore();
+        getline(inFile, expirationStr);
+
+        tm expirationDate = Ingredient::userTimeInput(expirationStr);
+        inventory.push_back(Ingredient(name, quantity, expirationDate));
     }
 
     inFile.close();
+    cout << "Inventory successfully loaded from " << filename << endl;
 }
 
 
