@@ -215,6 +215,45 @@ void Inventory::displayInventory() { //DONE
     
 }
 
+void Inventory::saveToFile(const string& filename) const {
+    ofstream outFile(filename);
+
+    if (!outFile) {
+        cerr << "Error: Unable to open file for saving inventory!" << endl;
+        return;
+    }
+
+    for (const auto& ingredient : inventory) {
+        outFile << ingredient.getName() << " "
+                << ingredient.getQuantity() << " "
+                << put_time(&ingredient.getexpirationDate(), "%Y-%m-%d") << endl;
+    }
+
+    outFile.close();
+}
+
+void Inventory::loadFromFile(const string& filename) {
+    ifstream inFile(filename);
+
+    if (!inFile) {
+        cerr << "No saved inventory found. Starting with an empty inventory." << endl;
+        return;
+    }
+
+    inventory.clear();  // Clear existing inventory before loading
+
+    string name, expirationStr;
+    double quantity;
+    
+    while (inFile >> name >> quantity >> expirationStr) {
+        tm expDate = Ingredient::userTimeInput(expirationStr);
+        inventory.push_back(Ingredient(name, quantity, expDate));
+    }
+
+    inFile.close();
+}
+
+
 void Inventory::run() { //DONE
     int choice = 0;
     cout << "===== Inventory Screen =====" << endl;
