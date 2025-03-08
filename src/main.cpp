@@ -1,7 +1,6 @@
 #include <iostream>
 #include "../header/mainMenu.h"
 #include "../header/inventory.h"
-#include "../header/groceryList.h"
 
 using namespace std;
 
@@ -12,11 +11,12 @@ namespace inventory {
     }
 }
 
-namespace recipe {
-    void run() {
-        std::cout << "Recipe screen stub function.\n";
+namespace recipe { 
+    void run(Inventory* inv, RecipeScreen* recipeScreen) {
+        recipeScreen->run(); 
     }
 }
+
 
 namespace grocerylist {
     void run(GroceryList* gl) {
@@ -27,6 +27,11 @@ namespace grocerylist {
 #ifndef TESTING  // Exclude main() during testing
 int main() {
     Inventory inv;
+    RecipeScreen recipeScreen(inv);
+
+    inv.loadFromFile("inventoryList.txt");
+    recipeScreen.loadFromFile("recipeList.txt");
+
     GroceryList gl(&inv);
     cout << "\n===== Welcome to Pantry Pal! =====" << endl;
     cout << "This program is meant to help:" << endl;
@@ -35,6 +40,6 @@ int main() {
     cout << "- Simplify grocery shopping for items needed to make recipes" << endl;
     cout << "\nPlease select from the following options:\n";
 
-    return mainMenu(&inv, &gl);
+    return mainMenu(&inv, &recipeScreen);
 }
 #endif  // TESTING

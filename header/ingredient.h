@@ -15,6 +15,8 @@ class Ingredient {
         bool hasExpirationDate = false;
         bool _isExpired;
     public:
+        Ingredient() 
+            : ingredientName(""), quantity(0) {}
         Ingredient(const string& name, int qty, tm expDate)
             : ingredientName(name), quantity(qty), expirationDate(expDate) {}
 
@@ -32,10 +34,10 @@ class Ingredient {
         string getName() const { return ingredientName; }
         void setName(string& name) { ingredientName = name; }
 
-        const tm& getexpirationDate() const { return expirationDate; }
+        const tm& getexpirationDate() const { return expirationDate; } // mm/dd/yyyy
         void setexpirationDate(const tm& expDate) { expirationDate = expDate; }
 
-        static tm userTimeInput(string& expirationInput);
+        static tm userTimeInput(const string& expirationInput);
 };
 
 #endif // INGREDIENT_H

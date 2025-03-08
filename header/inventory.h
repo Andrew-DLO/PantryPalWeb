@@ -11,9 +11,15 @@ class Inventory {
     private:
         vector<Ingredient> inventory;
     public:
+        void saveToFile(const string& filename) const;
+        void loadFromFile(const string& filename);
         vector<string> getExpiringSoon();
         void addIngredient();
+        void addIngredient(const Ingredient& newIngredient) {
+            inventory.push_back(newIngredient);
+        }
         bool checkExist(const string& name) const;
+        Ingredient getIngredientFromInventoryList(const string& name) const;
         //bool isValidDate(const string& date) const;
         void displayMenu();
         void displayInventory();

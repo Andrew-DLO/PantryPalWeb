@@ -1,0 +1,245 @@
+#include "../header/recipeScreen.h"
+#include <fstream>
+
+void RecipeScreen::addRecipe() {
+    cout << "Enter the name of the new recipe: ";
+    string name;
+    getline(cin >> ws, name);
+
+    for (int i = 0; i < name.length(); i++) {
+        name[i] = toupper(name[i]);
+    }
+
+    for (int i = 0; i < recipeList.size(); i++) {
+        if (recipeList[i].getName() == name) {
+            cout << "Recipe '" << name << "' already exists." << endl;
+            return;
+        }
+    }
+    Recipe newRecipe(name);
+    recipeList.push_back(newRecipe);
+    cout << "Recipe '" << name << "' added successfully." << endl;
+}
+
+void RecipeScreen::editRecipe() {
+    if (recipeList.empty()) {
+        cout << "No recipes available to edit." << endl;
+        return;
+    }
+
+    cout << "Enter the name of the recipe you want to edit: ";
+    string name;
+    getline(cin >> ws, name);
+
+    for (int i = 0; i < name.length(); i++) {
+        name[i] = toupper(name[i]);
+    }
+
+    for (int i = 0; i < recipeList.size(); i++) {
+        if (recipeList[i].getRecipeSize() > 0 && recipeList[i].getName() == name) {
+            cout << "Editing recipe: " << name << endl;
+            cout << "Options:" << endl << "1. Add Ingredient" << endl << "2. Update Ingredient" << endl << "3. Delete Ingredient" << endl << "4. Cancel" << endl;
+            cout << "Choose an option: ";
+            int choice;
+            cin >> choice;
+            
+            switch (choice) {
+                case 1:
+                    recipeList[i].addIngredientToRecipe(inventory);
+                    break;
+                case 2:
+                    recipeList[i].updateIngredientInRecipe();
+                    break;
+                case 3:
+                    recipeList[i].deleteIngredientInRecipe();
+                    break;
+                case 4:
+                    cout << "Exiting edit menu." << endl;
+                    return;
+                default:
+                    cout << "Invalid option." << endl;
+            }
+            return;
+        } else if(recipeList[i].getName() == name) {
+            cout << "Recipe '" << name << "' has no ingredients to edit." << endl
+                << "Would you like to add an ingredient to this recipe? (Y/N): ";
+
+            char choice;
+            cin >> choice;
+            if (toupper(choice) == 'Y') {
+                recipeList[i].addIngredientToRecipe(inventory);
+                return;
+            }
+            return;
+        }
+    }
+    cout << "Recipe '" << name << "' not found." << endl;
+}
+
+void RecipeScreen::deleteRecipe() {
+    if (recipeList.empty()) {
+        cout << "No recipes available to delete." << endl;
+        return;
+    }
+
+    cout << "Enter the name of the recipe you want to delete: ";
+    string name;
+    getline(cin >> ws, name);
+
+    for (int i = 0; i < name.length(); i++) {
+        name[i] = toupper(name[i]);
+    }
+
+    for (int i = 0; i < recipeList.size(); i++) {
+        if (recipeList[i].getName() == name) {
+            recipeList.erase(recipeList.begin() + i);
+            cout << "Recipe '" << name << "' deleted successfully." << endl;
+            return;
+        }
+    }
+    cout << "Recipe '" << name << "' not found." << endl;
+}
+
+void RecipeScreen::displayRecipes() const {
+    
+    cout << "----------------------------------------------" << endl;
+    cout << "--                                          --" << endl;
+    cout << "--                 RECIPES                  --" << endl;
+    cout << "--                                          --" << endl;
+    cout << "----------------------------------------------" << endl;
+    
+    if (recipeList.empty()) {
+        cout << "No recipes available." << endl;
+        return;
+    }
+
+    for (int i = 0; i < recipeList.size(); i++) {
+        cout << "Recipe: " << recipeList[i].getName() << endl;
+
+        cout << "Ingredients:" << endl;
+
+        if (recipeList[i].getRecipeSize() == 0) {
+            cout << "    No ingredients added yet." << endl;
+        } else {
+            for (int j = 0; j < recipeList[i].getRecipeSize(); j++) {
+                cout << "   🔹 " << recipeList[i].getIngredientAt(j).getName()
+                     << " - Quantity: " << recipeList[i].getIngredientAt(j).getQuantity() << endl;
+            }
+        }
+
+        cout << "--------------------------------------------" << endl;
+    }
+}
+
+void RecipeScreen::saveToFile(const string& filename) const {
+    // Step 1: Open & close file in truncation mode to clear it
+    ofstream clearFile(filename);
+    clearFile.close();
+
+    // Step 2: Open again to write new data
+    ofstream outFile(filename);
+    if (!outFile) {
+        cerr << "Error opening file for writing: " << filename << endl;
+        return;
+    }
+
+    for (const Recipe& recipe : recipeList) {
+        outFile << recipe.getName() << endl;
+        outFile << recipe.getRecipeSize() << endl;
+
+        for (int i = 0; i < recipe.getRecipeSize(); i++) {
+            const Ingredient& ing = recipe.getIngredientAt(i);
+            outFile << ing.getName() << " " << ing.getQuantity() << endl;
+        }
+    }
+
+    outFile.close();
+}
+
+
+void RecipeScreen::loadFromFile(const string& filename) {
+    ifstream inFile(filename);
+    if (!inFile) {
+        cerr << "Error opening file for reading: " << filename << endl;
+        return;
+    }
+
+    recipeList.clear();
+    string name;
+    int numIngredients;
+    
+    while (getline(inFile, name)) {
+        inFile >> numIngredients;
+        inFile.ignore();
+
+        Recipe newRecipe(name);
+
+        for (int i = 0; i < numIngredients; i++) {
+            string ingName;
+            double ingQuantity;
+            inFile >> ingName >> ingQuantity;
+            inFile.ignore();
+            Ingredient newIng(ingName, ingQuantity);
+            newRecipe.loadIngredientToRecipe(newIng);
+        }
+
+        recipeList.push_back(newRecipe);
+    }
+
+    inFile.close();
+}
+
+void RecipeScreen::run() {
+    int choice = 0;
+
+    cout << "===== Recipe Screen =====" << endl;
+    cout << endl;
+    displayRecipes();
+    cout << endl;
+
+    while (true) {
+        cout << "Please select an option: " << endl;
+        cout << "1. Add Recipe" << endl;
+        cout << "2. Edit Recipe" << endl;
+        cout << "3. Delete Recipe" << endl;
+        cout << "4. Display All Recipes" << endl;
+        cout << "5. Return to Main Menu" << endl;
+        cout << endl;
+        cout << "Enter your choice: ";
+
+        cin >> choice;
+        cin.ignore();
+
+        switch (choice) {
+            case 1:
+                cout << "Adding a new recipe..." << endl;
+                addRecipe();
+                break;
+
+            case 2:
+                cout << "Editing a recipe..." << endl;
+                editRecipe();
+                break;
+
+            case 3:
+                cout << "Deleting a recipe..." << endl;
+                deleteRecipe();
+                break;
+
+            case 4:
+                cout << "Displaying all recipes..." << endl;
+                displayRecipes();
+                break;
+
+            case 5:
+                cout << "Returning to Main Menu..." << endl;
+                return;
+
+            default:
+                cout << "Invalid choice. Please enter a number between 1 and 5." << endl;
+                break;
+        }
+
+        cout << endl;
+    }
+}

@@ -10,6 +10,7 @@
 #include <iomanip>
 #include <ctime>
 #include <cctype>
+#include <fstream>
 
 using namespace std;
 
@@ -215,7 +216,107 @@ void Inventory::displayInventory() { //DONE
     
 }
 
-void Inventory::run(Inventory* inv) { //DONE
+void Inventory::saveToFile(const string& filename) const {
+    ofstream outFile(filename);
+
+    if (!outFile) {
+        cerr << "Error opening file for saving inventory.\n";
+        return;
+    }
+
+    outFile << inventory.size() << "\n";  // Save number of ingredients
+
+    for (const Ingredient& ingredient : inventory) {
+        outFile << ingredient.getName() << " "
+                << ingredient.getQuantity() << " "
+                << put_time(&ingredient.getexpirationDate(), "%m/%d/%Y") << "\n";
+    }
+
+    outFile.close();
+    cout << "Inventory successfully saved to " << filename << endl;
+}
+
+void Inventory::loadFromFile(const string& filename) {
+    ifstream inFile(filename);
+
+    if (!inFile) {
+        cerr << "Error opening file for loading inventory.\n";
+        return;
+    }
+
+    int numIngredients;
+    inFile >> numIngredients;
+    inFile.ignore();
+
+    inventory.clear();  // Clear current inventory before loading
+
+    for (int i = 0; i < numIngredients; i++) {
+        string name, expirationStr;
+        double quantity;
+        inFile >> name >> quantity;
+        inFile.ignore();
+        getline(inFile, expirationStr);
+
+        tm expirationDate = Ingredient::userTimeInput(expirationStr);
+        inventory.push_back(Ingredient(name, quantity, expirationDate));
+    }
+
+    inFile.close();
+    cout << "Inventory successfully loaded from " << filename << endl;
+}
+
+
+void Inventory::saveToFile(const string& filename) const {
+    ofstream outFile(filename);
+
+    if (!outFile) {
+        cerr << "Error opening file for saving inventory.\n";
+        return;
+    }
+
+    outFile << inventory.size() << "\n";  // Save number of ingredients
+
+    for (const Ingredient& ingredient : inventory) {
+        outFile << ingredient.getName() << " "
+                << ingredient.getQuantity() << " "
+                << put_time(&ingredient.getexpirationDate(), "%m/%d/%Y") << "\n";
+    }
+
+    outFile.close();
+    cout << "Inventory successfully saved to " << filename << endl;
+}
+
+void Inventory::loadFromFile(const string& filename) {
+    ifstream inFile(filename);
+
+    if (!inFile) {
+        cerr << "Error opening file for loading inventory.\n";
+        return;
+    }
+
+    int numIngredients;
+    inFile >> numIngredients;
+    inFile.ignore();
+
+    inventory.clear();  // Clear current inventory before loading
+
+    for (int i = 0; i < numIngredients; i++) {
+        string name, expirationStr;
+        double quantity;
+        inFile >> name >> quantity;
+        inFile.ignore();
+        getline(inFile, expirationStr);
+
+        tm expirationDate = Ingredient::userTimeInput(expirationStr);
+        inventory.push_back(Ingredient(name, quantity, expirationDate));
+    }
+
+    inFile.close();
+    cout << "Inventory successfully loaded from " << filename << endl;
+}
+
+
+void Inventory::run() { //DONE
     int choice = 0;
     cout << "===== Inventory Screen =====" << endl;
         cout << endl;
@@ -262,4 +363,19 @@ void Inventory::run(Inventory* inv) { //DONE
             cout << "Invalid choice. Please enter a number between 1 and 6." << endl;
         }
     }
+}
+
+Ingredient Inventory::getIngredientFromInventoryList(const string& name) const {
+    string upperName = name;
+    
+    for (char& c : upperName) {
+        c = toupper(c);
+    }
+
+    for (int i = 0; i < inventory.size(); i++) {
+        if (inventory[i].getName() == upperName) {
+            return inventory[i];
+        }
+    }
+    return Ingredient();
 }
