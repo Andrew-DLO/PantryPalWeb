@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include "../header/Ingredient.h"
+#include "../header/ingredient.h"
 
 // Ingredient constructor with expiration date
 TEST(IngredientTests, ConstructorWithExpiration) {

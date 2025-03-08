@@ -215,7 +215,7 @@ void Inventory::displayInventory() { //DONE
     
 }
 
-void Inventory::run() { //DONE
+void Inventory::run(Inventory* inv) { //DONE
     int choice = 0;
     cout << "===== Inventory Screen =====" << endl;
         cout << endl;

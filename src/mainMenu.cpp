@@ -1,14 +1,15 @@
 #include <iostream>
 #include "../header/mainMenu.h"
 #include "../header/inventory.h"
+#include "../header/groceryList.h"
 
 using namespace std;
 
 namespace inventory { void run(Inventory* inv);}  
 namespace recipe { void run(); }
-namespace grocerylist { void run(); }
+namespace grocerylist { void run(GroceryList* gl); }
 
-int mainMenu(Inventory* inv) {
+int mainMenu(Inventory* inv, GroceryList* gl) {
     int choice = 0;
     while (choice != 4) {
         cout << "\n===== Pantry Pal Main Menu =====" << endl;
@@ -28,7 +29,7 @@ int mainMenu(Inventory* inv) {
 
         if (choice == 1) inventory::run(inv);
         else if (choice == 2) recipe::run();
-        else if (choice == 3) grocerylist::run();
+        else if (choice == 3) grocerylist::run(gl);
         else if (choice == 4) cout << "Exiting Pantry Pal. Goodbye!" << endl;
         else cout << "Invalid choice. Please enter a number between 1 and 4." << endl;
     }
