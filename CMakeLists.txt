@@ -27,6 +27,13 @@ add_executable(runMainFunctionTests
                 src/inventory.cpp 
                 src/recipe.cpp 
                 src/grocerylist.cpp ) # No main.cpp here!
+add_executable(runMain 
+
+                src/mainMenu.cpp 
+                src/inventory.cpp 
+                src/recipe.cpp 
+                src/grocerylist.cpp )
+
 
 # Link test executables with IngredientLib, GoogleTest, and GoogleMock
 target_link_libraries(runTests IngredientLib gtest gtest_main gmock gmock_main pthread)

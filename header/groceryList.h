@@ -15,12 +15,13 @@ private:
 public:
     GroceryList(Inventory* inv) : inventory(inv) {}
 
-    void addIngredient(const string& name, int qty);
-    void deleteIngredient(const string& name);
+    void addIngredient();
+    void deleteIngredient();
     void editIngredient(const string& name, int newQty);
     void purchaseIngredient(const string& name);
     void purchaseAll();
     void displayGroceryList() const;
+    void displayMenu();
     void run(GroceryList* gl);
 };
 
