@@ -3,38 +3,39 @@
 #include <iomanip>
 #include <ctime>
 #include <limits>
+#include <algorithm>
 
-void GroceryList::addIngredient() {
-    string name;
-    int qty;
-    
-    // Ask the user for the ingredient name and quantity to add
-    cout << "Enter the name of the ingredient you want to add: ";
-    cin >> name;
-    cout << "Enter the quantity: ";
-    cin >> qty;
-
-    // Add the ingredient to the grocery list
-    groceryItems.emplace_back(name, qty); // Assuming `Ingredient` class has a constructor that takes a name and quantity.
+void GroceryList::addIngredient(const string& name, int qty) {
+    groceryItems.emplace_back(name, qty);
     cout << name << " has been added to the grocery list with quantity " << qty << "." << endl;
 }
 
-void GroceryList::deleteIngredient() {
-    string name;
-    // Ask the user for the ingredient name to delete
-    cout << "Enter the name of the ingredient you want to delete: ";
-    cin >> name;
+void GroceryList::deleteIngredient(const string& name) {
+    auto it = find_if(groceryItems.begin(), groceryItems.end(), [&name](const Ingredient& ingredient) {
+        return ingredient.getName() == name;
+    });
 
-    // Loop through the groceryItems vector to find the ingredient
-    for (auto it = groceryItems.begin(); it != groceryItems.end(); ++it) {
-        if (it->getName() == name) {
-            groceryItems.erase(it); // Remove the ingredient from the vector
-            cout << name << " has been removed from the grocery list." << endl;
-            return;
-        }
+    if (it != groceryItems.end()) {
+        groceryItems.erase(it); // Remove the ingredient from the vector
+        cout << name << " has been removed from the grocery list." << endl;
+    } else {
+        cout << name << " not found in the grocery list." << endl;
     }
-    cout << name << " not found in the grocery list." << endl; // Ingredient not found
 }
+
+void GroceryList::editIngredient(const string& name, int newQty) {
+    auto it = find_if(groceryItems.begin(), groceryItems.end(), [&name](const Ingredient& ingredient) {
+        return ingredient.getName() == name;
+    });
+
+    if (it != groceryItems.end()) {
+        it->setQuantity(newQty); // Update the quantity
+        cout << name << " quantity has been updated to " << newQty << "." << endl;
+    } else {
+        cout << "Ingredient " << name << " not found in the grocery list." << endl;
+    }
+}
+
 
 void GroceryList::displayGroceryList() const {
     if (groceryItems.empty()) {
@@ -76,6 +77,9 @@ void GroceryList::displayMenu() {
 
 void GroceryList::run(GroceryList* gl) {
     int choice = 0;
+    string name;
+    int qty;
+
     cout << "===== Grocery List Screen =====" << endl;
     cout << endl;
 
@@ -87,30 +91,27 @@ void GroceryList::run(GroceryList* gl) {
         cin >> choice;
 
         if (choice == 1) {
-            cout << "Adding ingredient..." << endl;
-            cout << endl;
-            gl->addIngredient();
-            cout << endl;
+            cout << "Enter the name of the ingredient you want to add: ";
+            cin >> name;
+            cout << "Enter the quantity: ";
+            cin >> qty;
+            gl->addIngredient(name, qty);
             gl->displayMenu();
-            continue;
         } else if (choice == 2) {
-            cout << "Deleting ingredient..." << endl;
-            cout << endl;
-            gl->deleteIngredient();
+            cout << "Enter the name of the ingredient you want to delete: ";
+            cin >> name;
+            gl->deleteIngredient(name);
+            gl->displayMenu();
+        } else if (choice == 3) {
+            string name;
+            int newQty;
+            cout << "Enter ingredient name to edit: ";
+            cin >> name;
+            cout << "Enter new quantity: ";
+            cin >> newQty;
+            gl->editIngredient(name, newQty);
             cout << endl;
             gl->displayMenu();
-            continue;
-        // } else if (choice == 3) {
-        //     string name;
-        //     int newQty;
-        //     cout << "Enter ingredient name to edit: ";
-        //     cin >> name;
-        //     cout << "Enter new quantity: ";
-        //     cin >> newQty;
-        //     gl->editIngredient(name, newQty);
-        //     cout << endl;
-        //     gl->displayMenu();
-        //     continue;
         // } else if (choice == 4) {
         //     cout << "Displaying grocery list..." << endl;
         //     cout << endl;

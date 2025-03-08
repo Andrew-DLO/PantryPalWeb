@@ -15,8 +15,8 @@ private:
 public:
     GroceryList(Inventory* inv) : inventory(inv) {}
 
-    void addIngredient();
-    void deleteIngredient();
+    void addIngredient(const string& name, int qty);
+    void deleteIngredient(const string& name);
     void editIngredient(const string& name, int newQty);
     void purchaseIngredient(const string& name);
     void purchaseAll();

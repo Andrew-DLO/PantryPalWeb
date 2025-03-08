@@ -5,11 +5,10 @@
 
 using namespace std;
 
-#ifndef TESTING  // Exclude stub functions during testing
 namespace inventory {
     void run(Inventory* inv) {
         // std::cout << "Inventory screen stub function.\n";
-        inv->run();
+        inv->run(inv);
     }
 }
 
@@ -21,10 +20,9 @@ namespace recipe {
 
 namespace grocerylist {
     void run(GroceryList* gl) {
-        gl->run();
+        gl->run(gl);
     }
 }
-#endif  // TESTING
 
 #ifndef TESTING  // Exclude main() during testing
 int main() {
