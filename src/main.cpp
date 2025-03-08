@@ -1,13 +1,16 @@
 #include <iostream>
 #include "../header/mainMenu.h"
 #include "../header/inventory.h"
+#include "../header/recipeScreen.h" 
+#include "../header/groceryList.h"
 
 using namespace std;
 
+#ifndef TESTING  // Exclude stub functions during testing
 namespace inventory {
     void run(Inventory* inv) {
         // std::cout << "Inventory screen stub function.\n";
-        inv->run(inv);
+        inv->run();
     }
 }
 
@@ -17,12 +20,12 @@ namespace recipe {
     }
 }
 
-
 namespace grocerylist {
     void run(GroceryList* gl) {
         gl->run(gl);
     }
 }
+#endif
 
 #ifndef TESTING  // Exclude main() during testing
 int main() {

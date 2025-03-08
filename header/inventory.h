@@ -26,7 +26,7 @@ class Inventory {
         void updateIngredient();
         void deleteIngredient();
         const vector<Ingredient>& getIngredients() const { return inventory; }
-        void run(Inventory* inv);
+        void run();
 };
 
 #endif // INVENTORY_H

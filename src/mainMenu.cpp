@@ -2,14 +2,15 @@
 #include "../header/mainMenu.h"
 #include "../header/inventory.h"
 #include "../header/recipeScreen.h"  // Include recipe screen
+#include "../header/groceryList.h"
 
 using namespace std;
 
 namespace inventory { void run(Inventory* inv);}  
 namespace recipe { void run(Inventory* inv); }
-namespace grocerylist { void run(); }
+namespace grocerylist { void run(Inventory* inv); }
 
-int mainMenu(Inventory* inv) {
+int mainMenu(Inventory* inv, RecipeScreen* recipeScreen) {
     int choice = 0;
     while (choice != 4) {
         cout << "\n===== Pantry Pal Main Menu =====" << endl;
@@ -28,7 +29,7 @@ int mainMenu(Inventory* inv) {
         }
 
         if (choice == 1) inventory::run(inv);
-        else if (choice == 2) recipeScreen->run();  // ✅ Use the existing recipeScreen pointer
+        else if (choice == 2) recipeScreen->run();  //Use the existing recipeScreen pointer
         else if (choice == 3) grocerylist::run();
         else if (choice == 4) {
             cout << "📌 Saving data before exit...\n";
