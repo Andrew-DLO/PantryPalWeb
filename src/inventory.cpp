@@ -61,14 +61,6 @@ void Inventory::addIngredient() {//DONE
 
     inventory.push_back(Ingredient(name, quantity, expDate));
     cout << "Ingredient (" << name << ") added to inventory." << endl;
-
-    cout << "Would you like to add another ingredient? (Y/N): ";
-    char choice;
-    cin >> choice;
-    
-    if (toupper(choice) == 'Y') {
-        addIngredient();
-    }
 }
 
 void Inventory::updateIngredient() { //DONE
@@ -280,6 +272,18 @@ void Inventory::run() { //DONE
             cout << "Adding ingredient..." << endl;
             cout << endl;
             addIngredient();
+            char choice = 'Y';
+            while (choice = 'Y') {
+                cout << "Would you like to add another ingredient? (Y/N): ";
+                char choice;
+                cin >> choice;
+                choice = toupper(choice);
+                if (choice == 'Y') {
+                    addIngredient();
+                } else if (choice == 'N') {
+                    break;
+                } 
+            }
             cout << endl;
             displayMenu();
             continue;
