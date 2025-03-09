@@ -20,7 +20,8 @@ class Inventory {
         }
         bool checkExist(const string& name) const;
         Ingredient getIngredientFromInventoryList(const string& name) const;
-        //bool isValidDate(const string& date) const;
+        bool isValidDate(const string& date) const;
+        bool isValidQuantity(const double& quantity) const;
         void displayMenu();
         void displayInventory();
         void updateIngredient();

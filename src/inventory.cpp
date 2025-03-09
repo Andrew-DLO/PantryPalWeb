@@ -26,6 +26,63 @@ vector<string> Inventory::getExpiringSoon() {
     return expiringItems;
 }
 
+bool Inventory::isValidDate(const string& date) const {
+    if (date.length() != 10) {
+        return false;
+    }
+
+    for (int i = 0; i < date.length(); i++) {
+        if (i == 2 || i == 5) {
+            if (date[i] != '/') {
+                return false;
+            }
+        } 
+        else {
+            if (!isdigit(date[i])) return false;
+        }
+    }
+
+    int month = stoi(date.substr(0, 2));
+    int day = stoi(date.substr(3, 2));
+    int year = stoi(date.substr(6, 4));
+
+    if (month < 1 || month > 12 || day < 1 || day > 31) {
+        cout << "Invalid date. Please enter a valid date." << endl;
+        return false;
+    }
+
+    if (month == 2) {
+        bool isLeapYear = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+        if (isLeapYear && day > 29) {
+            cout << "Invalid date. Please enter a valid date." << endl;
+            return false;
+        }
+        if (!isLeapYear && day > 28) {
+            cout << "Invalid date. Please enter a valid date." << endl;
+            return false;
+        }
+    }
+
+    if ((month == 4 || month == 6 || month == 9 || month == 11) && day > 30) {
+        cout << "Invalid date. Please enter a valid date." << endl;
+        return false;
+    }
+
+    return true;
+    
+}
+
+bool Inventory::isValidQuantity(const double& quantity) const {
+    
+    
+    if (quantity < 0) {
+        return false;
+    }
+
+    return true;
+
+}
+
 bool Inventory::checkExist(const string& name) const { //DONE
     for (int i = 0; i < inventory.size(); i++) {
         if (inventory[i].getName() == name) {
@@ -50,13 +107,30 @@ void Inventory::addIngredient() {//DONE
         return;
     }
 
-    cout << "Enter the quantity of the ingredient you would like to add: ";
     double quantity;
-    cin >> quantity;
+    while (true) {
+        cout << "Enter the quantity of the ingredient you would like to add: ";
+        cin >> quantity;
+        if (cin.fail() || !isValidQuantity(quantity)) {
+            cin.clear(); // clear the error state
+            cin.ignore(numeric_limits<streamsize>::max(), '\n'); // discard invalid input
+            cout << "Invalid input. Please enter a positive number." << endl;
+        } else {
+            break;
+        }
+    }
     
-    cout << "Enter the expiration date of the ingredient (mm/dd/yyyy): ";
+    
     string expirationInput;
-    cin >> expirationInput;
+    do {
+        cout << "Enter the expiration date of the ingredient (mm/dd/yyyy): ";
+        cin >> expirationInput;
+        if (!isValidDate(expirationInput)) {
+            cout << "Invalid date format. Please try again." << endl;
+        }
+    } while (!isValidDate(expirationInput));
+
+
     tm expDate = Ingredient::userTimeInput(expirationInput);
 
     inventory.push_back(Ingredient(name, quantity, expDate));
@@ -99,9 +173,18 @@ void Inventory::updateIngredient() { //DONE
             cout << "Would you like to update Quantity? (Y/N): ";
             cin >> choice;
             if (toupper(choice) == 'Y') {
-                cout << "Enter the new quantity: ";
                 double quantity;
-                cin >> quantity;
+                while (true) {
+                    cout << "Enter the new quantity: ";
+                    cin >> quantity;
+                    if (cin.fail() || !isValidQuantity(quantity)) {
+                        cin.clear(); // clear the error state
+                        cin.ignore(numeric_limits<streamsize>::max(), '\n'); // discard invalid input
+                        cout << "Invalid input. Please enter a positive number." << endl;
+                    } else {
+                        break;
+                    }
+                }
                 inventory[i].setQuantity(quantity);
                 cout << "Quantity updated." << endl;
             }
@@ -109,9 +192,14 @@ void Inventory::updateIngredient() { //DONE
             cout << "Would you like to update Expiration Date? (Y/N): ";
             cin >> choice;
             if (toupper(choice) == 'Y') {
-                cout << "Enter the new expiration date (mm/dd/yyyy): ";
                 string expirationInput;
-                cin >> expirationInput;
+                do {
+                    cout << "Enter the new expiration date (mm/dd/yyyy): ";
+                    cin >> expirationInput;
+                    if (!isValidDate(expirationInput)) {
+                        cout << "Invalid date format. Please try again." << endl;
+                    }
+                } while (!isValidDate(expirationInput));
                 tm expDate = Ingredient::userTimeInput(expirationInput);
                 inventory[i].setexpirationDate(expDate);
                 cout << "Expiration date updated." << endl;
@@ -264,7 +352,6 @@ void Inventory::loadFromFile(const string& filename) {
     inFile.close();
     cout << "Inventory successfully loaded from " << filename << endl;
 }
-
 
 void Inventory::run() { //DONE
     int choice = 0;
