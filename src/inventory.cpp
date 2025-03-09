@@ -26,7 +26,7 @@ vector<string> Inventory::getExpiringSoon() {
     return expiringItems;
 }
 
-bool Inventory::isValidDate(const string& date) const {
+bool Inventory::isValidDate(const string& date) const { //DONE
     if (date.length() != 10) {
         return false;
     }
@@ -68,7 +68,7 @@ bool Inventory::isValidDate(const string& date) const {
     
 }
 
-bool Inventory::isValidQuantity(const double& quantity) const {
+bool Inventory::isValidQuantity(const double& quantity) const { //DONE
     
     
     if (quantity <= 0) {
