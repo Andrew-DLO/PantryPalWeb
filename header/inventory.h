@@ -24,7 +24,7 @@ class Inventory {
         bool isValidQuantity(const double& quantity) const;
         void displayMenu();
         void displayInventory();
-        void updateIngredient();
+        virtual void updateIngredient();
         void deleteIngredient();
         const vector<Ingredient>& getIngredients() const { return inventory; }
         void run();
