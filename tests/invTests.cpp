@@ -447,3 +447,120 @@ TEST(GetIngredientFromInventoryListTest, EmptyInventory) {
     Ingredient ing = inv.getIngredientFromInventoryList("ANY");
     EXPECT_EQ(ing.getName(), "");
 }
+
+TEST(InventoryTests, AddSameIngredientDifferentExpirationDates) {
+    Inventory inv;
+    istringstream input("Apple\n5\n12/31/2025\nApple\n10\n01/01/2026\nN\n");
+    cin.rdbuf(input.rdbuf());
+
+    inv.addIngredient(); // Add Apple (exp: 12/31/2025)
+    inv.addIngredient(); // Add Apple again (exp: 01/01/2026)
+
+    ASSERT_EQ(inv.getIngredients().size(), 2);
+    EXPECT_EQ(inv.getIngredients()[0].getName(), "APPLE");
+    EXPECT_EQ(formatDate(inv.getIngredients()[0].getexpirationDate()), "12/31/2025");
+    EXPECT_EQ(inv.getIngredients()[1].getName(), "APPLE");
+    EXPECT_EQ(formatDate(inv.getIngredients()[1].getexpirationDate()), "01/01/2026");
+}
+
+TEST(UpdateIngredientTest, InvalidInputs) {
+    istringstream input1("APPLE\n10\n12/31/2023\n");
+    auto origCin = cin.rdbuf();
+    cin.rdbuf(input1.rdbuf());
+    Inventory inv;
+    inv.addIngredient();
+    cin.rdbuf(origCin);
+
+    // Try to update the name with an empty string
+    istringstream input2("APPLE\nY\n\nN\nN\n");
+    origCin = cin.rdbuf();
+    cin.rdbuf(input2.rdbuf());
+    inv.updateIngredient();
+    cin.rdbuf(origCin);
+
+    // Name should remain unchanged
+    EXPECT_TRUE(inv.checkExist("APPLE"));
+
+    // Try to update the quantity with an invalid number (-5)
+    istringstream input3("APPLE\nN\nY\n-5\nN\n");
+    origCin = cin.rdbuf();
+    cin.rdbuf(input3.rdbuf());
+    inv.updateIngredient();
+    cin.rdbuf(origCin);
+
+    Ingredient ing = inv.getIngredientFromInventoryList("APPLE");
+    EXPECT_EQ(ing.getQuantity(), 10); // Quantity should not have changed
+
+    // Try to update the expiration date with an invalid date
+    istringstream input4("APPLE\nN\nN\nY\n13/32/2023\n");
+    origCin = cin.rdbuf();
+    cin.rdbuf(input4.rdbuf());
+    inv.updateIngredient();
+    cin.rdbuf(origCin);
+
+    EXPECT_EQ(formatDate(ing.getexpirationDate()), "12/31/2023"); // Date should not have changed
+}
+
+TEST(DeleteIngredientTest, DeleteSpecificExpiration) {
+    Inventory inv;
+    istringstream input("Apple\n5\n12/31/2025\nApple\n10\n01/01/2026\n");
+    cin.rdbuf(input.rdbuf());
+    inv.addIngredient();
+    inv.addIngredient();
+
+    istringstream input2("Apple\nY\n12/31/2025\nN\n");
+    auto origCin = cin.rdbuf();
+    cin.rdbuf(input2.rdbuf());
+    inv.deleteIngredient();
+    cin.rdbuf(origCin);
+
+    ASSERT_EQ(inv.getIngredients().size(), 1);
+    EXPECT_EQ(formatDate(inv.getIngredients()[0].getexpirationDate()), "01/01/2026");
+}
+
+TEST(InventoryTests, AddIngredientWithEmptyName) {
+    Inventory inv;
+    istringstream input("\n5\n12/31/2025\nN\n");
+    cin.rdbuf(input.rdbuf());
+
+    inv.addIngredient();
+
+    EXPECT_TRUE(inv.getIngredients().empty());
+}
+
+TEST(IsValidDateTest, LeapYearValidDate) {
+    Inventory inv;
+    EXPECT_TRUE(inv.isValidDate("02/29/2024")); // 2024 is a leap year
+}
+
+TEST(IsValidDateTest, LeapYearInvalidDate) {
+    Inventory inv;
+    EXPECT_FALSE(inv.isValidDate("02/29/2023")); // 2023 is not a leap year
+}
+
+TEST(IsValidDateTest, YearOutOfBounds) {
+    Inventory inv;
+    EXPECT_FALSE(inv.isValidDate("12/31/1899")); // Too old
+    EXPECT_FALSE(inv.isValidDate("12/31/2101")); // Too far in the future
+}
+
+TEST(InventoryTests, AddIngredientWithExtraSpaces) {
+    Inventory inv;
+    istringstream input("  Apple   \n5\n12/31/2025\nN\n");
+    cin.rdbuf(input.rdbuf());
+
+    inv.addIngredient();
+
+    ASSERT_EQ(inv.getIngredients().size(), 1);
+    ASSERT_EQ(inv.getIngredients()[0].getName(), "APPLE");
+}
+
+TEST(InventoryTests, CheckExistWithWhitespace) {
+    Inventory inv;
+    istringstream input("Apple\n5\n12/31/2025\n");
+    cin.rdbuf(input.rdbuf());
+    inv.addIngredient();
+
+    EXPECT_FALSE(inv.checkExist(" Apple "));
+    EXPECT_TRUE(inv.checkExist("APPLE"));
+}
