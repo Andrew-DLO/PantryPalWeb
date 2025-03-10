@@ -22,7 +22,7 @@ public:
     void purchaseAll();
     void displayGroceryList() const;
     void displayMenu();
-    static void run(GroceryList* gl);
+    void run();
 };
 
 #endif // GROCERYLIST_H

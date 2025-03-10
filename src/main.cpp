@@ -21,7 +21,7 @@ namespace recipe {
 }
 
 namespace grocerylist {
-    void run(GroceryList* gl) {
+    void run(Inventory* inv, GroceryList* gl) {
         gl->run(gl);
     }
 }

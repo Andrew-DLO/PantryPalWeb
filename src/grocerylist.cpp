@@ -75,7 +75,7 @@ void GroceryList::displayMenu() {
     cout << "Enter your choice: ";
 }
 
-void GroceryList::run(GroceryList* gl) {
+void GroceryList::run() {
     int choice = 0;
     string name;
     int qty;
