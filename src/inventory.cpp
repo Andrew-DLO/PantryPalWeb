@@ -26,6 +26,59 @@ vector<string> Inventory::getExpiringSoon() {
     return expiringItems;
 }
 
+bool Inventory::isValidDate(const string& date) const { //DONE
+    if (date.length() != 10) {
+        return false;
+    }
+
+    for (int i = 0; i < date.length(); i++) {
+        if (i == 2 || i == 5) {
+            if (date[i] != '/') {
+                return false;
+            }
+        } 
+        else {
+            if (!isdigit(date[i])) return false;
+        }
+    }
+
+    int month = stoi(date.substr(0, 2));
+    int day = stoi(date.substr(3, 2));
+    int year = stoi(date.substr(6, 4));
+
+    if (month < 1 || month > 12 || day < 1 || day > 31) {
+        return false;
+    }
+
+    if (month == 2) {
+        bool isLeapYear = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+        if (isLeapYear && day > 29) {
+            return false;
+        }
+        if (!isLeapYear && day > 28) {
+            return false;
+        }
+    }
+
+    if ((month == 4 || month == 6 || month == 9 || month == 11) && day > 30) {
+        return false;
+    }
+
+    return true;
+    
+}
+
+bool Inventory::isValidQuantity(const double& quantity) const { //DONE
+    
+    
+    if (quantity < 0) {
+        return false;
+    }
+
+    return true;
+
+}
+
 bool Inventory::checkExist(const string& name) const { //DONE
     for (int i = 0; i < inventory.size(); i++) {
         if (inventory[i].getName() == name) {
@@ -50,28 +103,39 @@ void Inventory::addIngredient() {//DONE
         return;
     }
 
-    cout << "Enter the quantity of the ingredient you would like to add: ";
     double quantity;
-    cin >> quantity;
+    while (true) {
+        cout << "Enter the quantity of the ingredient you would like to add: ";
+        cin >> quantity;
+        if (cin.fail() || !isValidQuantity(quantity)) {
+            cin.clear(); // clear the error state
+            cin.ignore(numeric_limits<streamsize>::max(), '\n'); // discard invalid input
+            cout << "Invalid input. Please enter a positive number greater than 0." << endl;
+        } else {
+            break;
+        }
+    }
     
-    cout << "Enter the expiration date of the ingredient (mm/dd/yyyy): ";
+    
     string expirationInput;
-    cin >> expirationInput;
+    do {
+        cout << "Enter the expiration date of the ingredient (mm/dd/yyyy): ";
+        cin >> expirationInput;
+        if (!isValidDate(expirationInput)) {
+            cout << "Invalid date. Please try again." << endl;
+        }
+    } while (!isValidDate(expirationInput));
+
+
     tm expDate = Ingredient::userTimeInput(expirationInput);
 
     inventory.push_back(Ingredient(name, quantity, expDate));
     cout << "Ingredient (" << name << ") added to inventory." << endl;
 
-    cout << "Would you like to add another ingredient? (Y/N): ";
-    char choice;
-    cin >> choice;
-    
-    if (toupper(choice) == 'Y') {
-        addIngredient();
-    }
 }
 
 void Inventory::updateIngredient() { //DONE
+
     cout << "What is the name of the ingredient you would like to update? ";
     string name;
     cin >> name;
@@ -84,11 +148,22 @@ void Inventory::updateIngredient() { //DONE
         if (inventory[i].getName() == name) {
             cout << "Ingredient found." << endl;
             
-            cout << "Current Ingredient Information (Name, Quantity, and Expiration Date)" << inventory[i].getName() << ", " << inventory[i].getQuantity() << ", " << put_time(&inventory[i].getexpirationDate(), "%Y-%m-%d") << endl;
-            cout << "Would you like to update Name? (Y/N): ";
+            cout << "Current Ingredient Information (Name, Quantity, and Expiration Date): " << inventory[i].getName() << ", " << inventory[i].getQuantity() << ", " << put_time(&inventory[i].getexpirationDate(), "%Y-%m-%d") << endl;
+            
             char choice;
-            cin >> choice;
-            if (toupper(choice) == 'Y') {
+            
+            // Update Name
+            while (true) {
+                cout << "Would you like to update Name? (Y/N): ";
+                cin >> choice;
+                choice = toupper(choice);
+                if (choice == 'Y' || choice == 'N') {
+                    break;
+                } else {
+                    cout << "Invalid input. Please enter 'Y' or 'N'." << endl;
+                }
+            }
+            if (choice == 'Y') {
                 cout << "Enter the new name: ";
                 string newName;
                 cin >> newName;
@@ -96,41 +171,64 @@ void Inventory::updateIngredient() { //DONE
                 cout << "Name updated." << endl;
             }
 
-            cout << "Would you like to update Quantity? (Y/N): ";
-            cin >> choice;
-            if (toupper(choice) == 'Y') {
-                cout << "Enter the new quantity: ";
+            choice = 'Y';
+            // Update Quantity
+            while (true) {
+                cout << "Would you like to update Quantity? (Y/N): ";
+                cin >> choice;
+                choice = toupper(choice);
+                if (choice == 'Y' || choice == 'N') {
+                    break;
+                } else {
+                    cout << "Invalid input. Please enter 'Y' or 'N'." << endl;
+                }
+            }
+            if (choice == 'Y') {
                 double quantity;
-                cin >> quantity;
+                while (true) {
+                    cout << "Enter the new quantity: ";
+                    cin >> quantity;
+                    if (cin.fail() || !isValidQuantity(quantity)) {
+                        cin.clear(); // clear the error state
+                        cin.ignore(numeric_limits<streamsize>::max(), '\n'); // discard invalid input
+                        cout << "Invalid input. Please enter a positive number greater than 0." << endl;
+                    } else {
+                        break;
+                    }
+                }
                 inventory[i].setQuantity(quantity);
                 cout << "Quantity updated." << endl;
             }
 
-            cout << "Would you like to update Expiration Date? (Y/N): ";
-            cin >> choice;
-            if (toupper(choice) == 'Y') {
-                cout << "Enter the new expiration date (mm/dd/yyyy): ";
+            choice = 'Y';
+            // Update Expiration Date
+            while (true) {
+                cout << "Would you like to update Expiration Date? (Y/N): ";
+                cin >> choice;
+                choice = toupper(choice);
+                if (choice == 'Y' || choice == 'N') {
+                    break;
+                } else {
+                    cout << "Invalid input. Please enter 'Y' or 'N'." << endl;
+                }
+            }
+            if (choice == 'Y') {
                 string expirationInput;
-                cin >> expirationInput;
+                do {
+                    cout << "Enter the new expiration date (mm/dd/yyyy): ";
+                    cin >> expirationInput;
+                    if (!isValidDate(expirationInput)) {
+                        cout << "Invalid date. Please try again." << endl;
+                    }
+                } while (!isValidDate(expirationInput));
                 tm expDate = Ingredient::userTimeInput(expirationInput);
                 inventory[i].setexpirationDate(expDate);
                 cout << "Expiration date updated." << endl;
             }
             return;
         }
-        else {
-            cout << "Ingredient not found." << endl;
-            cout << "Would you like to try again? (Y/N): ";
-            char choice;
-            cin >> choice;
-            if (toupper(choice) == 'Y') {
-                updateIngredient();
-            }
-            else {
-                return;
-            }
-        }
     }
+    cout << "Ingredient not found." << endl;
 }
 
 void Inventory::deleteIngredient() {
@@ -187,7 +285,7 @@ void Inventory::displayMenu() { //DONE
     cout << "5. View Grocery List" << endl;
     cout << "6. Return to Main Menu" << endl;
     cout << endl;
-    cout << "Enter your choice: "; 
+    // cout << "Enter your choice: "; 
 }
 
 void Inventory::displayInventory() { //DONE
@@ -268,48 +366,90 @@ void Inventory::loadFromFile(const string& filename) {
 void Inventory::run() { //DONE
     int choice = 0;
     cout << "===== Inventory Screen =====" << endl;
-        cout << endl;
-        displayInventory();
-        cout << endl;
-        displayMenu();
-    while(true) {
+    cout << endl;
+    displayInventory();
+    cout << endl;
+    displayMenu();
+    
+    while (true) {
+        cout << "Enter your choice: ";
         cin >> choice;
 
-        if (choice == 1) {
-            cout << "Adding ingredient..." << endl;
-            cout << endl;
-            addIngredient();
-            cout << endl;
-            displayMenu();
-            continue;
-        } else if (choice == 2) {
-            cout << "Updating ingredient..." << endl;
-            cout << endl;
-            updateIngredient();
-            cout << endl;
-            displayMenu();
-            continue;
-        } else if (choice == 3) {
-            cout << "Deleting ingredient..." << endl;
-            cout << endl;
-            deleteIngredient();
-            cout << endl;
-            displayMenu();
-            continue;
-        } else if (choice == 4) {
-            cout << "Displaying inventory..." << endl;
-            cout << endl;
-            displayInventory();
-            displayMenu();
-            continue;
-        } else if (choice == 5) {
-            cout << "Viewing Grocery list..." << endl;
-            return; //change once grocery list is implemented, currently just returns to main menu screen
-        } else if (choice == 6) {
-            cout << "Returning to Main Menu..." << endl;
-            return;
-        } else {
+        if (cin.fail() || choice < 1 || choice > 6) {
+            cin.clear(); // clear the error state
+            cin.ignore(numeric_limits<streamsize>::max(), '\n'); // discard invalid input
             cout << "Invalid choice. Please enter a number between 1 and 6." << endl;
+            continue;
+        }
+
+        switch (choice) {
+            case 1:
+                cout << "Adding ingredient..." << endl;
+                cout << endl;
+                addIngredient();
+                while (true) {
+                    cout << "Would you like to add another ingredient? (Y/N): ";
+                    string option = "Y";
+                    cin.ignore();
+                    getline(cin, option);
+                    if (cin.fail() || toupper(option[0]) != 'Y') {
+                        return; // Exit the function if the input is not 'Y'
+                    } else {
+                        addIngredient();
+                    }
+                } 
+                cout << endl;
+                displayMenu();
+                break;
+            case 2:
+                cout << "Updating ingredient..." << endl;
+                cout << endl;
+                updateIngredient();
+                while (true) {
+                    cout << "Would you like to update another ingredient in the inventory? (Y/N): ";
+                    string option = "Y";
+                    cin.ignore();
+                    getline(cin, option);
+                    if (cin.fail() || toupper(option[0]) != 'Y') {
+                        return; // Exit the function if the input is not 'Y'
+                    } 
+                    else {
+                        updateIngredient();
+                    }
+                }
+                cout << endl;
+                displayMenu();
+                break;
+            case 3:
+                cout << "Deleting ingredient..." << endl;
+                cout << endl;
+                deleteIngredient();
+                while (true) {
+                    cout << "Would you like to delete another ingredient in the inventory? (Y/N): ";
+                    string option = "Y";
+                    cin.ignore();
+                    getline(cin, option);
+                    if (cin.fail() || toupper(option[0]) != 'Y') {
+                        return; // Exit the function if the input is not 'Y'
+                    } else {
+                        deleteIngredient();
+                    }
+                }
+                cout << endl;
+                displayMenu();
+                break;
+            case 4:
+                cout << "Displaying inventory..." << endl;
+                cout << endl;
+                displayInventory();
+                displayMenu();
+                break;
+            case 5:
+                cout << "Viewing Grocery list..." << endl;
+                return; // change once grocery list is implemented, currently just returns to main menu screen
+            case 6:
+                cout << "Returning to Main Menu..." << endl;
+                return;
         }
     }
 }
