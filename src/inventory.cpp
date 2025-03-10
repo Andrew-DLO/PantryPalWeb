@@ -132,17 +132,6 @@ void Inventory::addIngredient() {//DONE
     inventory.push_back(Ingredient(name, quantity, expDate));
     cout << "Ingredient (" << name << ") added to inventory." << endl;
 
-    cout << "Would you like to add another ingredient? (Y/N): ";
-    string choice;
-    cin.ignore(); // clear the newline character left in the buffer
-    getline(cin, choice);
-    
-    if (choice.empty() || toupper(choice[0]) != 'Y') {
-        return; // Exit the function if the input is not 'Y'
-    } else {
-        addIngredient();
-    }
-
 }
 
 void Inventory::updateIngredient() { //DONE
@@ -238,12 +227,11 @@ void Inventory::updateIngredient() { //DONE
         }
     }
     cout << "Ingredient not found." << endl;
-    cout << "Would you like to try again? (Y/N): ";
-    char choice;
-    cin >> choice;
-    if (toupper(choice) == 'Y') {
-        updateIngredient();
-    }
+    // char choice;
+    // cin >> choice;
+    // if (toupper(choice) == 'Y') {
+    //     updateIngredient();
+    // }
 }
 
 void Inventory::deleteIngredient() {
@@ -389,7 +377,7 @@ void Inventory::run() { //DONE
     while (true) {
         cout << "Enter your choice: ";
         cin >> choice;
-        
+
         if (cin.fail() || choice < 1 || choice > 6) {
             cin.clear(); // clear the error state
             cin.ignore(numeric_limits<streamsize>::max(), '\n'); // discard invalid input
@@ -402,6 +390,17 @@ void Inventory::run() { //DONE
                 cout << "Adding ingredient..." << endl;
                 cout << endl;
                 addIngredient();
+                while (true) {
+                    cout << "Would you like to add another ingredient? (Y/N): ";
+                    string option;
+                    cin.ignore();
+                    getline(cin, option);
+                    if (cin.fail() || toupper(option[0]) != 'Y') {
+                        return; // Exit the function if the input is not 'Y'
+                    } else {
+                        addIngredient();
+                    }
+                } 
                 cout << endl;
                 displayMenu();
                 break;
@@ -409,6 +408,18 @@ void Inventory::run() { //DONE
                 cout << "Updating ingredient..." << endl;
                 cout << endl;
                 updateIngredient();
+                while (true) {
+                    cout << "Would you like to update another ingredient in the inventory? (Y/N): ";
+                    string option;
+                    cin.ignore();
+                    getline(cin, option);
+                    if (cin.fail() || toupper(option[0]) != 'Y') {
+                        return; // Exit the function if the input is not 'Y'
+                    } 
+                    else {
+                        updateIngredient();
+                    }
+                }
                 cout << endl;
                 displayMenu();
                 break;
@@ -416,6 +427,17 @@ void Inventory::run() { //DONE
                 cout << "Deleting ingredient..." << endl;
                 cout << endl;
                 deleteIngredient();
+                while (true) {
+                    cout << "Would you like to delete another ingredient in the inventory? (Y/N): ";
+                    string option;
+                    cin.ignore();
+                    getline(cin, option);
+                    if (cin.fail() || toupper(option[0]) != 'Y') {
+                        return; // Exit the function if the input is not 'Y'
+                    } else {
+                        deleteIngredient();
+                    }
+                }
                 cout << endl;
                 displayMenu();
                 break;
