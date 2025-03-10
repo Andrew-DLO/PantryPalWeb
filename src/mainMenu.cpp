@@ -8,9 +8,9 @@ using namespace std;
 
 namespace inventory { void run(Inventory* inv);}  
 namespace recipe { void run(Inventory* inv); }
-namespace grocerylist { void run(Inventory* inv); }
+namespace grocerylist { void run(); }
 
-int mainMenu(Inventory* inv, RecipeScreen* recipeScreen) {
+int mainMenu(Inventory* inv, RecipeScreen* recipeScreen, GroceryList* gl) {
     int choice = 0;
     while (choice != 4) {
         cout << "\n===== Pantry Pal Main Menu =====" << endl;

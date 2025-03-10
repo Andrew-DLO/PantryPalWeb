@@ -22,7 +22,7 @@ namespace recipe {
 
 namespace grocerylist {
     void run(Inventory* inv, GroceryList* gl) {
-        gl->run(gl);
+        gl->run();
     }
 }
 #endif
@@ -43,6 +43,6 @@ int main() {
     cout << "- Simplify grocery shopping for items needed to make recipes" << endl;
     cout << "\nPlease select from the following options:\n";
 
-    return mainMenu(&inv, &recipeScreen);
+    return mainMenu(&inv, &recipeScreen, &gl);
 }
 #endif  // TESTING

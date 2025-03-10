@@ -83,9 +83,9 @@ void GroceryList::run() {
     cout << "===== Grocery List Screen =====" << endl;
     cout << endl;
 
-    gl->displayGroceryList();
+    displayGroceryList();
     cout << endl;
-    gl->displayMenu();
+    displayMenu();
 
     while (true) {
         cin >> choice;
@@ -95,13 +95,13 @@ void GroceryList::run() {
             cin >> name;
             cout << "Enter the quantity: ";
             cin >> qty;
-            gl->addIngredient(name, qty);
-            gl->displayMenu();
+            addIngredient(name, qty);
+            displayMenu();
         } else if (choice == 2) {
             cout << "Enter the name of the ingredient you want to delete: ";
             cin >> name;
-            gl->deleteIngredient(name);
-            gl->displayMenu();
+            deleteIngredient(name);
+            displayMenu();
         } else if (choice == 3) {
             string name;
             int newQty;
@@ -109,9 +109,9 @@ void GroceryList::run() {
             cin >> name;
             cout << "Enter new quantity: ";
             cin >> newQty;
-            gl->editIngredient(name, newQty);
+            editIngredient(name, newQty);
             cout << endl;
-            gl->displayMenu();
+            displayMenu();
         // } else if (choice == 4) {
         //     cout << "Displaying grocery list..." << endl;
         //     cout << endl;
