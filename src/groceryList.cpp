@@ -112,25 +112,25 @@ void GroceryList::run() {
             editIngredient(name, newQty);
             cout << endl;
             displayMenu();
-        // } else if (choice == 4) {
-        //     cout << "Displaying grocery list..." << endl;
-        //     cout << endl;
-        //     gl->displayGroceryList();
-        //     gl->displayMenu();
-        //     continue;
-        // } else if (choice == 5) {
-        //     string name;
-        //     cout << "Enter ingredient name to purchase: ";
-        //     cin >> name;
-        //     gl->purchaseIngredient(name);
-        //     cout << endl;
-        //     gl->displayMenu();
-        //     continue;
-        // } else if (choice == 6) {
-        //     gl->purchaseAll();
-        //     cout << endl;
-        //     gl->displayMenu();
-        //     continue;
+        } else if (choice == 4) {
+            cout << "Displaying grocery list..." << endl;
+            cout << endl;
+            gl->displayGroceryList();
+            gl->displayMenu();
+            continue;
+        } else if (choice == 5) {
+            string name;
+            cout << "Enter ingredient name to purchase: ";
+            cin >> name;
+            gl->purchaseIngredient(name);
+            cout << endl;
+            gl->displayMenu();
+            continue;
+        } else if (choice == 6) {
+            gl->purchaseAll();
+            cout << endl;
+            gl->displayMenu();
+            continue;
         } else if (choice == 7) {
             cout << "Returning to Main Menu..." << endl;
             return;
