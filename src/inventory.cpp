@@ -393,7 +393,7 @@ void Inventory::run() { //DONE
                     cin.ignore();
                     getline(cin, option);
                     if (cin.fail() || toupper(option[0]) != 'Y') {
-                        return; // Exit the function if the input is not 'Y'
+                        break; // Exit the function if the input is not 'Y'
                     } else {
                         addIngredient();
                     }
@@ -411,7 +411,7 @@ void Inventory::run() { //DONE
                     cin.ignore();
                     getline(cin, option);
                     if (cin.fail() || toupper(option[0]) != 'Y') {
-                        return; // Exit the function if the input is not 'Y'
+                        break; // Exit the function if the input is not 'Y'
                     } 
                     else {
                         updateIngredient();
@@ -430,7 +430,7 @@ void Inventory::run() { //DONE
                     cin.ignore();
                     getline(cin, option);
                     if (cin.fail() || toupper(option[0]) != 'Y') {
-                        return; // Exit the function if the input is not 'Y'
+                        break; // Exit the function if the input is not 'Y'
                     } else {
                         deleteIngredient();
                     }
