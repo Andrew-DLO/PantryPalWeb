@@ -27,7 +27,7 @@ namespace groceryList {
         gl->run();
     }
 }
-#endif  // TESTING
+#endif
 
 #ifndef TESTING  // Exclude main() during testing
 int main() {
@@ -38,6 +38,7 @@ int main() {
     inv.loadFromFile("inventoryList.txt");
     recipeScreen.loadFromFile("recipeList.txt");
 
+    GroceryList gl(&inv);
     cout << "\n===== Welcome to Pantry Pal! =====" << endl;
     cout << "This program is meant to help:" << endl;
     cout << "- Manage a household kitchen inventory," << endl;

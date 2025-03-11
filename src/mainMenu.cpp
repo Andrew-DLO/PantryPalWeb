@@ -30,7 +30,7 @@ int mainMenu(Inventory* inv, RecipeScreen* recipeScreen, GroceryList* gl) {  // 
         }
 
         if (choice == 1) inventory::run(inv);
-        else if (choice == 2) recipeScreen->run();  // ✅ Use the existing recipeScreen pointer
+        else if (choice == 2) recipeScreen->run();  //Use the existing recipeScreen pointer
         else if (choice == 3) gl->run();
         else if (choice == 4) {
             cout << "📌 Saving data before exit...\n";

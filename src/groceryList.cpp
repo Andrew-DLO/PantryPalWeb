@@ -29,7 +29,6 @@ void GroceryList::addIngredient() {
     cout << "Enter the name of the ingredient you would like to add (singular): ";
     string name;
     cin >> name;
-
     for (int i = 0; i < name.length(); i++) {
         name[i] = toupper(name[i]);
     }
