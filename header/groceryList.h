@@ -2,10 +2,12 @@
 #define GROCERYLIST_H
 
 #include <vector>
-#include "ingredient.h"
-#include "inventory.h"
+#include "../header/ingredient.h"
+#include "../header/inventory.h"
 
 using namespace std;
+
+class Inventory; //forward declaration since we have circular dependency
 
 class GroceryList {
 private:
@@ -16,7 +18,8 @@ public:
     GroceryList(Inventory* inv) : inventory(inv) {}
     const vector<Ingredient>& getGroceryItems() const { return groceryItems; } //for testing
     void addIngredient();
-    // void deleteIngredient();
+    void deleteIngredient();
+    void deleteIngredient(const string& name);
     void editIngredient();
     bool checkExist(const string& name) const;
     bool isValidQuantity(const double& quantity) const;

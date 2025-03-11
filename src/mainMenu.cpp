@@ -8,7 +8,7 @@ using namespace std;
 
 namespace inventory { void run(Inventory* inv);}  
 namespace recipe { void run(Inventory* inv); }
-namespace grocerylist { void run(); }
+namespace grocerylist { void run(Inventory* inv); }
 
 int mainMenu(Inventory* inv, RecipeScreen* recipeScreen, GroceryList* gl) {  // ✅ Accept RecipeScreen*
 

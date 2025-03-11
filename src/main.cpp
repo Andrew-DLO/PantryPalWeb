@@ -21,7 +21,7 @@ namespace recipe {
 }
 
 
-namespace grocerylist {
+namespace groceryList {
     void run(Inventory* inv, GroceryList* gl) {
         //std::cout << "Grocery List stub function.\n";
         gl->run();

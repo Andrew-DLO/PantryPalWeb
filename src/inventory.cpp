@@ -1,6 +1,7 @@
 #include "../header/inventory.h"
 #include "../header/ingredient.h"
 #include "../header/mainMenu.h"
+#include "../header/groceryList.h"
 
 #include <iostream>
 #include <string>
@@ -136,6 +137,20 @@ void Inventory::addIngredient() {//DONE
 
 void Inventory::addIngredient(const string& name, const double& quantity) {
     
+    if (checkExist(name)) {
+        cout << "Ingredient (" << name << ") already exists in inventory - Updating quantity instead..." << endl;
+        for (int i = 0; i < inventory.size(); i++) {
+            if (inventory[i].getName() == name) {
+                inventory[i].setQuantity(inventory[i].getQuantity() + quantity);
+                break;
+            }
+        }
+    }
+    else {
+        cout << "Ingredient (" << name << ") does not exist in inventory - Adding ingredient..." << endl;
+    }
+
+
     string expirationInput;
     do {
         cout << "Enter the expiration date of the ingredient (mm/dd/yyyy): ";
@@ -402,7 +417,7 @@ void Inventory::run() { //DONE
                 } 
                 cout << endl;
                 displayMenu();
-                break;
+                continue;
             case 2:
                 cout << "Updating ingredient..." << endl;
                 cout << endl;
@@ -421,7 +436,7 @@ void Inventory::run() { //DONE
                 }
                 cout << endl;
                 displayMenu();
-                break;
+                continue;
             case 3:
                 cout << "Deleting ingredient..." << endl;
                 cout << endl;
@@ -439,16 +454,17 @@ void Inventory::run() { //DONE
                 }
                 cout << endl;
                 displayMenu();
-                break;
+                continue;
             case 4:
                 cout << "Displaying inventory..." << endl;
                 cout << endl;
                 displayInventory();
                 displayMenu();
-                break;
+                continue;
             case 5:
                 cout << "Viewing Grocery list..." << endl;
-                return; // change once grocery list is implemented, currently just returns to main menu screen
+                return;
+                // gl->run(); // change once grocery list is implemented, currently just returns to main menu screen
             case 6:
                 cout << "Returning to Main Menu..." << endl;
                 return;
