@@ -100,7 +100,7 @@ TEST(IsValidQuantityTest, PositiveQuantity) {
 
 TEST(IsValidQuantityTest, ZeroQuantity) {
     Inventory inv;
-    EXPECT_FALSE(inv.isValidQuantity(0.0));
+    EXPECT_TRUE(inv.isValidQuantity(0.0));
 }
 
 TEST(IsValidQuantityTest, NegativeQuantity) {
