@@ -8,15 +8,15 @@
 int mainMenu(Inventory* inv, RecipeScreen* recipeScreen, GroceryList *gl) ;  // Forward declaration of mainMenu function
 
 namespace inventory {
-    void run();
+    void run(Inventory* inv);
 }
 
 namespace recipe {
-    void run();
+    void run(Inventory* inv, RecipeScreen* recipeScreen);
 }
 
 namespace grocerylist {
-    void run();
+    void run(Inventory *inv, GroceryList *gl);
 }
 
 #endif  // MAIN_MENU_H

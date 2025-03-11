@@ -1,7 +1,7 @@
 #include <iostream>
 #include "../header/mainMenu.h"
 #include "../header/inventory.h"
-#include "../header/recipeScreen.h" 
+#include "../header/recipeScreen.h"
 #include "../header/groceryList.h"
 
 using namespace std;
@@ -20,8 +20,10 @@ namespace recipe {
     }
 }
 
-namespace grocerylist {
+
+namespace groceryList {
     void run(Inventory* inv, GroceryList* gl) {
+        //std::cout << "Grocery List stub function.\n";
         gl->run();
     }
 }
@@ -31,6 +33,7 @@ namespace grocerylist {
 int main() {
     Inventory inv;
     RecipeScreen recipeScreen(inv);
+    GroceryList gl(&inv);
 
     inv.loadFromFile("inventoryList.txt");
     recipeScreen.loadFromFile("recipeList.txt");
