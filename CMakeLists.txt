@@ -9,6 +9,14 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/bin)
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/lib)
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/lib)
 
+# include(FetchContent)
+
+# FetchContent_Declare(
+#   googletest
+#   URL https://github.com/google/googletest/archive/refs/tags/release-1.11.0.zip
+# )
+# FetchContent_MakeAvailable(googletest)
+
 # Locate GoogleTest
 add_subdirectory(${CMAKE_SOURCE_DIR}/googletest) 
 
@@ -25,12 +33,14 @@ add_executable(runTests tests/ingredientClassTest.cpp)
 add_executable(runMainFunctionTests src/main.cpp src/mainMenu.cpp src/inventory.cpp src/recipeScreen.cpp src/recipe.cpp) # No main.cpp here!
 add_executable(runRecipeClassTests tests/RecipeClassTests.cpp src/recipe.cpp src/inventory.cpp src/ingredient.cpp)
 add_executable(runRecipeScreenTests tests/RecipeScreenTests.cpp src/recipeScreen.cpp src/recipe.cpp src/inventory.cpp src/ingredient.cpp)
+add_executable(runInventoryTests tests/invTests.cpp src/inventory.cpp src/ingredient.cpp)
 
 # Link test executables with IngredientLib, GoogleTest, and GoogleMock
 target_link_libraries(runTests IngredientLib gtest gtest_main gmock gmock_main pthread)
 target_link_libraries(runMainFunctionTests IngredientLib gtest gtest_main gmock gmock_main pthread)
 target_link_libraries(runRecipeClassTests IngredientLib gtest gtest_main gmock gmock_main pthread)
 target_link_libraries(runRecipeScreenTests IngredientLib gtest gtest_main gmock gmock_main pthread)
+target_link_libraries(runInventoryTests IngredientLib gtest gtest_main gmock gmock_main pthread)
 
 # Enable testing framework
 enable_testing()
@@ -40,5 +50,6 @@ add_test(NAME IngredientTests COMMAND runTests)
 add_test(NAME MainTests COMMAND runMainFunctionTests)
 add_test(NAME RecipeClassTests COMMAND runRecipeClassTests)
 add_test(NAME RecipeScreenTests COMMAND runRecipeScreenTests)
+add_test(NAME InventoryTests COMMAND runInventoryTests)
 
 enable_testing()

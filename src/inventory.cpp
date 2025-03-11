@@ -71,7 +71,7 @@ bool Inventory::isValidDate(const string& date) const { //DONE
 bool Inventory::isValidQuantity(const double& quantity) const { //DONE
     
     
-    if (quantity <= 0) {
+    if (quantity < 0) {
         return false;
     }
 
@@ -171,6 +171,7 @@ void Inventory::updateIngredient() { //DONE
                 cout << "Name updated." << endl;
             }
 
+            choice = 'Y';
             // Update Quantity
             while (true) {
                 cout << "Would you like to update Quantity? (Y/N): ";
@@ -199,6 +200,7 @@ void Inventory::updateIngredient() { //DONE
                 cout << "Quantity updated." << endl;
             }
 
+            choice = 'Y';
             // Update Expiration Date
             while (true) {
                 cout << "Would you like to update Expiration Date? (Y/N): ";
@@ -227,11 +229,6 @@ void Inventory::updateIngredient() { //DONE
         }
     }
     cout << "Ingredient not found." << endl;
-    // char choice;
-    // cin >> choice;
-    // if (toupper(choice) == 'Y') {
-    //     updateIngredient();
-    // }
 }
 
 void Inventory::deleteIngredient() {
@@ -392,7 +389,7 @@ void Inventory::run() { //DONE
                 addIngredient();
                 while (true) {
                     cout << "Would you like to add another ingredient? (Y/N): ";
-                    string option;
+                    string option = "Y";
                     cin.ignore();
                     getline(cin, option);
                     if (cin.fail() || toupper(option[0]) != 'Y') {
@@ -410,7 +407,7 @@ void Inventory::run() { //DONE
                 updateIngredient();
                 while (true) {
                     cout << "Would you like to update another ingredient in the inventory? (Y/N): ";
-                    string option;
+                    string option = "Y";
                     cin.ignore();
                     getline(cin, option);
                     if (cin.fail() || toupper(option[0]) != 'Y') {
@@ -429,7 +426,7 @@ void Inventory::run() { //DONE
                 deleteIngredient();
                 while (true) {
                     cout << "Would you like to delete another ingredient in the inventory? (Y/N): ";
-                    string option;
+                    string option = "Y";
                     cin.ignore();
                     getline(cin, option);
                     if (cin.fail() || toupper(option[0]) != 'Y') {
