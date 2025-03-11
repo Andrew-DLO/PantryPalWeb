@@ -1,4 +1,4 @@
-#include "../header/groceryList.h"
+#include "groceryList.h"
 #include <iostream>
 #include <iomanip>
 #include <ctime>
