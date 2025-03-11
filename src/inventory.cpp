@@ -247,6 +247,7 @@ void Inventory::updateIngredient() { //DONE
             return;
         }
     }
+    
     cout << "Ingredient not found." << endl;
 }
 
@@ -270,27 +271,9 @@ void Inventory::deleteIngredient() {
         if (it->getName() == name) {
             inventory.erase(it);
             cout << "Ingredient '" << name << "' deleted successfully." << endl;
-            cout << "Would you like to delete another ingredient? (Y/N): ";
-            char choice;
-            cin >> choice;
-            if (toupper(choice) == 'Y') {
-                deleteIngredient();
-            }
-            else {
-                return;
-            }
         }
         else {
             cout << "Ingredient '" << name << "' not found." << endl;
-            cout << "Would you like to try again? (Y/N): ";
-            char choice;
-            cin >> choice;
-            if (toupper(choice) == 'Y') {
-                deleteIngredient();
-            }
-            else {
-                return;
-            }
         }
     }
 }

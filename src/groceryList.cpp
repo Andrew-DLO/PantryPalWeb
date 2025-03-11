@@ -58,39 +58,103 @@ void GroceryList::addIngredient() {
 
 }
 
-// void GroceryList::deleteIngredient() {
+void GroceryList::deleteIngredient() {
 
-//     if (groceryItems.size() == 0) {
-//         cout << "Grocery List is empty, cannot delete any ingredients." << endl;
-//         return;
-//     }
-
-//     auto it = find_if(groceryItems.begin(), groceryItems.end(), [&name](const Ingredient& ingredient) {
-//         return ingredient.getName() == name;
-//     });
-
-//     if (it != groceryItems.end()) {
-//         groceryItems.erase(it); // Remove the ingredient from the vector
-//         cout << name << " has been removed from the grocery list." << endl;
-//     } else {
-//         cout << name << " not found in the grocery list." << endl;
-//     }
-//     cout << endl;
-// }
-
-void GroceryList::editIngredient() {
-    auto it = find_if(groceryItems.begin(), groceryItems.end(), [&name](const Ingredient& ingredient) {
-        groceryItems.getName() == name;
-    });
-
-    if (it != groceryItems.end()) {
-        it->setQuantity(newQty); // Update the quantity
-        cout << name << " quantity has been updated to " << newQty << "." << endl;
-    } else {
-        cout << "Ingredient " << name << " not found in the grocery list." << endl;
+    if (groceryItems.size() == 0) {
+        cout << "Grocery List is empty, cannot delete any ingredients." << endl;
+        return;
     }
 
-    cout << endl;
+    cout << "Enter the name of the ingredient to delete: ";
+    string name;
+    cin >> name;
+
+    for (int i = 0; i < name.length(); i++) {
+        name[i] = toupper(name[i]);
+    }
+    // Loop through inventory and delete the ingredient by name
+    for (auto it = inventory.begin(); it != inventory.end(); ++it) {
+        if (it->getName() == name) {
+            inventory.erase(it);
+            cout << "Ingredient '" << name << "' has been deleted successfully from the grocery list." << endl;
+        }
+        else {
+            cout << "Ingredient '" << name << "' not found in grocery list." << endl;
+        }
+    }
+
+}
+
+void GroceryList::editIngredient() {
+    cout << "Enter the name of the ingredient you would like to edit: ";
+    string name;
+    cin >> name;
+
+    for (int i = 0; i < name.length(); i++) {
+        name[i] = toupper(name[i]);
+    }
+
+    for (int i = 0; i < groceryList.size(); i++) {
+        if (groceryList[i].getName() == name) {
+            cout << "Ingredient found." << endl;
+            
+            cout << "Current Ingredient Information (Name, Quantity): " << groceryList[i].getName() << ", " << groceryList[i].getQuantity() << endl;
+            
+            char choice;
+            
+            // Update Name
+            while (true) {
+                cout << "Would you like to update Name? (Y/N): ";
+                cin >> choice;
+                choice = toupper(choice);
+                if (choice == 'Y' || choice == 'N') {
+                    break;
+                } else {
+                    cout << "Invalid input. Please enter 'Y' or 'N'." << endl;
+                }
+            }
+            if (choice == 'Y') {
+                cout << "Enter the new name: ";
+                string newName;
+                cin >> newName;
+                groceryList[i].setName(newName);
+                cout << "Name updated." << endl;
+            }
+
+            choice = 'Y';
+            // Update Quantity
+            while (true) {
+                cout << "Would you like to update Quantity? (Y/N): ";
+                cin >> choice;
+                choice = toupper(choice);
+                if (choice == 'Y' || choice == 'N') {
+                    break;
+                } else {
+                    cout << "Invalid input. Please enter 'Y' or 'N'." << endl;
+                }
+            }
+            if (choice == 'Y') {
+                double quantity;
+                while (true) {
+                    cout << "Enter the new quantity: ";
+                    cin >> quantity;
+                    if (cin.fail() || !isValidQuantity(quantity)) {
+                        cin.clear(); // clear the error state
+                        cin.ignore(numeric_limits<streamsize>::max(), '\n'); // discard invalid input
+                        cout << "Invalid input. Please enter a positive number greater than 0." << endl;
+                    } else {
+                        break;
+                    }
+                }
+                groceryList[i].setQuantity(quantity);
+                cout << "Quantity updated." << endl;
+            }
+            return;
+        }
+    }
+
+    cout << "Ingredient not found." << endl;
+    
 }
 
 void GroceryList::displayGroceryList() const {
@@ -118,7 +182,7 @@ void GroceryList::displayGroceryList() const {
     cout << endl;
 }
 
-void GroceryList::displayMenu() {
+void GroceryList::displayMenu() { //DONE
     cout << "Please select an option: " << endl;
     cout << "1. Add Ingredient" << endl;
     cout << "2. Edit Ingredient" << endl;
@@ -150,7 +214,7 @@ void GroceryList::purchaseIngredient() {
     }
 }
 
-void GroceryList::run() {
+void GroceryList::run() { //DONE
     int choice = 0;
 
     cout << "===== Grocery List Screen =====" << endl;
