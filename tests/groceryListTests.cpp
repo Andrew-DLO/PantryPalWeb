@@ -28,7 +28,7 @@ TEST_F(GroceryListTest, DeleteIngredient) {
 
 TEST_F(GroceryListTest, EditIngredient) {
     GroceryList groceryList(&inventory);
-    istringstream input("Apple\n5\n");
+    istringstream input("Apple\n5\nApple\nY\nBanana\nY\n10\nN\n");
     cin.rdbuf(input.rdbuf());
     groceryList.addIngredient();
     groceryList.editIngredient();
@@ -52,7 +52,7 @@ TEST_F(GroceryListTest, IsValidQuantity) {
 
 TEST_F(GroceryListTest, PurchaseIngredient) {
     GroceryList groceryList(&inventory);
-    istringstream input("Apple\n5\n");
+    istringstream input("Apple\n5\nApple\n03/20/2025\n");
     cin.rdbuf(input.rdbuf());
     groceryList.addIngredient();
     groceryList.purchaseIngredient();
@@ -61,7 +61,7 @@ TEST_F(GroceryListTest, PurchaseIngredient) {
 
 TEST_F(GroceryListTest, PurchaseAll) {
     GroceryList groceryList(&inventory);
-    istringstream input("Apple\n5\nBanana\n3\n");
+    istringstream input("Apple\n5\nBanana\n3\n03/20/2025\n03/21/2025\n");
     cin.rdbuf(input.rdbuf());
     groceryList.addIngredient();
     groceryList.addIngredient();

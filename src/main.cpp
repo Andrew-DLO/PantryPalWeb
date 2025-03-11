@@ -38,7 +38,6 @@ int main() {
     inv.loadFromFile("inventoryList.txt");
     recipeScreen.loadFromFile("recipeList.txt");
 
-    GroceryList gl(&inv);
     cout << "\n===== Welcome to Pantry Pal! =====" << endl;
     cout << "This program is meant to help:" << endl;
     cout << "- Manage a household kitchen inventory," << endl;
