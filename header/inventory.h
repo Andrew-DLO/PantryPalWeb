@@ -18,6 +18,7 @@ class Inventory {
         void addIngredient(const Ingredient& newIngredient) {
             inventory.push_back(newIngredient);
         }
+        void addIngredient(const string& name, const double& quantity);
         bool checkExist(const string& name) const;
         Ingredient getIngredientFromInventoryList(const string& name) const;
         bool isValidDate(const string& date) const;

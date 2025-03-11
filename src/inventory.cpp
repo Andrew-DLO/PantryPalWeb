@@ -134,6 +134,25 @@ void Inventory::addIngredient() {//DONE
 
 }
 
+void Inventory::addIngredient(const string& name, const double& quantity) {
+    
+    string expirationInput;
+    do {
+        cout << "Enter the expiration date of the ingredient (mm/dd/yyyy): ";
+        cin >> expirationInput;
+        if (!isValidDate(expirationInput)) {
+            cout << "Invalid date. Please try again." << endl;
+        }
+    } while (!isValidDate(expirationInput));
+
+
+    tm expDate = Ingredient::userTimeInput(expirationInput);
+
+    inventory.push_back(Ingredient(name, quantity, expDate));
+    cout << "Ingredient (" << name << ") added to inventory." << endl;
+
+}
+
 void Inventory::updateIngredient() { //DONE
 
     cout << "What is the name of the ingredient you would like to update? ";
@@ -393,7 +412,7 @@ void Inventory::run() { //DONE
                     cin.ignore();
                     getline(cin, option);
                     if (cin.fail() || toupper(option[0]) != 'Y') {
-                        return; // Exit the function if the input is not 'Y'
+                        break; // Exit the function if the input is not 'Y'
                     } else {
                         addIngredient();
                     }
@@ -411,7 +430,7 @@ void Inventory::run() { //DONE
                     cin.ignore();
                     getline(cin, option);
                     if (cin.fail() || toupper(option[0]) != 'Y') {
-                        return; // Exit the function if the input is not 'Y'
+                        break; // Exit the function if the input is not 'Y'
                     } 
                     else {
                         updateIngredient();
@@ -430,7 +449,7 @@ void Inventory::run() { //DONE
                     cin.ignore();
                     getline(cin, option);
                     if (cin.fail() || toupper(option[0]) != 'Y') {
-                        return; // Exit the function if the input is not 'Y'
+                        break; // Exit the function if the input is not 'Y'
                     } else {
                         deleteIngredient();
                     }
