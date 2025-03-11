@@ -156,7 +156,6 @@ void RecipeScreen::saveToFile(const string& filename) const {
     outFile.close();
 }
 
-
 void RecipeScreen::loadFromFile(const string& filename) {
     ifstream inFile(filename);
     if (!inFile) {

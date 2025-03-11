@@ -3,19 +3,20 @@
 
 #include "inventory.h"
 #include "recipeScreen.h"
+#include "groceryList.h"
 
-int mainMenu(Inventory* inv, RecipeScreen* recipeScreen) ;  // Forward declaration of mainMenu function
+int mainMenu(Inventory* inv, RecipeScreen* recipeScreen, GroceryList* gl) ;  // Forward declaration of mainMenu function
 
 namespace inventory {
-    void run();
+    void run(Inventory* inv);
 }
 
 namespace recipe {
-    void run();
+    void run(Inventory* inv, RecipeScreen* recipeScreen);
 }
 
 namespace grocerylist {
-    void run();
+    void run(Inventory *inv, GroceryList *gl);
 }
 
 #endif  // MAIN_MENU_H

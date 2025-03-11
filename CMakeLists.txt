@@ -22,15 +22,19 @@ add_library(IngredientLib src/ingredient.cpp)
 
 # Add test executables
 add_executable(runTests tests/ingredientClassTest.cpp)
-add_executable(runMainFunctionTests src/main.cpp src/mainMenu.cpp src/inventory.cpp src/recipeScreen.cpp src/recipe.cpp) # No main.cpp here!
+add_executable(runMainFunctionTests src/main.cpp src/mainMenu.cpp src/inventory.cpp src/recipeScreen.cpp src/recipe.cpp src/groceryList.cpp) # No main.cpp here!
 add_executable(runRecipeClassTests tests/RecipeClassTests.cpp src/recipe.cpp src/inventory.cpp src/ingredient.cpp)
 add_executable(runRecipeScreenTests tests/RecipeScreenTests.cpp src/recipeScreen.cpp src/recipe.cpp src/inventory.cpp src/ingredient.cpp)
+add_executable(runInventoryTests tests/invTests.cpp src/inventory.cpp src/ingredient.cpp)
+add_executable(runGroceryTests tests/groceryListTests.cpp src/groceryList.cpp src/inventory.cpp src/ingredient.cpp)
 
 # Link test executables with IngredientLib, GoogleTest, and GoogleMock
 target_link_libraries(runTests IngredientLib gtest gtest_main gmock gmock_main pthread)
 target_link_libraries(runMainFunctionTests IngredientLib gtest gtest_main gmock gmock_main pthread)
 target_link_libraries(runRecipeClassTests IngredientLib gtest gtest_main gmock gmock_main pthread)
 target_link_libraries(runRecipeScreenTests IngredientLib gtest gtest_main gmock gmock_main pthread)
+target_link_libraries(runInventoryTests IngredientLib gtest gtest_main gmock gmock_main pthread)
+target_link_libraries(runGroceryTests IngredientLib gtest gtest_main gmock gmock_main pthread)
 
 # Enable testing framework
 enable_testing()
@@ -40,5 +44,7 @@ add_test(NAME IngredientTests COMMAND runTests)
 add_test(NAME MainTests COMMAND runMainFunctionTests)
 add_test(NAME RecipeClassTests COMMAND runRecipeClassTests)
 add_test(NAME RecipeScreenTests COMMAND runRecipeScreenTests)
+add_test(NAME InventoryTests COMMAND runInventoryTests)
+add_test(NAME GroceryTests COMMAND runGroceryTests)
 
 enable_testing()

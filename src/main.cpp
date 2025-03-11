@@ -2,6 +2,7 @@
 #include "../header/mainMenu.h"
 #include "../header/inventory.h"
 #include "../header/recipeScreen.h"
+#include "../header/groceryList.h"
 
 using namespace std;
 
@@ -20,9 +21,10 @@ namespace recipe {
 }
 
 
-namespace grocerylist {
-    void run() {
-        std::cout << "Grocery List stub function.\n";
+namespace groceryList {
+    void run(Inventory* inv, GroceryList* gl) {
+        //std::cout << "Grocery List stub function.\n";
+        gl->run();
     }
 }
 #endif  // TESTING
@@ -31,6 +33,7 @@ namespace grocerylist {
 int main() {
     Inventory inv;
     RecipeScreen recipeScreen(inv);
+    GroceryList gl(&inv);
 
     inv.loadFromFile("inventoryList.txt");
     recipeScreen.loadFromFile("recipeList.txt");
@@ -42,6 +45,6 @@ int main() {
     cout << "- Simplify grocery shopping for items needed to make recipes" << endl;
     cout << "\nPlease select from the following options:\n";
 
-    return mainMenu(&inv, &recipeScreen);
+    return mainMenu(&inv, &recipeScreen, &gl);
 }
 #endif  // TESTING
