@@ -150,16 +150,18 @@ void Inventory::addIngredient(const string& name, const double& quantity) {
         cout << "Ingredient (" << name << ") does not exist in inventory - Adding ingredient..." << endl;
     }
 
-
     string expirationInput;
-    do {
+    while (true) {
         cout << "Enter the expiration date of the ingredient (mm/dd/yyyy): ";
-        cin >> expirationInput;
+        getline(cin, expirationInput);
         if (!isValidDate(expirationInput)) {
             cout << "Invalid date. Please try again." << endl;
         }
-    } while (!isValidDate(expirationInput));
-
+        else {
+            break;
+        }
+    }
+    
 
     tm expDate = Ingredient::userTimeInput(expirationInput);
 
@@ -201,6 +203,9 @@ void Inventory::updateIngredient() { //DONE
                 cout << "Enter the new name: ";
                 string newName;
                 cin >> newName;
+                for (int j = 0; j < newName.length(); j++) {
+                    newName[j] = toupper(newName[j]);
+                }
                 inventory[i].setName(newName);
                 cout << "Name updated." << endl;
             }
@@ -259,6 +264,7 @@ void Inventory::updateIngredient() { //DONE
                 inventory[i].setexpirationDate(expDate);
                 cout << "Expiration date updated." << endl;
             }
+            cout << "New Ingredient Information (Name, Quantity, and Expiration Date): " << inventory[i].getName() << ", " << inventory[i].getQuantity() << ", " << put_time(&inventory[i].getexpirationDate(), "%Y-%m-%d") << endl;
             return;
         }
     }
@@ -286,11 +292,11 @@ void Inventory::deleteIngredient() {
         if (it->getName() == name) {
             inventory.erase(it);
             cout << "Ingredient '" << name << "' deleted successfully." << endl;
-        }
-        else {
-            cout << "Ingredient '" << name << "' not found." << endl;
+            return;
         }
     }
+
+    cout << "Ingredient '" << name << "' not found." << endl;
 }
 
 void Inventory::displayMenu() { //DONE
