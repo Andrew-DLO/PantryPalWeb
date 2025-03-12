@@ -36,6 +36,7 @@ int mainMenu(Inventory* inv, RecipeScreen* recipeScreen, GroceryList* gl) {  // 
             cout << "📌 Saving data before exit...\n";
             inv->saveToFile("inventoryList.txt");
             recipeScreen->saveToFile("recipeList.txt");
+            gl->saveToFile("groceryList.txt");
             cout << "Exiting Pantry Pal. Goodbye!" << endl;
         }
         else cout << "Invalid choice. Please enter a number between 1 and 4." << endl;

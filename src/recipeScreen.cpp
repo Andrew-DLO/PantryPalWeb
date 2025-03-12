@@ -154,6 +154,7 @@ void RecipeScreen::saveToFile(const string& filename) const {
     }
 
     outFile.close();
+    cout << "Recipe list successfully saved to " << filename << endl;
 }
 
 void RecipeScreen::loadFromFile(const string& filename) {

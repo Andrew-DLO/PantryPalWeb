@@ -27,6 +27,8 @@ public:
     void purchaseAll();
     void displayGroceryList() const;
     void displayMenu();
+    void loadFromFile(const string& filename);
+    void saveToFile(const string& filename) const;
     void run();
 };
 
