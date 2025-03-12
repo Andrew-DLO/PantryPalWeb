@@ -4,6 +4,7 @@
 #include <ctime>
 #include <limits>
 #include <algorithm>
+#include <fstream>
 
 bool GroceryList::checkExist(const string& name) const { //DONE
     string name2 = name;
@@ -275,6 +276,39 @@ void GroceryList::purchaseAll() {
     cout << "All ingredients have been purchased and added to the inventory." << endl;
 }
 
+void GroceryList::saveToFile(const string& filename) const {
+    ofstream outFile(filename, ios::trunc); // Open in truncate mode to clear previous data
+    if (!outFile) {
+        cerr << "Error opening file for writing: " << filename << endl;
+        return;
+    }
+
+    for (const Ingredient& item : groceryItems) {
+        outFile << item.getName() << " " << item.getQuantity() << endl;
+    }
+
+    outFile.close();
+    cout << "Grocery list successfully saved to " << filename << endl;
+}
+
+void GroceryList::loadFromFile(const string& filename) {
+    ifstream inFile(filename);
+    if (!inFile) {
+        cerr << "Warning: No previous grocery list found. Starting with an empty list." << endl;
+        return;
+    }
+
+    groceryItems.clear(); // Prevent duplicates by clearing the list first
+    string name;
+    double quantity;
+
+    while (inFile >> name >> quantity) {
+        groceryItems.push_back(Ingredient(name, quantity));
+    }
+
+    inFile.close();
+    cout << "Grocery list successfully loaded from " << filename << endl;
+}
 void GroceryList::run() { //DONE
     int choice = 0;
 
