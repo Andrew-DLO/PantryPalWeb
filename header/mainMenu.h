@@ -12,7 +12,7 @@ namespace inventory {
 }
 
 namespace recipe {
-    void run(Inventory* inv, RecipeScreen* recipeScreen);
+    namespace recipe { void run(Inventory* inv, RecipeScreen* recipeScreen, GroceryList* gl); }
 }
 
 namespace grocerylist {
