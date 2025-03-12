@@ -14,9 +14,7 @@
 #include <cctype>
 #include <fstream>
 
-
 using namespace std;
-
 
 vector<string> Inventory::getExpiringSoon() {
    vector<string> expiringItems;
@@ -26,17 +24,13 @@ vector<string> Inventory::getExpiringSoon() {
            expiringItems.push_back(ingredient.getName());
        }
    }
-
-
    return expiringItems;
 }
-
 
 bool Inventory::isValidDate(const string& date) const { //DONE
    if (date.length() != 10) {
        return false;
    }
-
 
    for (int i = 0; i < date.length(); i++) {
        if (i == 2 || i == 5) {
@@ -49,16 +43,13 @@ bool Inventory::isValidDate(const string& date) const { //DONE
        }
    }
 
-
    int month = stoi(date.substr(0, 2));
    int day = stoi(date.substr(3, 2));
    int year = stoi(date.substr(6, 4));
 
-
    if (month < 1 || month > 12 || day < 1 || day > 31) {
        return false;
    }
-
 
    if (month == 2) {
        bool isLeapYear = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
@@ -70,30 +61,18 @@ bool Inventory::isValidDate(const string& date) const { //DONE
        }
    }
 
-
    if ((month == 4 || month == 6 || month == 9 || month == 11) && day > 30) {
        return false;
    }
-
-
    return true;
-  
 }
 
-
 bool Inventory::isValidQuantity(const double& quantity) const { //DONE
-  
-  
    if (quantity < 0) {
        return false;
    }
-
-
    return true;
-
-
 }
-
 
 bool Inventory::checkExist(const string& name) const { //DONE
    for (int i = 0; i < inventory.size(); i++) {
@@ -104,12 +83,10 @@ bool Inventory::checkExist(const string& name) const { //DONE
    return false;
 }
 
-
 void Inventory::addIngredient() {//DONE
    cout << "Enter the name of the ingredient you would like to add (singular): ";
    string name;
    cin >> name;
-
 
    for (int i = 0; i < name.length(); i++) {
        name[i] = toupper(name[i]);
@@ -120,7 +97,6 @@ void Inventory::addIngredient() {//DONE
        updateIngredient();
        return;
    }
-
 
    double quantity;
    while (true) {
@@ -135,7 +111,6 @@ void Inventory::addIngredient() {//DONE
        }
    }
   
-  
    string expirationInput;
    do {
        cout << "Enter the expiration date of the ingredient (mm/dd/yyyy): ";
@@ -145,21 +120,13 @@ void Inventory::addIngredient() {//DONE
        }
    } while (!isValidDate(expirationInput));
 
-
-
-
    tm expDate = Ingredient::userTimeInput(expirationInput);
-
 
    inventory.push_back(Ingredient(name, quantity, expDate));
    cout << "Ingredient (" << name << ") added to inventory." << endl;
-
-
 }
 
-
 void Inventory::addIngredient(const string& name, const double& quantity) {
-  
    if (checkExist(name)) {
        cout << "Ingredient (" << name << ") already exists in inventory - Updating quantity instead..." << endl;
        for (int i = 0; i < inventory.size(); i++) {
@@ -173,7 +140,6 @@ void Inventory::addIngredient(const string& name, const double& quantity) {
        cout << "Ingredient (" << name << ") does not exist in inventory - Adding ingredient..." << endl;
    }
 
-
    string expirationInput;
    while (true) {
        cout << "Enter the expiration date of the ingredient (mm/dd/yyyy): ";
@@ -186,30 +152,20 @@ void Inventory::addIngredient(const string& name, const double& quantity) {
        }
    }
   
-
-
    tm expDate = Ingredient::userTimeInput(expirationInput);
-
 
    inventory.push_back(Ingredient(name, quantity, expDate));
    cout << "Ingredient (" << name << ") added to inventory." << endl;
-
-
 }
 
-
 void Inventory::updateIngredient() { //DONE
-
-
    cout << "What is the name of the ingredient you would like to update? ";
    string name;
    cin >> name;
 
-
    for (int i = 0; i < name.length(); i++) {
        name[i] = toupper(name[i]);
    }
-
 
    for (int i = 0; i < inventory.size(); i++) {
        if (inventory[i].getName() == name) {
@@ -241,7 +197,6 @@ void Inventory::updateIngredient() { //DONE
                cout << "Name updated." << endl;
            }
 
-
            choice = 'Y';
            // Update Quantity
            while (true) {
@@ -270,7 +225,6 @@ void Inventory::updateIngredient() { //DONE
                inventory[i].setQuantity(quantity);
                cout << "Quantity updated." << endl;
            }
-
 
            choice = 'Y';
            // Update Expiration Date
@@ -301,29 +255,22 @@ void Inventory::updateIngredient() { //DONE
            return;
        }
    }
-  
    cout << "Ingredient not found." << endl;
 }
 
-
 void Inventory::deleteIngredient() {
-
-
    if (inventory.size() == 0) {
        cout << "Inventory is empty, cannot delete any ingredients." << endl;
        return;
    }
 
-
    cout << "Enter the name of the ingredient to delete: ";
    string name;
    cin >> name;
 
-
    for (int i = 0; i < name.length(); i++) {
        name[i] = toupper(name[i]);
    }
-
 
    // Loop through inventory and delete the ingredient by name
    for (auto it = inventory.begin(); it != inventory.end(); ++it) {
@@ -333,11 +280,8 @@ void Inventory::deleteIngredient() {
            return;
        }
    }
-
-
    cout << "Ingredient '" << name << "' not found." << endl;
 }
-
 
 void Inventory::displayMenu() { //DONE
    cout << "Please select an option: " << endl;
@@ -351,13 +295,11 @@ void Inventory::displayMenu() { //DONE
    // cout << "Enter your choice: ";
 }
 
-
 void Inventory::displayInventory() { //DONE
    if (inventory.empty()) {
        cout << "Inventory is empty." << endl;
        return;
    }
-
 
    //screen header
    cout << "----------------------------------------------" << endl;
@@ -377,22 +319,17 @@ void Inventory::displayInventory() { //DONE
    }
    cout << "----------------------------------------------" << endl;
    cout << endl;
-  
 }
-
 
 void Inventory::saveToFile(const string& filename) const {
    ofstream outFile(filename);
-
 
    if (!outFile) {
        cerr << "Error opening file for saving inventory.\n";
        return;
    }
 
-
    outFile << inventory.size() << "\n";  // Save number of ingredients
-
 
    for (const Ingredient& ingredient : inventory) {
        outFile << ingredient.getName() << " "
@@ -400,29 +337,23 @@ void Inventory::saveToFile(const string& filename) const {
                << put_time(&ingredient.getexpirationDate(), "%m/%d/%Y") << "\n";
    }
 
-
    outFile.close();
    cout << "Inventory successfully saved to " << filename << endl;
 }
 
-
 void Inventory::loadFromFile(const string& filename) {
    ifstream inFile(filename);
-
 
    if (!inFile) {
        cerr << "Error opening file for loading inventory.\n";
        return;
    }
 
-
    int numIngredients;
    inFile >> numIngredients;
    inFile.ignore();
 
-
    inventory.clear();  // Clear current inventory before loading
-
 
    for (int i = 0; i < numIngredients; i++) {
        string name, expirationStr;
@@ -436,11 +367,9 @@ void Inventory::loadFromFile(const string& filename) {
        inventory.push_back(Ingredient(name, quantity, expirationDate));
    }
 
-
    inFile.close();
    cout << "Inventory successfully loaded from " << filename << endl;
 }
-
 
 void Inventory::updateIngredientQuantity(const string& name, double quantityChange) {
    for (auto& ingredient : inventory) {
@@ -454,7 +383,6 @@ void Inventory::updateIngredientQuantity(const string& name, double quantityChan
    }
 }
 
-
 void Inventory::run() { //DONE
    int choice = 0;
    cout << "===== Inventory Screen =====" << endl;
@@ -467,14 +395,12 @@ void Inventory::run() { //DONE
        cout << "Enter your choice: ";
        cin >> choice;
 
-
        if (cin.fail() || choice < 1 || choice > 6) {
            cin.clear(); // clear the error state
            cin.ignore(numeric_limits<streamsize>::max(), '\n'); // discard invalid input
            cout << "Invalid choice. Please enter a number between 1 and 6." << endl;
            continue;
        }
-
 
        switch (choice) {
            case 1:
@@ -549,14 +475,11 @@ void Inventory::run() { //DONE
    }
 }
 
-
 Ingredient Inventory::getIngredientFromInventoryList(const string& name) const {
    string upperName = name;
-  
    for (char& c : upperName) {
        c = toupper(c);
    }
-
 
    for (int i = 0; i < inventory.size(); i++) {
        if (inventory[i].getName() == upperName) {

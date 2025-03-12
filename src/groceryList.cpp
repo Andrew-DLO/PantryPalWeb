@@ -6,7 +6,6 @@
 #include <algorithm>
 #include <fstream>
 
-
 bool GroceryList::checkExist(const string& name) const { //DONE
    string name2 = name;
    for (int i = 0; i < name2.length(); i++) {
@@ -21,26 +20,17 @@ bool GroceryList::checkExist(const string& name) const { //DONE
    return false;
 }
 
-
 bool GroceryList::isValidQuantity(const double& quantity) const { //DONE
-  
-  
    if (quantity <= 0) {
        return false;
    }
-
-
    return true;
-
-
 }
-
 
 void GroceryList::addIngredient() {
    cout << "Enter the name of the ingredient you would like to add (singular): ";
    string name;
    cin >> name;
-
 
    for (int i = 0; i < name.length(); i++) {
        name[i] = toupper(name[i]);
@@ -51,7 +41,6 @@ void GroceryList::addIngredient() {
        editIngredient();
        return;
    }
-
 
    double quantity;
    while (true) {
@@ -68,17 +57,13 @@ void GroceryList::addIngredient() {
   
    groceryItems.push_back(Ingredient(name, quantity));
    cout << name << " has been added to the grocery list with quantity " << quantity << "." << endl;
-
-
 }
-
 
 void GroceryList::addIngredient(const string& name, double quantity) {
    string upperName = name;
    for (char& c : upperName) {
        c = toupper(c);
    }
-
 
    // Check if the ingredient already exists in grocery list
    for (auto& ingredient : groceryItems) {
@@ -89,21 +74,16 @@ void GroceryList::addIngredient(const string& name, double quantity) {
        }
    }
 
-
    // If not found, add a new ingredient entry
    groceryItems.push_back(Ingredient(upperName, quantity));
    cout << "Added " << upperName << " (Quantity: " << quantity << ") to the grocery list.\n";
 }
-
-
-
 
 void GroceryList::deleteIngredient() {
    if (groceryItems.size() == 0) {
        cout << "Grocery List is empty, cannot delete any ingredients." << endl;
        return;
    }
-
 
    cout << "Enter the name of the ingredient to delete: ";
    string name;
@@ -115,11 +95,9 @@ void GroceryList::deleteIngredient() {
    }
    // Loop through inventory and delete the ingredient by name
   
-  
    auto it = find_if(groceryItems.begin(), groceryItems.end(), [&name](const Ingredient& ingredient) {
        return ingredient.getName() == name;
    });
-
 
    if (it != groceryItems.end()) {
        groceryItems.erase(it);
@@ -128,20 +106,13 @@ void GroceryList::deleteIngredient() {
        cout << "Ingredient '" << name << "' not found in grocery list." << endl;
    }
 
-
 }
 
-
 void GroceryList::deleteIngredient(const string& name) {
-
-
    string name2 = name;
-
-
    for (int i = 0; i  < name2.length(); i++) {
        name2[i] = toupper(name2[i]);
    }
-  
    for (int i = 0; i < groceryItems.size(); i++) {
        if (groceryItems[i].getName() == name2) {
            groceryItems.erase(groceryItems.begin() + i);
@@ -149,28 +120,19 @@ void GroceryList::deleteIngredient(const string& name) {
            return;
        }
    }
-  
 }
 
-
 void GroceryList::editIngredient() {
-
-
    if (groceryItems.size() == 0) {
        cout << "Grocery List is empty, cannot edit any ingredients." << endl;
        return;
    }
-  
    cout << "Enter the name of the ingredient you would like to edit: ";
    string name;
    cin >> name;
-
-
    for (int i = 0; i < name.length(); i++) {
        name[i] = toupper(name[i]);
    }
-
-
    for (int i = 0; i < groceryItems.size(); i++) {
        if (groceryItems[i].getName() == name) {
            cout << "Ingredient found." << endl;
@@ -188,6 +150,7 @@ void GroceryList::editIngredient() {
                    cout << "Invalid input. Please enter 'Y' or 'N'." << endl;
                }
            }
+
            if (choice == 'Y') {
                cout << "Enter the new name: ";
                string newName;
@@ -198,7 +161,6 @@ void GroceryList::editIngredient() {
                groceryItems[i].setName(newName);
                cout << "Name updated." << endl;
            }
-
 
            choice = 'Y';
            // Update Quantity
@@ -231,20 +193,14 @@ void GroceryList::editIngredient() {
            return;
        }
    }
-
-
    cout << "Ingredient not found." << endl;
-  
 }
-
 
 void GroceryList::displayGroceryList() const {
    if (groceryItems.empty()) {
        cout << "Grocery List is empty." << endl;
        return;
    }
-
-
    // Display screen header
    cout << "----------------------------------------------" << endl;
    cout << "--                                          --" << endl;
@@ -252,12 +208,10 @@ void GroceryList::displayGroceryList() const {
    cout << "--                                          --" << endl;
    cout << "----------------------------------------------" << endl;
 
-
    cout << "Current Grocery List: " << endl;
    cout << "----------------------------------------------" << endl;
    cout << "| " << setw(12) << left << "Ingredient" << " | " << setw(8) << left << "Quantity" << " | " << endl;
    cout << "|--------------|----------|" << endl;
-
 
    for (const auto& ingredient : groceryItems) {
        cout << "| " << setw(12) << left << ingredient.getName() << " | " << setw(8) << left << ingredient.getQuantity() << " | " << endl;
@@ -265,7 +219,6 @@ void GroceryList::displayGroceryList() const {
    cout << "----------------------------------------------" << endl;
    cout << endl;
 }
-
 
 void GroceryList::displayMenu() { //DONE
    cout << "Please select an option: " << endl;
@@ -280,26 +233,20 @@ void GroceryList::displayMenu() { //DONE
    cout << "Enter your choice: ";
 }
 
-
 void GroceryList::purchaseIngredient() {
-
-
    if (groceryItems.size() == 0) {
        cout << "Grocery List is empty, cannot purchase any ingredients." << endl;
        return;
    }
 
-
    cout << "Enter the name of the ingredient to purchase: ";
    string name;
    cin >> name;
-
 
    if (!checkExist(name)) {
        cout << "Ingredient not found in grocery list, cannot be added to inventory." << endl;
        return;
    }
-
 
    for (int i = 0; i < name.length(); i++) {
        name[i] = toupper(name[i]);
@@ -318,21 +265,15 @@ void GroceryList::purchaseIngredient() {
 
 
 void GroceryList::purchaseAll() {
-
-
    if (groceryItems.size() == 0) {
        cout << "Grocery List is empty, cannot purchase any ingredients." << endl;
        return;
    }
-
-
    cout << "Purchasing all ingredients..." << endl;
-
 
    for (int i = 0; i < groceryItems.size(); i++) {
        inventory->addIngredient(groceryItems[i].getName(), groceryItems[i].getQuantity());
    } 
-
 
    groceryItems.clear(); // clears the grocery list
    cout << "All ingredients have been purchased and added to the inventory." << endl;
@@ -346,11 +287,9 @@ void GroceryList::saveToFile(const string& filename) const {
        return;
    }
 
-
    for (const Ingredient& item : groceryItems) {
        outFile << item.getName() << " " << item.getQuantity() << endl;
    }
-
 
    outFile.close();
    cout << "Grocery list successfully saved to " << filename << endl;
@@ -364,37 +303,28 @@ void GroceryList::loadFromFile(const string& filename) {
        return;
    }
 
-
    groceryItems.clear(); // Prevent duplicates by clearing the list first
    string name;
    double quantity;
 
-
    while (inFile >> name >> quantity) {
        groceryItems.push_back(Ingredient(name, quantity));
    }
-
 
    inFile.close();
    cout << "Grocery list successfully loaded from " << filename << endl;
 }
 void GroceryList::run() { //DONE
    int choice = 0;
-
-
    cout << "===== Grocery List Screen =====" << endl;
    cout << endl;
-
 
    displayGroceryList();
    cout << endl;
    displayMenu();
 
-
    while (true) {
        cin >> choice;
-
-
        if (choice == 1) {
            cout << "Adding ingredient..." << endl;
            cout << endl;

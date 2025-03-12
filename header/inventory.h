@@ -1,14 +1,12 @@
 #ifndef INVENTORY_H
 #define INVENTORY_H
 
-
 #include <string>
 #include <ctime>
 #include <vector>
 #include "ingredient.h"
 #include "groceryList.h"
 using namespace std;
-
 
 class Inventory {
    private:
@@ -34,6 +32,5 @@ class Inventory {
        void updateIngredientQuantity(const string& name, double quantityChange);
        void run();
 };
-
 
 #endif // INVENTORY_H

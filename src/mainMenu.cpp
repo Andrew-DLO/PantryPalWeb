@@ -15,7 +15,6 @@ namespace grocerylist { void run(Inventory* inv); }
 
 int mainMenu(Inventory* inv, RecipeScreen* recipeScreen, GroceryList* gl) {  // ✅ Accept RecipeScreen*
 
-
    int choice = 0;
    while (choice != 4) {
        cout << "\n===== Pantry Pal Main Menu =====" << endl;
@@ -26,14 +25,12 @@ int mainMenu(Inventory* inv, RecipeScreen* recipeScreen, GroceryList* gl) {  // 
        cout << "Enter your choice: ";
        cin >> choice;
 
-
        if (cin.fail()) {
            cin.clear();
            cin.ignore(10000, '\n');
            cout << "Invalid input. Please enter a number between 1 and 4." << endl;
            continue;
        }
-
 
        if (choice == 1) inventory::run(inv);
        else if (choice == 2) recipeScreen->run(*inv, *gl);
@@ -47,7 +44,6 @@ int mainMenu(Inventory* inv, RecipeScreen* recipeScreen, GroceryList* gl) {  // 
        }
        else cout << "Invalid choice. Please enter a number between 1 and 4." << endl;
    }
-
 
    return 0;
 }

@@ -29,7 +29,6 @@ class RecipeScreenTest : public ::testing::Test {
         }    
 };
 
-
 class CookTest : public ::testing::Test {
     protected:
         Inventory inventory;

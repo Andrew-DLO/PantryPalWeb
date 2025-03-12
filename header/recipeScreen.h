@@ -1,11 +1,9 @@
 #ifndef RECIPESCREEN_H
 #define RECIPESCREEN_H
 
-
 #include <vector>
 #include <string>
 #include "recipe.h"
-
 
 class RecipeScreen {
    private:
@@ -26,6 +24,5 @@ class RecipeScreen {
        const Recipe& getRecipeAt(int index) const { return recipeList[index]; };
        void cook(Inventory& inventory, GroceryList& groceryList);
 };
-
 
 #endif

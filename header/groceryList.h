@@ -17,8 +17,6 @@ class GroceryList {
 private:
    vector<Ingredient> groceryItems;
    Inventory* inventory;
-
-
 public:
    GroceryList(Inventory* inv) : inventory(inv) {}
    const vector<Ingredient>& getGroceryItems() const { return groceryItems; } //for testing
