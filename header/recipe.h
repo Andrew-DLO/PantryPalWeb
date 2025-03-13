@@ -13,6 +13,7 @@ class Recipe {
         Recipe() = default;
         Recipe(const string& name) : recipeName(name)  {}
         void addIngredientToRecipe(Inventory& inv);
+        void addIngredientToRecipe(const Ingredient& ing);
         void updateIngredientInRecipe();
         void deleteIngredientInRecipe();
 

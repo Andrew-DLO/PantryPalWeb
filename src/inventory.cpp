@@ -16,6 +16,10 @@
 
 using namespace std;
 
+void Inventory::clear() {
+    inventory.clear(); 
+}
+
 vector<string> Inventory::getExpiringSoon() {
    vector<string> expiringItems;
   

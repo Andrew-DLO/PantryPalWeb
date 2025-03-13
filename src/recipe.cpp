@@ -31,6 +31,10 @@ void Recipe::displayExpiringItems(const Inventory& inv) const {
     cout << "Consider using or replacing these ingredients soon!\n\n";
 }
 
+void Recipe::addIngredientToRecipe(const Ingredient& ing) {
+    recipe.push_back(ing);
+}
+
 void Recipe::addIngredientToRecipe(Inventory& inv) {
     cout << "Enter the name of the ingredient you would like to add (singular): ";
     string name;

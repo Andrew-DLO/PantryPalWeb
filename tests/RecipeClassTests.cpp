@@ -11,12 +11,18 @@ protected:
     Inventory inventory;
 
     void SetUp() override {
-        // Add some test ingredients to the inventory
+        inventory.clear();  // Reset inventory before each test
+        recipe = Recipe();  // Reset recipe before each test
+    
         inventory.addIngredient(Ingredient("SUGAR", 5, Ingredient::userTimeInput("03/10/2025")));
         inventory.addIngredient(Ingredient("FLOUR", 2, Ingredient::userTimeInput("03/15/2025")));
         inventory.addIngredient(Ingredient("EGGS", 12, Ingredient::userTimeInput("03/20/2025")));
     }
-
+    
+    void TearDown() override {
+        inventory.clear();
+    }
+    
     // function to simulate cin
     void simulateUserInput(const string& input) {
         static istringstream inputStream;  

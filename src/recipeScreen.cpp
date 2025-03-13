@@ -132,11 +132,7 @@ void RecipeScreen::displayRecipes() const {
 }
 
 void RecipeScreen::saveToFile(const string& filename) const {
-    // Step 1: Open & close file in truncation mode to clear it
-    ofstream clearFile(filename);
-    clearFile.close();
-
-    // Step 2: Open again to write new data
+    // Open file in truncation mode
     ofstream outFile(filename);
     if (!outFile) {
         cerr << "Error opening file for writing: " << filename << endl;
@@ -167,23 +163,43 @@ void RecipeScreen::loadFromFile(const string& filename) {
     recipeList.clear();
     string name;
     int numIngredients;
-    
+
     while (getline(inFile, name)) {
-        inFile >> numIngredients;
-        inFile.ignore();
+        if (!(inFile >> numIngredients)) {
+            cerr << "Error reading number of ingredients for recipe: " << name << endl;
+            inFile.clear();
+            inFile.ignore(numeric_limits<streamsize>::max(), '\n');
+            continue;
+        }
+        inFile.ignore();  // Ignore newline after number of ingredients
+
+        // **🚨 Validate numIngredients to prevent huge allocations**
+        if (numIngredients < 0 || numIngredients > 100) { 
+            cerr << "Invalid number of ingredients (" << numIngredients 
+                 << ") for recipe: " << name << ". Skipping recipe." << endl;
+            inFile.clear();
+            inFile.ignore(numeric_limits<streamsize>::max(), '\n');
+            continue;
+        }
 
         Recipe newRecipe(name);
-
         for (int i = 0; i < numIngredients; i++) {
             string ingName;
             double ingQuantity;
-            inFile >> ingName >> ingQuantity;
-            inFile.ignore();
-            Ingredient newIng(ingName, ingQuantity);
-            newRecipe.loadIngredientToRecipe(newIng);
+
+            if (!(inFile >> ingName >> ingQuantity)) {
+                cerr << "Error reading ingredient data for recipe: " << name << endl;
+                inFile.clear();
+                inFile.ignore(numeric_limits<streamsize>::max(), '\n');
+                break;
+            }
+            inFile.ignore();  // Ignore newline after ingredient
+
+            newRecipe.addIngredientToRecipe(Ingredient(ingName, ingQuantity));
         }
 
         recipeList.push_back(newRecipe);
+        cout << "✅ Successfully loaded recipe: " << name << " with " << numIngredients << " ingredients.\n";
     }
 
     inFile.close();
