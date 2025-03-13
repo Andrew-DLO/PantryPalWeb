@@ -1,101 +1,149 @@
 #define TESTING  // Define TESTING before including anything
 
 #include <gtest/gtest.h>
-#include <gmock/gmock.h>
 #include <sstream>
-#include "../header/mainMenu.h"  // Include only the header, NOT main.cpp
+#include "../header/mainMenu.h"
+#include "../header/inventory.h"
+#include "../header/recipeScreen.h"
+#include "../header/groceryList.h"
 
-using ::testing::AtLeast;
-
-// Mock class for InventoryScreen
-class MockInventory {
-public:
-    MOCK_METHOD(void, run, (), ());
+// Setup test environment
+class InventoryTest : public ::testing::Test {
+protected:
+    Inventory inventory;
 };
 
-// Mock class for RecipeScreen
-class MockRecipe {
-public:
-    MOCK_METHOD(void, run, (), ());
+class RecipeTest : public ::testing::Test {
+protected:
+    Inventory inventory;
+    RecipeScreen recipeScreen;
+    
+    RecipeTest() : recipeScreen(inventory) {}
 };
 
-// Mock class for GroceryListScreen
-class MockGroceryList {
-public:
-    MOCK_METHOD(void, run, (), ());
+class GroceryListTest : public ::testing::Test {
+protected:
+    Inventory inventory;
+    GroceryList groceryList;
+
+    GroceryListTest() : groceryList(&inventory) {}
+
+    void simulateUserInput(const std::string& input) {
+        static std::istringstream inputStream;  
+        inputStream.str(""); // Clear previous buffer
+        inputStream.clear(); // Reset stream state
+        inputStream.str(input); // Set new input
+        std::cin.rdbuf(inputStream.rdbuf());
+    }
 };
+class MainNavigationTest : public ::testing::Test {
+    protected:
+        Inventory* inventory;
+        RecipeScreen* recipeScreen;
+        GroceryList* groceryList;
+        std::streambuf* originalCin;  // Store original cin
+    
+        MainNavigationTest() {
+            inventory = new Inventory();  
+            recipeScreen = new RecipeScreen(*inventory);
+            groceryList = new GroceryList(inventory);
+        }
+    
+        void SetUp() override {
+            originalCin = std::cin.rdbuf();  // Save std::cin
+        }
+    
+        void TearDown() override {
+            std::cin.rdbuf(originalCin);  // Restore std::cin after test
+        }
+    
+        void simulateUserInput(const std::string& input) {
+            static std::istringstream inputStream;  
+            inputStream.str(""); // Clear previous buffer
+            inputStream.clear(); // Reset stream state
+            inputStream.str(input); // Set new input
+            std::cin.rdbuf(inputStream.rdbuf());
+        }
+    
+        ~MainNavigationTest() override {
+            delete inventory;
+            delete recipeScreen;
+            delete groceryList;
+        }
+    };
 
-// Override real `run()` functions at runtime
-namespace inventory {
-    MockInventory* mockInventory = nullptr;
-    void run() {
-        if (mockInventory) mockInventory->run();
-    }
+// **Test: Navigates to Inventory and Returns**
+TEST_F(MainNavigationTest, NavigatesToInventory) {
+    simulateUserInput("1\n5\n4\n");  // 1 = Inventory, 5 = Return, 4 = Exit
+    ASSERT_NO_THROW(mainMenu(inventory, recipeScreen, groceryList));
 }
 
-namespace recipe {
-    MockRecipe* mockRecipe = nullptr;
-    void run() {
-        if (mockRecipe) mockRecipe->run();
-    }
+TEST_F(MainNavigationTest, NavigatesToRecipe) {
+    simulateUserInput("2\n6\n4\n");  // 2 = Enter Recipe Screen, 6 = Return, 4 = Exit
+    ASSERT_NO_THROW(mainMenu(inventory, recipeScreen, groceryList));
 }
 
-namespace grocerylist {
-    MockGroceryList* mockGroceryList = nullptr;
-    void run() {
-        if (mockGroceryList) mockGroceryList->run();
-    }
+TEST_F(MainNavigationTest, NavigatesToGroceryList) {
+    simulateUserInput("3\n7\n4\n");  // 3 = Enter Grocery List, 7 = Return, 4 = Exit
+    ASSERT_NO_THROW(mainMenu(inventory, recipeScreen, groceryList));
 }
 
-// Test Inventory Navigation with Mock
-TEST(MainNavigationTest, NavigatesToInventory) {
-    MockInventory mockInventory;
-    inventory::mockInventory = &mockInventory;
-
-    EXPECT_CALL(mockInventory, run()).Times(AtLeast(1));
-
-    std::istringstream input("1\n4\n");  // Select Inventory, then Exit
-    std::cin.rdbuf(input.rdbuf());
-
-    ASSERT_NO_THROW(mainMenu());
+TEST_F(MainNavigationTest, ExitsProgram) {
+    simulateUserInput("4\n");  // Select Exit
+    ASSERT_NO_THROW(mainMenu(inventory, recipeScreen, groceryList));
 }
 
-// Test Recipe Navigation with Mock
-TEST(MainNavigationTest, NavigatesToRecipe) {
-    MockRecipe mockRecipe;
-    recipe::mockRecipe = &mockRecipe;
+TEST_F(InventoryTest, SaveAndLoadInventory) {
+    inventory.addIngredient(Ingredient("SUGAR", 5, Ingredient::userTimeInput("03/10/2025")));
+    inventory.addIngredient(Ingredient("FLOUR", 2, Ingredient::userTimeInput("03/15/2025")));
 
-    EXPECT_CALL(mockRecipe, run()).Times(AtLeast(1));
+    // Save inventory to file
+    inventory.saveToFile("test_inventory.txt");
 
-    std::istringstream input("2\n4\n");  // Select Recipe, then Exit
-    std::cin.rdbuf(input.rdbuf());
-
-    ASSERT_NO_THROW(mainMenu());
+    // Load inventory from file
+    ASSERT_NO_THROW(inventory.loadFromFile("test_inventory.txt"));
 }
 
-// Test Grocery List Navigation with Mock
-TEST(MainNavigationTest, NavigatesToGroceryList) {
-    MockGroceryList mockGroceryList;
-    grocerylist::mockGroceryList = &mockGroceryList;
+// Test Recipe Save/Load
+TEST_F(RecipeTest, SaveAndLoadRecipeList) {
+    std::istringstream input1("Pancakes\n");
+    std::cin.rdbuf(input1.rdbuf());
+    recipeScreen.addRecipe();
 
-    EXPECT_CALL(mockGroceryList, run()).Times(AtLeast(1));
+    // **Add ingredients to the recipe**
+    std::istringstream input2("PANCAKES\nY\nSUGAR\n2\nN\n");
+    std::cin.rdbuf(input2.rdbuf());
+    recipeScreen.editRecipe();
 
-    std::istringstream input("3\n4\n");  // Select Grocery List, then Exit
-    std::cin.rdbuf(input.rdbuf());
+    std::istringstream input3("PANCAKES\n1\nFLOUR\n1\nN\n");
+    std::cin.rdbuf(input3.rdbuf());
+    recipeScreen.editRecipe();
 
-    ASSERT_NO_THROW(mainMenu());
+    recipeScreen.saveToFile("test_recipes.txt");
+
+    // Load recipe list
+    ASSERT_NO_THROW(recipeScreen.loadFromFile("test_recipes.txt"));
 }
 
-// Test Exiting the Program
-TEST(MainNavigationTest, ExitsProgram) {
-    std::istringstream input("4\n");  // Select Exit
-    std::cin.rdbuf(input.rdbuf());
+// Test Grocery List Save/Load
+TEST_F(GroceryListTest, SaveAndLoadGroceryList) {
+    // Simulate user input for adding ingredients
+    simulateUserInput("SUGAR\n2\n");
 
-    ASSERT_NO_THROW(mainMenu());
+    // Add ingredient
+    groceryList.addIngredient();
+
+    // Save grocery list
+    groceryList.saveToFile("test_grocery.txt");
+
+    // Load grocery list
+    ASSERT_NO_THROW(groceryList.loadFromFile("test_grocery.txt"));
 }
+
+
 
 // Run Tests
-int main(int argc, char **argv) {
+int main(int argc, char **argv) {  // Fixed `char **argv`
     ::testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();
 }

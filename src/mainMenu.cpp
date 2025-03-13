@@ -32,7 +32,7 @@ int mainMenu(Inventory* inv, RecipeScreen* recipeScreen, GroceryList* gl) {  // 
            continue;
        }
 
-       if (choice == 1) inventory::run(inv);
+       if (choice == 1) inv->run();
        else if (choice == 2) recipeScreen->run(*inv, *gl);
        else if (choice == 3) gl->run();
        else if (choice == 4) {
