@@ -6,6 +6,7 @@
 #include "../header/inventory.h"
 #include "../header/recipeScreen.h"
 #include "../header/groceryList.h"
+#include <fstream>
 
 // Setup test environment
 class InventoryTest : public ::testing::Test {
@@ -106,24 +107,41 @@ TEST_F(InventoryTest, SaveAndLoadInventory) {
 
 // Test Recipe Save/Load
 TEST_F(RecipeTest, SaveAndLoadRecipeList) {
+    // Store original cin buffer
+    std::streambuf* origCin = std::cin.rdbuf();
+
+    // Simulate adding a recipe
     std::istringstream input1("Pancakes\n");
     std::cin.rdbuf(input1.rdbuf());
     recipeScreen.addRecipe();
 
-    // **Add ingredients to the recipe**
+    // Simulate editing the recipe to add an ingredient
     std::istringstream input2("PANCAKES\nY\nSUGAR\n2\nN\n");
     std::cin.rdbuf(input2.rdbuf());
     recipeScreen.editRecipe();
 
+    // Simulate editing again to add another ingredient
     std::istringstream input3("PANCAKES\n1\nFLOUR\n1\nN\n");
     std::cin.rdbuf(input3.rdbuf());
     recipeScreen.editRecipe();
 
+    // Restore cin to prevent conflicts
+    std::cin.rdbuf(origCin);
+
+    // Save recipe list
     recipeScreen.saveToFile("test_recipes.txt");
 
-    // Load recipe list
+    // Debug: Check if the file is written correctly
+    std::ifstream testFile("test_recipes.txt");
+    std::string fileContents((std::istreambuf_iterator<char>(testFile)), std::istreambuf_iterator<char>());
+    testFile.close();
+
+    std::cout << "Saved Recipe File Contents:\n" << fileContents << std::endl;
+
+    // Load recipe list and check for errors
     ASSERT_NO_THROW(recipeScreen.loadFromFile("test_recipes.txt"));
 }
+
 
 // Test Grocery List Save/Load
 TEST_F(GroceryListTest, SaveAndLoadGroceryList) {

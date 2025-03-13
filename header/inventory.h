@@ -11,7 +11,9 @@ using namespace std;
 class Inventory {
    private:
        vector<Ingredient> inventory;
+
    public:
+       void clear();
        void saveToFile(const string& filename) const;
        void loadFromFile(const string& filename);
        vector<string> getExpiringSoon();
