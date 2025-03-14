@@ -45,6 +45,7 @@ We have multiple roommates and sometimes it is difficult to keep track of what b
   - Include expiration dates, with:
     - Notifications for expired ingredients.
 - **Trash**: Delete ingredients from the inventory.
+- **Load/Save**: When program exits, Inventory List is saved, and when the program is reloaded, Inventory List is populated with previously saved data
 
 ### Recipe Input
 - **Available vs. Unavailable Ingredients**:
@@ -53,6 +54,7 @@ We have multiple roommates and sometimes it is difficult to keep track of what b
     - **Unavailable Ingredients**
   - Option to add unavailable ingredients to the grocery list.
   - Cook Recipes if ingredients with required quantities and expiration dates are valid
+- **Load/Save**: When program exits, Recipe List is saved, and when the program is reloaded, Recipe List is populated with previously saved data
 
 ### Grocery List Management
 - **View Grocery List**: Numbered list of items.
@@ -60,7 +62,7 @@ We have multiple roommates and sometimes it is difficult to keep track of what b
   - Automatically adds ingredients to the inventory once user has purchased individual ingredient or purchase all ingredients. Then user will be prompted to update the ingredient with the correct expiration date.
 - **Clear Grocery List**:
   - Updates dynamically
-
+- **Load/Save**: When program exits, Grocery List is saved, and when the program is reloaded, Grocery List is populated with previously saved data
 ---
 ### Navigation Diagram
 <img src="diagrams/Navigation Diagram.jpg" alt="Nav Diagram" width="500">
