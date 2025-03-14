@@ -40,7 +40,7 @@ void Recipe::addIngredientToRecipe(Inventory& inv) {
     string name;
     getline(cin >> ws, name);
 
-    for (int i = 0; i < name.length(); i++) {
+    for (size_t i = 0; i < name.length(); i++) {
         name[i] = toupper(name[i]);
     }
     
@@ -109,12 +109,12 @@ void Recipe::updateIngredientInRecipe() {
     string name;
     getline(cin >> ws, name);
 
-    for (int i = 0; i < name.length(); i++) {
+    for (size_t i = 0; i < name.length(); i++) {
         name[i] = toupper(name[i]);
     }
 
     bool found = false;
-    for (int i = 0; i < recipe.size(); i++) {
+    for (size_t i = 0; i < recipe.size(); i++) {
         if (recipe[i].getName() == name) {
             cout << "Ingredient found." << endl;
             found = true;
@@ -171,14 +171,14 @@ void Recipe::deleteIngredientInRecipe() {
     string name;
     getline(cin >> ws, name);
 
-    for (int i = 0; i < name.length(); i++) {
+    for (size_t i = 0; i < name.length(); i++) {
         name[i] = toupper(name[i]);
     }
 
     bool found = false;
 
     // Loop through recipe and delete the ingredient by name
-    for (int i = 0; i < recipe.size(); i++) {
+    for (size_t i = 0; i < recipe.size(); i++) {
         if (recipe[i].getName() == name) {
             recipe.erase(recipe.begin() + i);
             found = true;

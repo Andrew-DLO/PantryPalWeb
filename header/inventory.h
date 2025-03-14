@@ -13,6 +13,7 @@ class Inventory {
        vector<Ingredient> inventory;
 
    public:
+       virtual ~Inventory() {}
        void clear();
        void saveToFile(const string& filename) const;
        void loadFromFile(const string& filename);
