@@ -119,6 +119,10 @@ We applied the Open-Closed Principle (O) in  our inventory list screen. This new
 
 <img src="diagrams/recipe screen.png" alt="RecipeScreen" width="500">
 
+### User Inputs for  Recipe Screen:
+<img src="diagrams/recipeuserinputs1.png" alt="GroceryList" width="500">
+<img src="diagrams/recipeuserinputs2.png" alt="GroceryList" width="500">
+
 ### Screen 3: Inventory Screen
 - A list of ingredients currently in the inventory
 - Each ingredient shows name, quantity and expiration date
@@ -147,3 +151,8 @@ We applied the Open-Closed Principle (O) in  our inventory list screen. This new
 - Option to go back to menu/different screen
 
 <img src="diagrams/grocery%20list%20screen.png" alt="GroceryList" width="500">
+
+### User Inputs for Grocerylist:
+<img src="diagrams/grocerylist%20UserInputs.png" alt="GroceryList" width="500">
+
+
