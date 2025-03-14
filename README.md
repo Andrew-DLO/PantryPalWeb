@@ -117,7 +117,7 @@ We applied the Open-Closed Principle (O) in  our inventory list screen. This new
 - Notification at the top of the screen to indicate the item is expiring soon
 - Option to go back to main menu
 
-<img src="diagrams/RecipeScreen.png" alt="RecipeScreen" width="500">
+<img src="diagrams/recipe screen.png" alt="RecipeScreen" width="500">
 
 ### Screen 3: Inventory Screen
 - A list of ingredients currently in the inventory
@@ -146,4 +146,4 @@ We applied the Open-Closed Principle (O) in  our inventory list screen. This new
 - Automatically add quantity to specified ingredient in the Inventory List. If ingredient does not exist in the Inventory list, the ingredient will be added to the Inventory List
 - Option to go back to menu/different screen
 
-<img src="diagrams/GroceryList.png" alt="GroceryList" width="500">
+<img src="diagrams/grocery%20list%20screen.png" alt="GroceryList" width="500">
