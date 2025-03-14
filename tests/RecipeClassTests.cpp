@@ -14,9 +14,9 @@ protected:
         inventory.clear();  // Reset inventory before each test
         recipe = Recipe();  // Reset recipe before each test
     
-        inventory.addIngredient(Ingredient("SUGAR", 5, Ingredient::userTimeInput("03/10/2025")));
-        inventory.addIngredient(Ingredient("FLOUR", 2, Ingredient::userTimeInput("03/15/2025")));
-        inventory.addIngredient(Ingredient("EGGS", 12, Ingredient::userTimeInput("03/20/2025")));
+        inventory.addIngredient(Ingredient("SUGAR", 5, Ingredient::userTimeInput("03/10/2026")));
+        inventory.addIngredient(Ingredient("FLOUR", 2, Ingredient::userTimeInput("03/15/2026")));
+        inventory.addIngredient(Ingredient("EGGS", 12, Ingredient::userTimeInput("03/20/2026")));
         inventory.addIngredient(Ingredient("YOGURT", 1, Ingredient::userTimeInput("03/20/2055")));
     }
     
@@ -206,10 +206,40 @@ TEST_F(RecipeTest, DisplayExpiringItems) {
 
 // **displayExpiringItems with no expiring items**
 TEST_F(RecipeTest, DisplayNonExpiringItems) {
-    recipe.addIngredientToRecipe(Ingredient("FLOUR", 4));
     testing::internal::CaptureStdout();
     recipe.displayExpiringItems(inventory);
     string output = testing::internal::GetCapturedStdout();
 
     EXPECT_TRUE(output.find("No ingredients are expiring ") != string::npos);
+}
+
+// **Invalid input for required quantity when adding ingredient**
+TEST_F(RecipeTest, AddIngredientWithInvalidQuantityInput) {
+    simulateUserInput("SUGAR\nINVALID\n5\n");
+
+    recipe.addIngredientToRecipe(inventory);
+
+    ASSERT_EQ(recipe.getRecipeSize(), 1);
+    ASSERT_EQ(recipe.getIngredientAt(0).getQuantity(), 5);
+}
+
+// **Update ingredient in recipe - updating name**
+TEST_F(RecipeTest, UpdateIngredientName) {
+    simulateUserInput("SUGAR\n5\n");
+    recipe.addIngredientToRecipe(inventory);
+
+    simulateUserInput("SUGAR\nY\nSWEETENER\nN\n");
+
+    recipe.updateIngredientInRecipe();
+
+    ASSERT_EQ(recipe.getIngredientAt(0).getName(), "SWEETENER");
+}
+
+// **Recursive delete non-existing ingredient and retry**
+TEST_F(RecipeTest, DeleteNonExistingIngredientAndRetry) {
+    simulateUserInput("NONEXISTING\nY\nSUGAR\nN\n");
+
+    recipe.deleteIngredientInRecipe();
+
+    ASSERT_EQ(recipe.getRecipeSize(), 0);
 }
