@@ -14,9 +14,10 @@ protected:
         inventory.clear();  // Reset inventory before each test
         recipe = Recipe();  // Reset recipe before each test
     
-        inventory.addIngredient(Ingredient("SUGAR", 5, Ingredient::userTimeInput("03/10/2025")));
-        inventory.addIngredient(Ingredient("FLOUR", 2, Ingredient::userTimeInput("03/15/2025")));
-        inventory.addIngredient(Ingredient("EGGS", 12, Ingredient::userTimeInput("03/20/2025")));
+        inventory.addIngredient(Ingredient("SUGAR", 5, Ingredient::userTimeInput("03/10/2026")));
+        inventory.addIngredient(Ingredient("FLOUR", 2, Ingredient::userTimeInput("03/15/2026")));
+        inventory.addIngredient(Ingredient("EGGS", 12, Ingredient::userTimeInput("03/20/2026")));
+        inventory.addIngredient(Ingredient("YOGURT", 1, Ingredient::userTimeInput("03/20/2055")));
     }
     
     void TearDown() override {
@@ -32,6 +33,23 @@ protected:
     }   
 };
 
+// **Create new recipe object with default constructor**
+TEST_F(RecipeTest, CreateNewRecipeDefaultConstructor) {
+    Recipe newRecipe;
+
+    ASSERT_EQ(newRecipe.getName(), "");
+
+    ASSERT_EQ(newRecipe.getRecipeSize(), 0);
+}
+
+// **Parameterized Constructor**
+TEST_F(RecipeTest, CreateNewRecipeWithName) {
+    Recipe newRecipe("Pancakes");
+
+    ASSERT_EQ(newRecipe.getName(), "Pancakes");
+    ASSERT_EQ(newRecipe.getRecipeSize(), 0);
+}
+
 // **Add ingredient to recipe from inventory**
 TEST_F(RecipeTest, AddIngredientToRecipeWithMockInput) {
     // SUGAR 5
@@ -43,6 +61,16 @@ TEST_F(RecipeTest, AddIngredientToRecipeWithMockInput) {
     ASSERT_EQ(recipe.getRecipeSize(), 1);
     ASSERT_EQ(recipe.getIngredientAt(0).getName(), "SUGAR");
     ASSERT_EQ(recipe.getIngredientAt(0).getQuantity(), 5);
+}
+
+// **addIngredientToRecipe using an Ingredient directly**
+TEST_F(RecipeTest, AddIngredientToRecipeDirectly) {
+    Ingredient butter("BUTTER", 3);
+    recipe.addIngredientToRecipe(butter);
+
+    ASSERT_EQ(recipe.getRecipeSize(), 1);
+    ASSERT_EQ(recipe.getIngredientAt(0).getName(), "BUTTER");
+    ASSERT_EQ(recipe.getIngredientAt(0).getQuantity(), 3);
 }
 
 // **Add ingredient to recipe not in inventory**
@@ -121,4 +149,97 @@ TEST_F(RecipeTest, UpdateIngredientWhenRecipeIsEmpty) {
 
     // Expected message when trying to update in empty recipe
     EXPECT_TRUE(output.find("Recipe is empty, cannot update any ingredients.") != string::npos);
+}
+
+// **getName() and setName()**
+TEST_F(RecipeTest, SetAndGetRecipeName) {
+    Recipe customRecipe;
+    string newName = "Chocolate Cake";
+    customRecipe.setName(newName);
+
+    ASSERT_EQ(customRecipe.getName(), "Chocolate Cake");
+}
+
+// **getRecipeSize() when no ingredients added**
+TEST_F(RecipeTest, GetRecipeSizeWhenEmpty) {
+    ASSERT_EQ(recipe.getRecipeSize(), 0);
+}
+
+// **getRecipeSize() when ingredients are added**
+TEST_F(RecipeTest, GetRecipeSizeWithIngredients) {
+    recipe.addIngredientToRecipe(Ingredient("MILK", 2));
+    recipe.addIngredientToRecipe(Ingredient("FLOUR", 4));
+
+    ASSERT_EQ(recipe.getRecipeSize(), 2);
+}
+
+// **getIngredientAt()**
+TEST_F(RecipeTest, GetIngredientAtValidIndex) {
+    recipe.addIngredientToRecipe(Ingredient("MILK", 2));
+    recipe.addIngredientToRecipe(Ingredient("FLOUR", 4));
+
+    ASSERT_EQ(recipe.getIngredientAt(1).getName(), "FLOUR");
+    ASSERT_EQ(recipe.getIngredientAt(1).getQuantity(), 4);
+}
+
+// **loadIngredientToRecipe**
+TEST_F(RecipeTest, LoadIngredientToRecipe) {
+    Ingredient salt("SALT", 1);
+    recipe.loadIngredientToRecipe(salt);
+
+    ASSERT_EQ(recipe.getRecipeSize(), 1);
+    ASSERT_EQ(recipe.getIngredientAt(0).getName(), "SALT");
+    ASSERT_EQ(recipe.getIngredientAt(0).getQuantity(), 1);
+}
+
+// **displayExpiringItems (mock stdout capture)**
+TEST_F(RecipeTest, DisplayExpiringItems) {
+    Ingredient nearExpiry("YOGURT", 1, Ingredient::userTimeInput("03/14/2025")); // Assuming this is near expiry
+    inventory.addIngredient(nearExpiry);
+
+    testing::internal::CaptureStdout();
+    recipe.displayExpiringItems(inventory);
+    string output = testing::internal::GetCapturedStdout();
+
+    EXPECT_TRUE(output.find("YOGURT") != string::npos);
+}
+
+// **displayExpiringItems with no expiring items**
+TEST_F(RecipeTest, DisplayNonExpiringItems) {
+    testing::internal::CaptureStdout();
+    recipe.displayExpiringItems(inventory);
+    string output = testing::internal::GetCapturedStdout();
+
+    EXPECT_TRUE(output.find("No ingredients are expiring ") != string::npos);
+}
+
+// **Invalid input for required quantity when adding ingredient**
+TEST_F(RecipeTest, AddIngredientWithInvalidQuantityInput) {
+    simulateUserInput("SUGAR\nINVALID\n5\n");
+
+    recipe.addIngredientToRecipe(inventory);
+
+    ASSERT_EQ(recipe.getRecipeSize(), 1);
+    ASSERT_EQ(recipe.getIngredientAt(0).getQuantity(), 5);
+}
+
+// **Update ingredient in recipe - updating name**
+TEST_F(RecipeTest, UpdateIngredientName) {
+    simulateUserInput("SUGAR\n5\n");
+    recipe.addIngredientToRecipe(inventory);
+
+    simulateUserInput("SUGAR\nY\nSWEETENER\nN\n");
+
+    recipe.updateIngredientInRecipe();
+
+    ASSERT_EQ(recipe.getIngredientAt(0).getName(), "SWEETENER");
+}
+
+// **Recursive delete non-existing ingredient and retry**
+TEST_F(RecipeTest, DeleteNonExistingIngredientAndRetry) {
+    simulateUserInput("NONEXISTING\nY\nSUGAR\nN\n");
+
+    recipe.deleteIngredientInRecipe();
+
+    ASSERT_EQ(recipe.getRecipeSize(), 0);
 }
