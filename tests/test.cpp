@@ -14,12 +14,12 @@ protected:
     Inventory inventory;
 };
 
-class RecipeTest : public ::testing::Test {
+class RecipeLoadAndSave : public ::testing::Test {
 protected:
     Inventory inventory;
     RecipeScreen recipeScreen;
     
-    RecipeTest() : recipeScreen(inventory) {}
+    RecipeLoadAndSave() : recipeScreen(inventory) {}
 };
 
 class GroceryListTest : public ::testing::Test {
@@ -106,7 +106,7 @@ TEST_F(InventoryTest, SaveAndLoadInventory) {
 }
 
 // Test Recipe Save/Load
-TEST_F(RecipeTest, SaveAndLoadRecipeList) {
+TEST_F(RecipeLoadAndSave, SaveAndLoadRecipeList) {
     // Store original cin buffer
     std::streambuf* origCin = std::cin.rdbuf();
 
