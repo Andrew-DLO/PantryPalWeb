@@ -21,6 +21,42 @@ public:
     MOCK_METHOD(void, updateIngredient, (), (override));
 };
 // Test calling updateIngredient after adding an existing ingredient
+
+class InventoryTest : public ::testing::Test {
+    protected:
+        Inventory inventory;  // Test fixture object
+    
+        void SetUp() override {
+            inventory.clear();  // Clear inventory before each test
+        }
+    
+        void TearDown() override {
+            inventory.clear();  // Cleanup after each test
+        }
+    };
+
+
+TEST_F(InventoryTest, GetExpiringSoon_NoExpiringIngredients) {
+    Inventory inventory;
+    inventory.addIngredient(Ingredient("FLOUR", 2, Ingredient::userTimeInput("03/15/2026"))); // Far in the future
+    inventory.addIngredient(Ingredient("EGGS", 12, Ingredient::userTimeInput("04/01/2026"))); // Far in the future
+
+    vector<string> expiringItems = inventory.getExpiringSoon();
+
+    EXPECT_TRUE(expiringItems.empty());  // No ingredients should be expiring
+}
+
+TEST_F(InventoryTest, GetExpiringSoon_SomeExpiringIngredients) {
+    Inventory inventory;
+    inventory.addIngredient(Ingredient("MILK", 1, Ingredient::userTimeInput("03/15/2025"))); // Close to expiry
+    inventory.addIngredient(Ingredient("YOGURT", 1, Ingredient::userTimeInput("03/20/2026"))); // Not expiring soon
+
+    vector<string> expiringItems = inventory.getExpiringSoon();
+
+    EXPECT_EQ(expiringItems.size(), 1);  // Only MILK should be expiring
+    EXPECT_EQ(expiringItems[0], "MILK");
+}
+
 TEST(InventoryTests, AddToUpdate) {
     MockInventory inv;
     istringstream input("Apple\n5\n12/31/2025\nBanana\n10\n01/01/2026\nApple\nApple\nN\nY\n7\nY\n12/31/2026\n");

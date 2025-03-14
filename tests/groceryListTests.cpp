@@ -79,3 +79,49 @@ TEST_F(GroceryListTest, DisplayGroceryList) {
     string output = testing::internal::GetCapturedStdout();
     EXPECT_FALSE(output.empty());
 }
+
+TEST_F(GroceryListTest, DeleteIngredientFromEmptyList) {
+    GroceryList groceryList(&inventory);
+
+    testing::internal::CaptureStdout();
+    groceryList.deleteIngredient();
+    string output = testing::internal::GetCapturedStdout();
+
+    EXPECT_TRUE(output.find("Grocery List is empty, cannot delete any ingredients.") != string::npos);
+}
+
+TEST_F(GroceryListTest, DeleteExistingIngredient) {
+    GroceryList groceryList(&inventory);
+    groceryList.addIngredient("SUGAR", 2.0);
+
+    // Verify it exists before deletion
+    EXPECT_TRUE(groceryList.checkExist("SUGAR"));
+
+    // Simulate user input for deletion
+    istringstream input("SUGAR\n");
+    cin.rdbuf(input.rdbuf());
+
+    groceryList.deleteIngredient();
+
+    // Verify it no longer exists after deletion
+    EXPECT_FALSE(groceryList.checkExist("SUGAR"));
+}
+
+TEST_F(GroceryListTest, DeleteNonExistingIngredient) {
+    GroceryList groceryList(&inventory);
+    groceryList.addIngredient("FLOUR", 3.0);
+
+    // Simulate deleting a non-existent ingredient
+    istringstream input("NONEXISTENT\n");
+    cin.rdbuf(input.rdbuf());
+
+    testing::internal::CaptureStdout();
+    groceryList.deleteIngredient();
+    string output = testing::internal::GetCapturedStdout();
+
+    // Ensure correct error message
+    EXPECT_TRUE(output.find("Ingredient 'NONEXISTENT' not found in grocery list.") != string::npos);
+
+    // Ensure grocery list is unchanged
+    EXPECT_TRUE(groceryList.checkExist("FLOUR"));
+}

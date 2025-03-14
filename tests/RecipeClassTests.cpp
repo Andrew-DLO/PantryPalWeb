@@ -194,7 +194,7 @@ TEST_F(RecipeTest, LoadIngredientToRecipe) {
 
 // **displayExpiringItems (mock stdout capture)**
 TEST_F(RecipeTest, DisplayExpiringItems) {
-    Ingredient nearExpiry("YOGURT", 1, Ingredient::userTimeInput("03/14/2025")); // Assuming this is near expiry
+    Ingredient nearExpiry("YOGURT", 1, Ingredient::userTimeInput("03/15/2025")); // Assuming this is near expiry
     inventory.addIngredient(nearExpiry);
 
     testing::internal::CaptureStdout();
