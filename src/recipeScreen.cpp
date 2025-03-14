@@ -1,16 +1,17 @@
 #include "../header/recipeScreen.h"
 #include <fstream>
+#include <limits>
 
 void RecipeScreen::addRecipe() {
     cout << "Enter the name of the new recipe: ";
     string name;
     getline(cin >> ws, name);
 
-    for (int i = 0; i < name.length(); i++) {
+    for (long unsigned int i = 0; i < name.length(); i++) {
         name[i] = toupper(name[i]);
     }
 
-    for (int i = 0; i < recipeList.size(); i++) {
+    for (long unsigned int i = 0; i < recipeList.size(); i++) {
         if (recipeList[i].getName() == name) {
             cout << "Recipe '" << name << "' already exists." << endl;
             return;
@@ -31,11 +32,11 @@ void RecipeScreen::editRecipe() {
     string name;
     getline(cin >> ws, name);
 
-    for (int i = 0; i < name.length(); i++) {
+    for (long unsigned int i = 0; i < name.length(); i++) {
         name[i] = toupper(name[i]);
     }
 
-    for (int i = 0; i < recipeList.size(); i++) {
+    for (long unsigned int i = 0; i < recipeList.size(); i++) {
         if (recipeList[i].getRecipeSize() > 0 && recipeList[i].getName() == name) {
             cout << "Editing recipe: " << name << endl;
             cout << "Options:" << endl << "1. Add Ingredient" << endl << "2. Update Ingredient" << endl << "3. Delete Ingredient" << endl << "4. Cancel" << endl;
@@ -86,11 +87,11 @@ void RecipeScreen::deleteRecipe() {
     string name;
     getline(cin >> ws, name);
 
-    for (int i = 0; i < name.length(); i++) {
+    for (long unsigned int i = 0; i < name.length(); i++) {
         name[i] = toupper(name[i]);
     }
 
-    for (int i = 0; i < recipeList.size(); i++) {
+    for (long unsigned int i = 0; i < recipeList.size(); i++) {
         if (recipeList[i].getName() == name) {
             recipeList.erase(recipeList.begin() + i);
             cout << "Recipe '" << name << "' deleted successfully." << endl;
@@ -113,7 +114,7 @@ void RecipeScreen::displayRecipes() const {
         return;
     }
 
-    for (int i = 0; i < recipeList.size(); i++) {
+    for (long unsigned int i = 0; i < recipeList.size(); i++) {
         cout << "Recipe: " << recipeList[i].getName() << endl;
 
         cout << "Ingredients:" << endl;
