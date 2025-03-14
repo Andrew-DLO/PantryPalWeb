@@ -22,12 +22,12 @@ protected:
     RecipeLoadAndSave() : recipeScreen(inventory) {}
 };
 
-class GroceryListTest : public ::testing::Test {
+class GroceryListNavigationTest : public ::testing::Test {
 protected:
     Inventory inventory;
     GroceryList groceryList;
 
-    GroceryListTest() : groceryList(&inventory) {}
+    GroceryListNavigationTest() : groceryList(&inventory) {}
 
     void simulateUserInput(const std::string& input) {
         static std::istringstream inputStream;  
@@ -144,7 +144,7 @@ TEST_F(RecipeLoadAndSave, SaveAndLoadRecipeList) {
 
 
 // Test Grocery List Save/Load
-TEST_F(GroceryListTest, SaveAndLoadGroceryList) {
+TEST_F(GroceryListNavigationTest, SaveAndLoadGroceryList) {
     // Simulate user input for adding ingredients
     simulateUserInput("SUGAR\n2\n");
 
