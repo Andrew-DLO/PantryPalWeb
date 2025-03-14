@@ -184,17 +184,44 @@ void RecipeScreen::loadFromFile(const string& filename) {
         }
 
         Recipe newRecipe(name);
-        for (int i = 0; i < numIngredients; i++) {
-            string ingName;
-            double ingQuantity;
+        inFile.ignore();
 
-            if (!(inFile >> ingName >> ingQuantity)) {
+        for (int i = 0; i < numIngredients; i++) {
+            string line;
+            if (!getline(inFile, line)) {
                 cerr << "Error reading ingredient data for recipe: " << name << endl;
-                inFile.clear();
-                inFile.ignore(numeric_limits<streamsize>::max(), '\n');
                 break;
             }
-            inFile.ignore();  // Ignore newline after ingredient
+
+            // Split the line into words
+            istringstream iss(line);
+            vector<string> words;
+            string word;
+            while (iss >> word) {
+                words.push_back(word);
+            }
+
+            if (words.size() < 2) {
+                cerr << "Invalid ingredient format in recipe: " << name << endl;
+                continue;
+            }
+
+            // Extract the last word as quantity
+            double ingQuantity;
+            try {
+                ingQuantity = stod(words.back());  // Convert last word to number
+            } catch (exception& e) {
+                cerr << "Error converting quantity for ingredient in recipe: " << name << endl;
+                continue;
+            }
+
+            // Reconstruct the ingredient name
+            words.pop_back();
+            string ingName = "";
+            for (const string& w : words) {
+                if (!ingName.empty()) ingName += " ";
+                ingName += w;
+            }
 
             newRecipe.addIngredientToRecipe(Ingredient(ingName, ingQuantity));
         }
