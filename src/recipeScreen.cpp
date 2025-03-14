@@ -173,11 +173,11 @@ void RecipeScreen::loadFromFile(const string& filename) {
             continue;
         }
 
-        // ✅ Ensure newline after `numIngredients` is consumed properly
+        // Ensure newline after `numIngredients` is consumed properly
         string temp;
         getline(inFile, temp);  // Remove newline after numIngredients
 
-        // ✅ Validate numIngredients
+        // Validate numIngredients
         if (numIngredients < 0 || numIngredients > 100) {
             cerr << "Invalid number of ingredients (" << numIngredients 
                  << ") for recipe: " << name << ". Skipping recipe." << endl;
@@ -203,13 +203,13 @@ void RecipeScreen::loadFromFile(const string& filename) {
                 words.push_back(word);
             }
 
-            // ✅ Prevent empty ingredient names from breaking
+            // Prevent empty ingredient names from breaking
             if (words.empty()) {
                 cerr << "Skipping empty ingredient in recipe: " << name << endl;
                 continue;
             }
 
-            // ✅ Extract last word as quantity
+            // Extract last word as quantity
             double ingQuantity;
             try {
                 ingQuantity = stod(words.back());  // Convert last word to number
@@ -229,7 +229,7 @@ void RecipeScreen::loadFromFile(const string& filename) {
         }
 
         recipeList.push_back(newRecipe);
-        cout << "✅ Successfully loaded recipe: " << name << " with " << numIngredients << " ingredients.\n";
+        cout << "Successfully loaded recipe: " << name << " with " << numIngredients << " ingredients.\n";
     }
 
     inFile.close();
