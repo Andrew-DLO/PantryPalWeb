@@ -44,24 +44,22 @@ We have multiple roommates and sometimes it is difficult to keep track of what b
 - **Input Ingredients**:
   - Include expiration dates, with:
     - Notifications for expired ingredients.
-    - Automatic deletion of expired items and addition to the grocery list.
 - **Trash**: Delete ingredients from the inventory.
 
 ### Recipe Input
 - **Available vs. Unavailable Ingredients**:
   - Checks each ingredient in the recipe against the inventory.
   - Outputs two lists:
-    - **Available Ingredients**
     - **Unavailable Ingredients**
   - Option to add unavailable ingredients to the grocery list.
+  - Cook Recipes if ingredients with required quantities and expiration dates are valid
 
 ### Grocery List Management
 - **View Grocery List**: Numbered list of items.
-- **Low Stock Automation**:
-  - Automatically adds ingredients to the grocery list if stock falls below a specified threshold.
+- **Inventory Replenishment**:
+  - Automatically adds ingredients to the inventory once user has purchased individual ingredient or purchase all ingredients. Then user will be prompted to update the ingredient with the correct expiration date.
 - **Clear Grocery List**:
-  - Updates dynamically:
-    - Removes items from the list when inventory is replenished above the threshold.
+  - Updates dynamically
 
 ---
 ### Navigation Diagram
