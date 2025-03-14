@@ -171,3 +171,7 @@ We applied the Open-Closed Principle (O) in  our inventory list screen. This new
 
 ### For Testing
 We created tests for each individual C++ file. We have ./bin/runGroceryTests, ./bin/runInventoryTests, ./bin/runNavigationTests, ./bin/runRecipeClassTests, ./bin/runRecipeScreenTests, and the test that runs all tests at once is ./bin/runTests. We also did valgrind on the entire program, and there were no memory leaks whatsoever
+
+### Valgrind test link:
+https://github.com/cs100/final-project-cs100projectgroup2/blob/master/diagrams/valgrind%20test.txt
+
