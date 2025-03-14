@@ -132,11 +132,7 @@ void RecipeScreen::displayRecipes() const {
 }
 
 void RecipeScreen::saveToFile(const string& filename) const {
-    // Step 1: Open & close file in truncation mode to clear it
-    ofstream clearFile(filename);
-    clearFile.close();
-
-    // Step 2: Open again to write new data
+    // Open file in truncation mode
     ofstream outFile(filename);
     if (!outFile) {
         cerr << "Error opening file for writing: " << filename << endl;
@@ -154,8 +150,8 @@ void RecipeScreen::saveToFile(const string& filename) const {
     }
 
     outFile.close();
+    cout << "Recipe list successfully saved to " << filename << endl;
 }
-
 
 void RecipeScreen::loadFromFile(const string& filename) {
     ifstream inFile(filename);
@@ -167,29 +163,121 @@ void RecipeScreen::loadFromFile(const string& filename) {
     recipeList.clear();
     string name;
     int numIngredients;
-    
+
     while (getline(inFile, name)) {
-        inFile >> numIngredients;
-        inFile.ignore();
+        if (!(inFile >> numIngredients)) {
+            cerr << "Error reading number of ingredients for recipe: " << name << endl;
+            inFile.clear();
+            inFile.ignore(numeric_limits<streamsize>::max(), '\n');
+            continue;
+        }
+        inFile.ignore();  // Ignore newline after number of ingredients
+
+        // **🚨 Validate numIngredients to prevent huge allocations**
+        if (numIngredients < 0 || numIngredients > 100) { 
+            cerr << "Invalid number of ingredients (" << numIngredients 
+                 << ") for recipe: " << name << ". Skipping recipe." << endl;
+            inFile.clear();
+            inFile.ignore(numeric_limits<streamsize>::max(), '\n');
+            continue;
+        }
 
         Recipe newRecipe(name);
-
         for (int i = 0; i < numIngredients; i++) {
             string ingName;
             double ingQuantity;
-            inFile >> ingName >> ingQuantity;
-            inFile.ignore();
-            Ingredient newIng(ingName, ingQuantity);
-            newRecipe.loadIngredientToRecipe(newIng);
+
+            if (!(inFile >> ingName >> ingQuantity)) {
+                cerr << "Error reading ingredient data for recipe: " << name << endl;
+                inFile.clear();
+                inFile.ignore(numeric_limits<streamsize>::max(), '\n');
+                break;
+            }
+            inFile.ignore();  // Ignore newline after ingredient
+
+            newRecipe.addIngredientToRecipe(Ingredient(ingName, ingQuantity));
         }
 
         recipeList.push_back(newRecipe);
+        cout << "✅ Successfully loaded recipe: " << name << " with " << numIngredients << " ingredients.\n";
     }
 
     inFile.close();
 }
 
-void RecipeScreen::run() {
+void RecipeScreen::cook(Inventory& inventory, GroceryList& groceryList) {
+    cout << "\nEnter the name of the recipe you want to cook: ";
+    string recipeName;
+    getline(cin >> ws, recipeName);
+
+    for (char& c : recipeName) {
+        c = toupper(c);
+    }
+
+    cout << "DEBUG: Cooking recipe: " << recipeName << endl;
+
+    bool recipeFound = false;
+    for (auto& recipe : recipeList) {
+        if (recipe.getName() == recipeName) {
+            recipeFound = true;
+            cout << "Checking ingredients for: " << recipeName << "...\n";
+
+            bool canCook = true;
+            vector<Ingredient> missingIngredients;
+
+            for (int i = 0; i < recipe.getRecipeSize(); i++) {
+                Ingredient needed = recipe.getIngredientAt(i);
+                Ingredient invIngredient = inventory.getIngredientFromInventoryList(needed.getName());
+
+                cout << "DEBUG: Checking ingredient: " << needed.getName()
+                     << " Required: " << needed.getQuantity()
+                     << " In Inventory: " << (invIngredient.getName().empty() ? 0 : invIngredient.getQuantity()) << endl;
+
+                if (invIngredient.getName().empty()) {
+                    cout << "Missing ingredient: " << needed.getName() << endl;
+                    canCook = false;
+                    missingIngredients.push_back(needed);
+                } else if (invIngredient.isExpired()) {
+                    cout << "Expired ingredient: " << needed.getName() << " (cannot use it)" << endl;
+                    canCook = false;
+                    missingIngredients.push_back(needed);
+                } else if (invIngredient.getQuantity() < needed.getQuantity()) {
+                    double neededQuantity = needed.getQuantity() - invIngredient.getQuantity();
+                    cout << "Not enough " << needed.getName() << ": Need " 
+                         << needed.getQuantity() << ", but only have " 
+                         << invIngredient.getQuantity() << endl;
+                    canCook = false;
+                    missingIngredients.push_back(Ingredient(needed.getName(), neededQuantity));
+                }
+            }
+
+            if (canCook) {
+                for (int i = 0; i < recipe.getRecipeSize(); i++) {
+                    Ingredient needed = recipe.getIngredientAt(i);
+                    inventory.updateIngredientQuantity(needed.getName(), -needed.getQuantity());
+                }
+                cout << "\nSuccessfully cooked " << recipeName << "! Ingredients have been updated in inventory.\n";
+            } else {
+                cout << "\nCannot cook " << recipeName << " due to missing/expired ingredients.\n";
+                for (const auto& missing : missingIngredients) {
+                    cout << "DEBUG: Adding missing ingredient to grocery list: " << missing.getName() << " (Need " << missing.getQuantity() << ")\n";
+                    groceryList.addIngredient(missing.getName(), missing.getQuantity());
+                    cout << "Added to grocery list: " << missing.getName() << " (Need " << missing.getQuantity() << ")\n";
+                }
+                cout << "\nPlease purchase the missing items before cooking.\n";
+            }
+            return;
+        }
+    }
+
+    if (!recipeFound) {
+        cout << "Recipe '" << recipeName << "' not found.\n";
+    }
+}
+
+
+
+void RecipeScreen::run(Inventory& inventory, GroceryList& groceryList) {
     int choice = 0;
 
     cout << "===== Recipe Screen =====" << endl;
@@ -203,7 +291,8 @@ void RecipeScreen::run() {
         cout << "2. Edit Recipe" << endl;
         cout << "3. Delete Recipe" << endl;
         cout << "4. Display All Recipes" << endl;
-        cout << "5. Return to Main Menu" << endl;
+        cout << "5. Cook Recipe" << endl;
+        cout << "6. Return to Main Menu" << endl;
         cout << endl;
         cout << "Enter your choice: ";
 
@@ -232,6 +321,11 @@ void RecipeScreen::run() {
                 break;
 
             case 5:
+                cout << "Cooking Recipe..." << endl;
+                cook(inventory, groceryList);
+                break;
+
+            case 6:
                 cout << "Returning to Main Menu..." << endl;
                 return;
 

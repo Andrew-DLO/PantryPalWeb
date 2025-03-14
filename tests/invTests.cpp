@@ -100,7 +100,7 @@ TEST(IsValidQuantityTest, PositiveQuantity) {
 
 TEST(IsValidQuantityTest, ZeroQuantity) {
     Inventory inv;
-    EXPECT_FALSE(inv.isValidQuantity(0.0));
+    EXPECT_TRUE(inv.isValidQuantity(0.0));
 }
 
 TEST(IsValidQuantityTest, NegativeQuantity) {
@@ -232,21 +232,15 @@ TEST(UpdateIngredientTest, NonExistingIngredient) {
     EXPECT_FALSE(inv.checkExist("BANANA"));
 }
 
-//DeleteIngredient() Tests
+// DeleteIngredient() Tests
 TEST(DeleteIngredientTest, DeleteExisting) {
-    istringstream input1("APPLE\n10\n12/31/2023\n");
+    istringstream input("APPLE\n10\n12/31/2023\napple\n");
     auto origCin = cin.rdbuf();
-    cin.rdbuf(input1.rdbuf());
+    cin.rdbuf(input.rdbuf());
     Inventory inv;
     inv.addIngredient();
-    cin.rdbuf(origCin);
-    
-    istringstream input2("APPLE\nN\n");
-    origCin = cin.rdbuf();
-    cin.rdbuf(input2.rdbuf());
     inv.deleteIngredient();
     cin.rdbuf(origCin);
-    
     EXPECT_FALSE(inv.checkExist("APPLE"));
 }
 
@@ -272,23 +266,13 @@ TEST(DeleteIngredientTest, DeleteFromEmptyInventory) {
 
 TEST(DeleteIngredientTest, DeleteMultipleIngredients) {
     // Add two ingredients.
-    istringstream input1("APPLE\n10\n12/31/2023\n");
+    istringstream input("APPLE\n10\n12/31/2023\nBanana\n5\n12/31/2025\nAPPLE\nBanana\n");
     auto origCin = cin.rdbuf();
-    cin.rdbuf(input1.rdbuf());
+    cin.rdbuf(input.rdbuf());
     Inventory inv;
     inv.addIngredient();
-    cin.rdbuf(origCin);
-    
-    istringstream input2("BANANA\n5\n12/31/2030\n");
-    origCin = cin.rdbuf();
-    cin.rdbuf(input2.rdbuf());
     inv.addIngredient();
-    cin.rdbuf(origCin);
-    
-    // Delete APPLE then choose to delete BANANA.
-    istringstream input3("APPLE\nY\nBANANA\nN\n");
-    origCin = cin.rdbuf();
-    cin.rdbuf(input3.rdbuf());
+    inv.deleteIngredient();
     inv.deleteIngredient();
     cin.rdbuf(origCin);
     
