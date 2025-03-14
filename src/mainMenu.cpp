@@ -8,12 +8,12 @@
 using namespace std;
 
 
-namespace inventory { void run(Inventory* inv);} 
-namespace recipe { void run(Inventory* inv); }
-namespace grocerylist { void run(Inventory* inv); }
+namespace inventory { void run(Inventory* inventory);} 
+namespace recipe { void run(Inventory* inventory); }
+namespace grocerylist { void run(Inventory* inventory); }
 
 
-int mainMenu(Inventory* inv, RecipeScreen* recipeScreen, GroceryList* gl) {  // ✅ Accept RecipeScreen*
+int mainMenu(Inventory* inventory, RecipeScreen* recipeScreen, GroceryList* groceryList) {  // ✅ Accept RecipeScreen*
 
    int choice = 0;
    while (choice != 4) {
@@ -32,14 +32,14 @@ int mainMenu(Inventory* inv, RecipeScreen* recipeScreen, GroceryList* gl) {  // 
            continue;
        }
 
-       if (choice == 1) inv->run();
-       else if (choice == 2) recipeScreen->run(*inv, *gl);
-       else if (choice == 3) gl->run();
+       if (choice == 1) inventory->run();
+       else if (choice == 2) recipeScreen->run(*inventory, *groceryList);
+       else if (choice == 3) groceryList->run();
        else if (choice == 4) {
            cout << "📌 Saving data before exit...\n";
-           inv->saveToFile("inventoryList.txt");
+           inventory->saveToFile("inventoryList.txt");
            recipeScreen->saveToFile("recipeList.txt");
-           gl->saveToFile("groceryList.txt");
+           groceryList->saveToFile("groceryList.txt");
            cout << "Exiting Pantry Pal. Goodbye!" << endl;
        }
        else cout << "Invalid choice. Please enter a number between 1 and 4." << endl;
