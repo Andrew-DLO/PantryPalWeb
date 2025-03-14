@@ -90,8 +90,8 @@ bool Inventory::checkExist(const string& name) const { //DONE
 void Inventory::addIngredient() {//DONE
    cout << "Enter the name of the ingredient you would like to add (singular): ";
    string name;
-   getline(ws, name);
-
+   getline(cin >> ws, name);
+   
    for (int i = 0; i < name.length(); i++) {
        name[i] = toupper(name[i]);
    }
