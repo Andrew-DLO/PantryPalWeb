@@ -62,3 +62,43 @@ TEST(IngredientTests, TimeParsing) {
     EXPECT_EQ(parsedDate.tm_mday, 15);
     EXPECT_EQ(parsedDate.tm_year, 124);  // Years since 1900 (2024 - 1900)
 }
+
+TEST(IngredientTests, Display) {
+    string name = "Milk";
+    int quantity = 2;
+    string expirationInput = "02/25/2026";
+    tm expirationDate = Ingredient::userTimeInput(expirationInput);
+
+    Ingredient ingredient(name, quantity, expirationDate);
+
+    testing::internal::CaptureStdout();
+    ingredient.display();
+    string output = testing::internal::GetCapturedStdout();
+
+    string expectedOutput = "Ingredient: Milk\n"
+                            "Quantity: 2\n"
+                            "Expiration Date: 2026-02-25\n"
+                            "Expired: No\n";
+
+    EXPECT_TRUE(output.find("Ingredient: Milk") != string::npos);
+    EXPECT_TRUE(output.find("Quantity: 2") != string::npos);
+    EXPECT_TRUE(output.find("Expiration Date: 2026-02-25") != string::npos);
+    EXPECT_TRUE(output.find("Expired: No") != string::npos);
+}
+
+TEST(IngredientTests, ExpiringSoonFunction) {
+    string name = "Cheese";
+    int quantity = 1;
+    string soonToExpireDateStr = "03/20/2025"; // Assuming today is 03/13/2025 (within a week)
+    tm soonToExpireDate = Ingredient::userTimeInput(soonToExpireDateStr);
+
+    Ingredient soonExpiringIngredient(name, quantity, soonToExpireDate);
+
+    string futureDateStr = "04/10/2027";
+    tm futureDate = Ingredient::userTimeInput(futureDateStr);
+
+    Ingredient notExpiringSoonIngredient(name, quantity, futureDate);
+
+    EXPECT_TRUE(soonExpiringIngredient.ExpiringSoon()); // Should be expiring soon
+    EXPECT_FALSE(notExpiringSoonIngredient.ExpiringSoon()); // Should NOT be expiring soon
+}
