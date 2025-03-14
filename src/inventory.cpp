@@ -361,14 +361,45 @@ void Inventory::loadFromFile(const string& filename) {
     inventory.clear();  // Clear current inventory before loading
 
     for (int i = 0; i < numIngredients; i++) {
-        string name, expirationStr;
-        double quantity;
-        inFile >> name >> quantity;
-        inFile.ignore();
-        getline(inFile, expirationStr);
+        string line;
+        if (!getline(inFile, line)) {
+            cerr << "Error reading ingredient line.\n";
+            continue;
+        }
 
+        istringstream iss(line);
+        vector<string> words;
+        string word;
+        
+        while (iss >> word) {
+            words.push_back(word);
+        }
+
+        if (words.size() < 3) {
+            cerr << "Invalid ingredient format in inventory file.\n";
+            continue;
+        }
+
+        string expirationStr = words[words.size() - 1];
+        double quantity;
+
+        try {
+            quantity = stod(words[words.size() - 2]);
+        } catch (exception& e) {
+            cerr << "Error converting quantity for ingredient.\n";
+            continue;
+        }
+
+        words.pop_back();  // Remove expiration date
+        words.pop_back();  // Remove quantity
+        string name = "";
+        for (const string& w : words) {
+            if (!name.empty()) name += " ";
+            name += w;
+        }
 
         tm expirationDate = Ingredient::userTimeInput(expirationStr);
+
         inventory.push_back(Ingredient(name, quantity, expirationDate));
     }
 
