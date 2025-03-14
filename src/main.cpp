@@ -8,35 +8,35 @@ using namespace std;
 
 #ifndef TESTING  // Exclude stub functions during testing
 namespace inventory {
-   void run(Inventory* inv) {
+   void run(Inventory* inventory) {
        // std::cout << "Inventory screen stub function.\n";
-       inv->run();
+       inventory->run();
    }
 }
 
 namespace recipe {
-   void run(Inventory* inv, RecipeScreen* recipeScreen, GroceryList* gl) {
-       recipeScreen->run(*inv, *gl);
+   void run(Inventory* inventory, RecipeScreen* recipeScreen, GroceryList* groceryList) {
+       recipeScreen->run(*inventory, *groceryList);
    }
 }
 
 namespace groceryList {
-   void run(Inventory* inv, GroceryList* gl) {
+   void run(Inventory* inventory, GroceryList* groceryList) {
        //std::cout << "Grocery List stub function.\n";
-       gl->run();
+       groceryList->run();
    }
 }
 #endif
 
 #ifndef TESTING  // Exclude main() during testing
 int main() {
-   Inventory inv;
-   RecipeScreen recipeScreen(inv);
-   GroceryList gl(&inv);
+   Inventory inventory;
+   RecipeScreen recipeScreen(inventory);
+   GroceryList groceryList(&inventory);
 
-   inv.loadFromFile("inventoryList.txt");
+   inventory.loadFromFile("inventoryList.txt");
    recipeScreen.loadFromFile("recipeList.txt");
-   gl.loadFromFile("groceryList.txt");
+   groceryList.loadFromFile("groceryList.txt");
 
    cout << "\n===== Welcome to Pantry Pal! =====" << endl;
    cout << "This program is meant to help:" << endl;
@@ -44,6 +44,6 @@ int main() {
    cout << "- Assist with recipe preparation by creating, editing, and checking current inventory," << endl;
    cout << "- Simplify grocery shopping for items needed to make recipes" << endl;
    cout << "\nPlease select from the following options:\n";
-   return mainMenu(&inv, &recipeScreen, &gl);
+   return mainMenu(&inventory, &recipeScreen, &groceryList);
 }
 #endif  // TESTING

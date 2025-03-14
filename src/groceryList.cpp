@@ -8,11 +8,11 @@
 
 bool GroceryList::checkExist(const string& name) const { //DONE
    string name2 = name;
-   for (int i = 0; i < name2.length(); i++) {
+   for (long unsigned int i = 0; i < name2.length(); i++) {
        name2[i] = toupper(name2[i]);
    }
   
-   for (int i = 0; i < groceryItems.size(); i++) {
+   for (long unsigned int i = 0; i < groceryItems.size(); i++) {
        if (groceryItems[i].getName() == name2) {
            return true;
        }
@@ -30,9 +30,9 @@ bool GroceryList::isValidQuantity(const double& quantity) const { //DONE
 void GroceryList::addIngredient() {
    cout << "Enter the name of the ingredient you would like to add (singular): ";
    string name;
-   cin >> name;
+   getline(cin >> ws, name);
 
-   for (int i = 0; i < name.length(); i++) {
+   for (long unsigned int i = 0; i < name.length(); i++) {
        name[i] = toupper(name[i]);
    }
   
@@ -90,7 +90,7 @@ void GroceryList::deleteIngredient() {
    cin >> name;
 
 
-   for (int i = 0; i < name.length(); i++) {
+   for (long unsigned int i = 0; i < name.length(); i++) {
        name[i] = toupper(name[i]);
    }
    // Loop through inventory and delete the ingredient by name
@@ -110,10 +110,10 @@ void GroceryList::deleteIngredient() {
 
 void GroceryList::deleteIngredient(const string& name) {
    string name2 = name;
-   for (int i = 0; i  < name2.length(); i++) {
+   for (long unsigned int i = 0; i  < name2.length(); i++) {
        name2[i] = toupper(name2[i]);
    }
-   for (int i = 0; i < groceryItems.size(); i++) {
+   for (long unsigned int i = 0; i < groceryItems.size(); i++) {
        if (groceryItems[i].getName() == name2) {
            groceryItems.erase(groceryItems.begin() + i);
            cout << name2 << " has been deleted from the grocery list." << endl;
@@ -130,10 +130,10 @@ void GroceryList::editIngredient() {
    cout << "Enter the name of the ingredient you would like to edit: ";
    string name;
    cin >> name;
-   for (int i = 0; i < name.length(); i++) {
+   for (long unsigned int i = 0; i < name.length(); i++) {
        name[i] = toupper(name[i]);
    }
-   for (int i = 0; i < groceryItems.size(); i++) {
+   for (long unsigned int i = 0; i < groceryItems.size(); i++) {
        if (groceryItems[i].getName() == name) {
            cout << "Ingredient found." << endl;
            cout << "Current Ingredient Information (Name, Quantity): " << groceryItems[i].getName() << ", " << groceryItems[i].getQuantity() << endl;
@@ -155,7 +155,7 @@ void GroceryList::editIngredient() {
                cout << "Enter the new name: ";
                string newName;
                cin >> newName;
-               for (int j = 0; j < newName.length(); j++) {
+               for (long unsigned int j = 0; j < newName.length(); j++) {
                    newName[j] = toupper(newName[j]);
                }
                groceryItems[i].setName(newName);
@@ -248,16 +248,16 @@ void GroceryList::purchaseIngredient() {
        return;
    }
 
-   for (int i = 0; i < name.length(); i++) {
+   for (long unsigned int i = 0; i < name.length(); i++) {
        name[i] = toupper(name[i]);
    }
   
-   for (int i = 0; i < groceryItems.size(); i++) {
+   for (long unsigned int i = 0; i < groceryItems.size(); i++) {
        if (groceryItems[i].getName() == name) {
            cout << "Purchasing " << name << "..." << endl;
            inventory->addIngredient(name, groceryItems[i].getQuantity());
            deleteIngredient(name);
-           cout << name << " has been purchases and added to the inventory." << endl;
+           cout << name << " has been purchased and added to the inventory." << endl;
            return;
        }
    }
@@ -271,7 +271,7 @@ void GroceryList::purchaseAll() {
    }
    cout << "Purchasing all ingredients..." << endl;
 
-   for (int i = 0; i < groceryItems.size(); i++) {
+   for (long unsigned int i = 0; i < groceryItems.size(); i++) {
        inventory->addIngredient(groceryItems[i].getName(), groceryItems[i].getQuantity());
    } 
 
