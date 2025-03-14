@@ -303,13 +303,43 @@ void GroceryList::loadFromFile(const string& filename) {
        return;
    }
 
-   groceryItems.clear(); // Prevent duplicates by clearing the list first
-   string name;
-   double quantity;
+   groceryItems.clear();
+    string line;
 
-   while (inFile >> name >> quantity) {
-       groceryItems.push_back(Ingredient(name, quantity));
-   }
+    while (getline(inFile, line)) {
+        if (line.empty()) continue;
+
+        istringstream iss(line);
+        vector<string> words;
+        string word;
+
+        while (iss >> word) {
+            words.push_back(word);
+        }
+
+        if (words.size() < 2) {
+            cerr << "Invalid grocery list format: " << line << endl;
+            continue;
+        }
+
+        double quantity;
+        try {
+            quantity = stod(words.back());
+        } catch (exception& e) {
+            cerr << "Error converting quantity for item: " << line << endl;
+            continue;
+        }
+
+        // Reconstruct multi-word ingredient name (excluding last word)
+        words.pop_back();
+        string name = "";
+        for (const string& w : words) {
+            if (!name.empty()) name += " ";
+            name += w;
+        }
+
+        groceryItems.push_back(Ingredient(name, quantity));
+    }
 
    inFile.close();
    cout << "Grocery list successfully loaded from " << filename << endl;

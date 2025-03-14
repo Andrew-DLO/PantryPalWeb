@@ -193,17 +193,11 @@ void RecipeScreen::loadFromFile(const string& filename) {
                 break;
             }
 
-            // Split the line into words
             istringstream iss(line);
             vector<string> words;
             string word;
             while (iss >> word) {
                 words.push_back(word);
-            }
-
-            if (words.size() < 2) {
-                cerr << "Invalid ingredient format in recipe: " << name << endl;
-                continue;
             }
 
             // Extract the last word as quantity
@@ -215,7 +209,6 @@ void RecipeScreen::loadFromFile(const string& filename) {
                 continue;
             }
 
-            // Reconstruct the ingredient name
             words.pop_back();
             string ingName = "";
             for (const string& w : words) {
