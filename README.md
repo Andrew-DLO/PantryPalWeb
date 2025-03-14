@@ -156,6 +156,11 @@ We applied the Open-Closed Principle (O) in  our inventory list screen. This new
 <img src="diagrams/grocerylist%20UserInputs.png" alt="GroceryList" width="500">
 
 ---
+### User Inputs for Cook Function:
+<img src="diagrams/cookfunction1.png" alt="GroceryList" width="500">
+<img src="diagrams/cookfunction2.png" alt="GroceryList" width="500">
+<img src="diagrams/cookfunction3.png" alt="GroceryList" width="500">
+
 
 ### Installation Instructions
 1) Clone Repository into VSCode
