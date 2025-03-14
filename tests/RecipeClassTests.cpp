@@ -17,6 +17,7 @@ protected:
         inventory.addIngredient(Ingredient("SUGAR", 5, Ingredient::userTimeInput("03/10/2025")));
         inventory.addIngredient(Ingredient("FLOUR", 2, Ingredient::userTimeInput("03/15/2025")));
         inventory.addIngredient(Ingredient("EGGS", 12, Ingredient::userTimeInput("03/20/2025")));
+        inventory.addIngredient(Ingredient("YOGURT", 1, Ingredient::userTimeInput("03/20/2055")));
     }
     
     void TearDown() override {
@@ -201,4 +202,14 @@ TEST_F(RecipeTest, DisplayExpiringItems) {
     string output = testing::internal::GetCapturedStdout();
 
     EXPECT_TRUE(output.find("YOGURT") != string::npos);
+}
+
+// **displayExpiringItems with no expiring items**
+TEST_F(RecipeTest, DisplayNonExpiringItems) {
+    recipe.addIngredientToRecipe(Ingredient("FLOUR", 4));
+    testing::internal::CaptureStdout();
+    recipe.displayExpiringItems(inventory);
+    string output = testing::internal::GetCapturedStdout();
+
+    EXPECT_TRUE(output.find("No ingredients are expiring ") != string::npos);
 }
