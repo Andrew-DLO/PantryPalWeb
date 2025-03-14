@@ -36,7 +36,7 @@ bool Inventory::isValidDate(const string& date) const { //DONE
        return false;
    }
 
-   for (int i = 0; i < date.length(); i++) {
+   for (long unsigned int i = 0; i < date.length(); i++) {
        if (i == 2 || i == 5) {
            if (date[i] != '/') {
                return false;
@@ -79,7 +79,7 @@ bool Inventory::isValidQuantity(const double& quantity) const { //DONE
 }
 
 bool Inventory::checkExist(const string& name) const { //DONE
-   for (int i = 0; i < inventory.size(); i++) {
+    for (long unsigned int i = 0; i < inventory.size(); i++) {
        if (inventory[i].getName() == name) {
            return true;
        }
@@ -91,8 +91,8 @@ void Inventory::addIngredient() {//DONE
    cout << "Enter the name of the ingredient you would like to add (singular): ";
    string name;
    getline(cin >> ws, name);
-   
-   for (int i = 0; i < name.length(); i++) {
+
+   for (long unsigned int i = 0; i < name.length(); i++) {
        name[i] = toupper(name[i]);
    }
   
@@ -131,364 +131,365 @@ void Inventory::addIngredient() {//DONE
 }
 
 void Inventory::addIngredient(const string& name, const double& quantity) {
-   if (checkExist(name)) {
-       cout << "Ingredient (" << name << ") already exists in inventory - Updating quantity instead..." << endl;
-       for (int i = 0; i < inventory.size(); i++) {
-           if (inventory[i].getName() == name) {
-               inventory[i].setQuantity(inventory[i].getQuantity() + quantity);
-               break;
-           }
-       }
-   }
-   else {
-       cout << "Ingredient (" << name << ") does not exist in inventory - Adding ingredient..." << endl;
-   }
+    
+    string expirationInput;
+    while (true) {
+        cout << "Enter the expiration date of " << name << " (mm/dd/yyyy): ";
+        getline(cin >> ws, expirationInput);
+        if (!isValidDate(expirationInput)) {
+            cout << "Invalid date. Please try again." << endl;
+        }
+        else {
+            break;
+        }
+    }
 
-   string expirationInput;
-   while (true) {
-       cout << "Enter the expiration date of the ingredient (mm/dd/yyyy): ";
-       getline(cin, expirationInput);
-       if (!isValidDate(expirationInput)) {
-           cout << "Invalid date. Please try again." << endl;
-       }
-       else {
-           break;
-       }
-   }
-  
-   tm expDate = Ingredient::userTimeInput(expirationInput);
-
-   inventory.push_back(Ingredient(name, quantity, expDate));
-   cout << "Ingredient (" << name << ") added to inventory." << endl;
+    tm expDate = Ingredient::userTimeInput(expirationInput);
+    
+    if (checkExist(name)) {
+        cout << "Ingredient (" << name << ") already exists in inventory - Updating quantity instead..." << endl;
+        for (long unsigned int i = 0; i < inventory.size(); i++) {
+            if (inventory[i].getName() == name) {
+                inventory[i].setQuantity(inventory[i].getQuantity() + quantity);
+                inventory[i].setexpirationDate(expDate);
+                break;
+            }
+        }
+    }
+    else {
+        cout << "Ingredient (" << name << ") does not exist in inventory - Adding ingredient..." << endl;
+        inventory.push_back(Ingredient(name, quantity, expDate));
+    }
+    
+    cout << "Ingredient (" << name << ") added to inventory." << endl;
 }
 
 void Inventory::updateIngredient() { //DONE
-   cout << "What is the name of the ingredient you would like to update? ";
-   string name;
-   cin >> name;
+    cout << "What is the name of the ingredient you would like to update? ";
+    string name;
+    cin >> name;
 
-   for (int i = 0; i < name.length(); i++) {
-       name[i] = toupper(name[i]);
-   }
+    for (long unsigned int i = 0; i < name.length(); i++) {
+        name[i] = toupper(name[i]);
+    }
 
-   for (int i = 0; i < inventory.size(); i++) {
-       if (inventory[i].getName() == name) {
-           cout << "Ingredient found." << endl;
-          
-           cout << "Current Ingredient Information (Name, Quantity, and Expiration Date): " << inventory[i].getName() << ", " << inventory[i].getQuantity() << ", " << put_time(&inventory[i].getexpirationDate(), "%Y-%m-%d") << endl;
-          
-           char choice;
-          
-           // Update Name
-           while (true) {
-               cout << "Would you like to update Name? (Y/N): ";
-               cin >> choice;
-               choice = toupper(choice);
-               if (choice == 'Y' || choice == 'N') {
-                   break;
-               } else {
-                   cout << "Invalid input. Please enter 'Y' or 'N'." << endl;
-               }
-           }
-           if (choice == 'Y') {
-               cout << "Enter the new name: ";
-               string newName;
-               cin >> newName;
-               for (int j = 0; j < newName.length(); j++) {
-                   newName[j] = toupper(newName[j]);
-               }
-               inventory[i].setName(newName);
-               cout << "Name updated." << endl;
-           }
+    for (long unsigned int i = 0; i < inventory.size(); i++) {
+            if (inventory[i].getName() == name) {
+                cout << "Ingredient found." << endl;
+                
+                cout << "Current Ingredient Information (Name, Quantity, and Expiration Date): " << inventory[i].getName() << ", " << inventory[i].getQuantity() << ", " << put_time(&inventory[i].getexpirationDate(), "%Y-%m-%d") << endl;
+                
+                char choice;
+                
+                // Update Name
+                while (true) {
+                    cout << "Would you like to update Name? (Y/N): ";
+                    cin >> choice;
+                    choice = toupper(choice);
+                    if (choice == 'Y' || choice == 'N') {
+                        break;
+                    } else {
+                        cout << "Invalid input. Please enter 'Y' or 'N'." << endl;
+                    }
+                }
+                if (choice == 'Y') {
+                    cout << "Enter the new name: ";
+                    string newName;
+                    cin >> newName;
+                    for (long unsigned int j = 0; j < newName.length(); j++) {
+                        newName[j] = toupper(newName[j]);
+                    }
+                    inventory[i].setName(newName);
+                    cout << "Name updated." << endl;
+                }
 
-           choice = 'Y';
-           // Update Quantity
-           while (true) {
-               cout << "Would you like to update Quantity? (Y/N): ";
-               cin >> choice;
-               choice = toupper(choice);
-               if (choice == 'Y' || choice == 'N') {
-                   break;
-               } else {
-                   cout << "Invalid input. Please enter 'Y' or 'N'." << endl;
-               }
-           }
-           if (choice == 'Y') {
-               double quantity;
-               while (true) {
-                   cout << "Enter the new quantity: ";
-                   cin >> quantity;
-                   if (cin.fail() || !isValidQuantity(quantity)) {
-                       cin.clear(); // clear the error state
-                       cin.ignore(numeric_limits<streamsize>::max(), '\n'); // discard invalid input
-                       cout << "Invalid input. Please enter a positive number greater than 0." << endl;
-                   } else {
-                       break;
-                   }
-               }
-               inventory[i].setQuantity(quantity);
-               cout << "Quantity updated." << endl;
-           }
+                choice = 'Y';
+                // Update Quantity
+                while (true) {
+                    cout << "Would you like to update Quantity? (Y/N): ";
+                    cin >> choice;
+                    choice = toupper(choice);
+                    if (choice == 'Y' || choice == 'N') {
+                        break;
+                    } else {
+                        cout << "Invalid input. Please enter 'Y' or 'N'." << endl;
+                    }
+                }
+                if (choice == 'Y') {
+                    double quantity;
+                    while (true) {
+                        cout << "Enter the new quantity: ";
+                        cin >> quantity;
+                        if (cin.fail() || !isValidQuantity(quantity)) {
+                            cin.clear(); // clear the error state
+                            cin.ignore(numeric_limits<streamsize>::max(), '\n'); // discard invalid input
+                            cout << "Invalid input. Please enter a positive number greater than 0." << endl;
+                        } else {
+                            break;
+                        }
+                    }
+                    inventory[i].setQuantity(quantity);
+                    cout << "Quantity updated." << endl;
+                }
 
-           choice = 'Y';
-           // Update Expiration Date
-           while (true) {
-               cout << "Would you like to update Expiration Date? (Y/N): ";
-               cin >> choice;
-               choice = toupper(choice);
-               if (choice == 'Y' || choice == 'N') {
-                   break;
-               } else {
-                   cout << "Invalid input. Please enter 'Y' or 'N'." << endl;
-               }
-           }
-           if (choice == 'Y') {
-               string expirationInput;
-               do {
-                   cout << "Enter the new expiration date (mm/dd/yyyy): ";
-                   cin >> expirationInput;
-                   if (!isValidDate(expirationInput)) {
-                       cout << "Invalid date. Please try again." << endl;
-                   }
-               } while (!isValidDate(expirationInput));
-               tm expDate = Ingredient::userTimeInput(expirationInput);
-               inventory[i].setexpirationDate(expDate);
-               cout << "Expiration date updated." << endl;
-           }
-           cout << "New Ingredient Information (Name, Quantity, and Expiration Date): " << inventory[i].getName() << ", " << inventory[i].getQuantity() << ", " << put_time(&inventory[i].getexpirationDate(), "%Y-%m-%d") << endl;
-           return;
-       }
-   }
-   cout << "Ingredient not found." << endl;
+                choice = 'Y';
+                // Update Expiration Date
+                while (true) {
+                    cout << "Would you like to update Expiration Date? (Y/N): ";
+                    cin >> choice;
+                    choice = toupper(choice);
+                    if (choice == 'Y' || choice == 'N') {
+                        break;
+                    } else {
+                        cout << "Invalid input. Please enter 'Y' or 'N'." << endl;
+                    }
+                }
+                if (choice == 'Y') {
+                    string expirationInput;
+                    do {
+                        cout << "Enter the new expiration date (mm/dd/yyyy): ";
+                        cin >> expirationInput;
+                        if (!isValidDate(expirationInput)) {
+                            cout << "Invalid date. Please try again." << endl;
+                        }
+                    } while (!isValidDate(expirationInput));
+                    tm expDate = Ingredient::userTimeInput(expirationInput);
+                    inventory[i].setexpirationDate(expDate);
+                    cout << "Expiration date updated." << endl;
+                }
+                cout << "New Ingredient Information (Name, Quantity, and Expiration Date): " << inventory[i].getName() << ", " << inventory[i].getQuantity() << ", " << put_time(&inventory[i].getexpirationDate(), "%Y-%m-%d") << endl;
+                return;
+            }
+        }
+    cout << "Ingredient not found." << endl;
 }
 
 void Inventory::deleteIngredient() {
-   if (inventory.size() == 0) {
-       cout << "Inventory is empty, cannot delete any ingredients." << endl;
-       return;
-   }
+    if (inventory.size() == 0) {
+        cout << "Inventory is empty, cannot delete any ingredients." << endl;
+        return;
+    }
 
-   cout << "Enter the name of the ingredient to delete: ";
-   string name;
-   cin >> name;
+    cout << "Enter the name of the ingredient to delete: ";
+    string name;
+    cin >> name;
 
-   for (int i = 0; i < name.length(); i++) {
-       name[i] = toupper(name[i]);
-   }
+    for (long unsigned int i = 0; i < name.length(); i++) {
+        name[i] = toupper(name[i]);
+    }
 
-   // Loop through inventory and delete the ingredient by name
-   for (auto it = inventory.begin(); it != inventory.end(); ++it) {
-       if (it->getName() == name) {
-           inventory.erase(it);
-           cout << "Ingredient '" << name << "' deleted successfully." << endl;
-           return;
-       }
-   }
-   cout << "Ingredient '" << name << "' not found." << endl;
+    // Loop through inventory and delete the ingredient by name
+    for (auto it = inventory.begin(); it != inventory.end(); ++it) {
+        if (it->getName() == name) {
+            inventory.erase(it);
+            cout << "Ingredient '" << name << "' deleted successfully." << endl;
+            return;
+        }
+    }
+    cout << "Ingredient '" << name << "' not found." << endl;
 }
 
 void Inventory::displayMenu() { //DONE
-   cout << "Please select an option: " << endl;
-   cout << "1. Add Ingredient" << endl;
-   cout << "2. Update Ingredient" << endl;
-   cout << "3. Delete Ingredient" << endl;
-   cout << "4. Display Inventory" << endl;
-   cout << "5. View Grocery List" << endl;
-   cout << "6. Return to Main Menu" << endl;
-   cout << endl;
-   // cout << "Enter your choice: ";
+    cout << "Please select an option: " << endl;
+    cout << "1. Add Ingredient" << endl;
+    cout << "2. Update Ingredient" << endl;
+    cout << "3. Delete Ingredient" << endl;
+    cout << "4. Display Inventory" << endl;
+    cout << "5. View Grocery List" << endl;
+    cout << "6. Return to Main Menu" << endl;
+    cout << endl;
 }
 
 void Inventory::displayInventory() { //DONE
-   if (inventory.empty()) {
-       cout << "Inventory is empty." << endl;
-       return;
-   }
+    if (inventory.empty()) {
+        cout << "Inventory is empty." << endl;
+        return;
+    }
 
-   //screen header
-   cout << "----------------------------------------------" << endl;
-   cout << "--                                          --" << endl;
-   cout << "--                 INVENTORY                --" << endl;
-   cout << "--                                          --" << endl;
-   cout << "----------------------------------------------" << endl;
+    //screen header
+    cout << "----------------------------------------------" << endl;
+    cout << "--                                          --" << endl;
+    cout << "--                 INVENTORY                --" << endl;
+    cout << "--                                          --" << endl;
+    cout << "----------------------------------------------" << endl;
 
 
-   cout << "Current Inventory: " << endl;
-   cout << "----------------------------------------------" << endl;
-   cout << "| " << setw(12) << left << "Ingredient" << " | " << setw(8) << left << "Quantity" << " | " << setw(15) << left << "Expiration Date"  << "  | " << endl;
-   cout << "|--------------|----------|------------------|" << endl;
-  
-   for (int i = 0; i < inventory.size(); i++) {
-       cout << "| " << setw(12) << left << inventory[i].getName() << " | " << setw(8) << left << inventory[i].getQuantity() << " | " << put_time(&inventory[i].getexpirationDate(), "%Y-%m-%d") << "       | " << endl;
-   }
-   cout << "----------------------------------------------" << endl;
-   cout << endl;
+    cout << "Current Inventory: " << endl;
+    cout << "----------------------------------------------" << endl;
+    cout << "| " << setw(12) << left << "Ingredient" << " | " << setw(8) << left << "Quantity" << " | " << setw(15) << left << "Expiration Date"  << "  | " << endl;
+    cout << "|--------------|----------|------------------|" << endl;
+    
+    for (long unsigned int i = 0; i < inventory.size(); i++) {
+        cout << "| " << setw(12) << left << inventory[i].getName() << " | " << setw(8) << left << inventory[i].getQuantity() << " | " << put_time(&inventory[i].getexpirationDate(), "%Y-%m-%d") << "       | " << endl;
+    }
+    cout << "----------------------------------------------" << endl;
+    cout << endl;
 }
 
 void Inventory::saveToFile(const string& filename) const {
-   ofstream outFile(filename);
+    ofstream outFile(filename);
 
-   if (!outFile) {
-       cerr << "Error opening file for saving inventory.\n";
-       return;
-   }
+    if (!outFile) {
+        cerr << "Error opening file for saving inventory.\n";
+        return;
+    }
 
-   outFile << inventory.size() << "\n";  // Save number of ingredients
+    outFile << inventory.size() << "\n";  // Save number of ingredients
 
-   for (const Ingredient& ingredient : inventory) {
-       outFile << ingredient.getName() << " "
-               << ingredient.getQuantity() << " "
-               << put_time(&ingredient.getexpirationDate(), "%m/%d/%Y") << "\n";
-   }
+    for (const Ingredient& ingredient : inventory) {
+        outFile << ingredient.getName() << " "
+                << ingredient.getQuantity() << " "
+                << put_time(&ingredient.getexpirationDate(), "%m/%d/%Y") << "\n";
+    }
 
-   outFile.close();
-   cout << "Inventory successfully saved to " << filename << endl;
+    outFile.close();
+    cout << "Inventory successfully saved to " << filename << endl;
 }
 
 void Inventory::loadFromFile(const string& filename) {
-   ifstream inFile(filename);
+    ifstream inFile(filename);
 
-   if (!inFile) {
-       cerr << "Error opening file for loading inventory.\n";
-       return;
-   }
+    if (!inFile) {
+        cerr << "Error opening file for loading inventory.\n";
+        return;
+    }
 
-   int numIngredients;
-   inFile >> numIngredients;
-   inFile.ignore();
+    int numIngredients;
+    inFile >> numIngredients;
+    inFile.ignore();
 
-   inventory.clear();  // Clear current inventory before loading
+    inventory.clear();  // Clear current inventory before loading
 
-   for (int i = 0; i < numIngredients; i++) {
-       string name, expirationStr;
-       double quantity;
-       inFile >> name >> quantity;
-       inFile.ignore();
-       getline(inFile, expirationStr);
+    for (int i = 0; i < numIngredients; i++) {
+        string name, expirationStr;
+        double quantity;
+        inFile >> name >> quantity;
+        inFile.ignore();
+        getline(inFile, expirationStr);
 
 
-       tm expirationDate = Ingredient::userTimeInput(expirationStr);
-       inventory.push_back(Ingredient(name, quantity, expirationDate));
-   }
+        tm expirationDate = Ingredient::userTimeInput(expirationStr);
+        inventory.push_back(Ingredient(name, quantity, expirationDate));
+    }
 
-   inFile.close();
-   cout << "Inventory successfully loaded from " << filename << endl;
+    inFile.close();
+    cout << "Inventory successfully loaded from " << filename << endl;
 }
 
 void Inventory::updateIngredientQuantity(const string& name, double quantityChange) {
-   for (auto& ingredient : inventory) {
-       if (ingredient.getName() == name) {
-           ingredient.setQuantity(ingredient.getQuantity() + quantityChange);
-           if (ingredient.getQuantity() < 0) {
-               ingredient.setQuantity(0);
-           }
-           return;
-       }
-   }
+    for (auto& ingredient : inventory) {
+        if (ingredient.getName() == name) {
+            ingredient.setQuantity(ingredient.getQuantity() + quantityChange);
+            if (ingredient.getQuantity() < 0) {
+                ingredient.setQuantity(0);
+            }
+            return;
+        }
+    }
 }
 
 void Inventory::run() { //DONE
-   int choice = 0;
-   cout << "===== Inventory Screen =====" << endl;
-   cout << endl;
-   displayInventory();
-   cout << endl;
-   displayMenu();
-  
-   while (true) {
-       cout << "Enter your choice: ";
-       cin >> choice;
+    int choice = 0;
+    cout << "===== Inventory Screen =====" << endl;
+    cout << endl;
+    displayInventory();
+    cout << endl;
+    displayMenu();
+    
+    while (true) {
+        cout << "Enter your choice: ";
+        cin >> choice;
 
-       if (cin.fail() || choice < 1 || choice > 6) {
-           cin.clear(); // clear the error state
-           cin.ignore(numeric_limits<streamsize>::max(), '\n'); // discard invalid input
-           cout << "Invalid choice. Please enter a number between 1 and 6." << endl;
-           continue;
-       }
+        if (cin.fail() || choice < 1 || choice > 6) {
+            cin.clear(); // clear the error state
+            cin.ignore(numeric_limits<streamsize>::max(), '\n'); // discard invalid input
+            cout << "Invalid choice. Please enter a number between 1 and 6." << endl;
+            continue;
+        }
 
-       switch (choice) {
-           case 1:
-               cout << "Adding ingredient..." << endl;
-               cout << endl;
-               addIngredient();
-               while (true) {
-                   cout << "Would you like to add another ingredient? (Y/N): ";
-                   string option = "Y";
-                   cin.ignore();
-                   getline(cin, option);
-                   if (cin.fail() || toupper(option[0]) != 'Y') {
-                       break; // Exit the function if the input is not 'Y'
-                   } else {
-                       addIngredient();
-                   }
-               }
-               cout << endl;
-               displayMenu();
-               continue;
-           case 2:
-               cout << "Updating ingredient..." << endl;
-               cout << endl;
-               updateIngredient();
-               while (true) {
-                   cout << "Would you like to update another ingredient in the inventory? (Y/N): ";
-                   string option = "Y";
-                   cin.ignore();
-                   getline(cin, option);
-                   if (cin.fail() || toupper(option[0]) != 'Y') {
-                       break; // Exit the function if the input is not 'Y'
-                   }
-                   else {
-                       updateIngredient();
-                   }
-               }
-               cout << endl;
-               displayMenu();
-               continue;
-           case 3:
-               cout << "Deleting ingredient..." << endl;
-               cout << endl;
-               deleteIngredient();
-               while (true) {
-                   cout << "Would you like to delete another ingredient in the inventory? (Y/N): ";
-                   string option = "Y";
-                   cin.ignore();
-                   getline(cin, option);
-                   if (cin.fail() || toupper(option[0]) != 'Y') {
-                       break; // Exit the function if the input is not 'Y'
-                   } else {
-                       deleteIngredient();
-                   }
-               }
-               cout << endl;
-               displayMenu();
-               continue;
-           case 4:
-               cout << "Displaying inventory..." << endl;
-               cout << endl;
-               displayInventory();
-               displayMenu();
-               continue;
-           case 5:
-               cout << "Viewing Grocery list..." << endl;
-               return;
-               // gl->run(); // change once grocery list is implemented, currently just returns to main menu screen
-           case 6:
-               cout << "Returning to Main Menu..." << endl;
-               return;
-       }
-   }
+        switch (choice) {
+            case 1:
+                cout << "Adding ingredient..." << endl;
+                cout << endl;
+                addIngredient();
+                while (true) {
+                    cout << "Would you like to add another ingredient? (Y/N): ";
+                    string option = "Y";
+                    cin.ignore();
+                    getline(cin, option);
+                    if (cin.fail() || toupper(option[0]) != 'Y') {
+                        break; // Exit the function if the input is not 'Y'
+                    } else {
+                        addIngredient();
+                    }
+                }
+                cout << endl;
+                displayMenu();
+                continue;
+            case 2:
+                cout << "Updating ingredient..." << endl;
+                cout << endl;
+                updateIngredient();
+                while (true) {
+                    cout << "Would you like to update another ingredient in the inventory? (Y/N): ";
+                    string option = "Y";
+                    cin.ignore();
+                    getline(cin, option);
+                    if (cin.fail() || toupper(option[0]) != 'Y') {
+                        break; // Exit the function if the input is not 'Y'
+                    }
+                    else {
+                        updateIngredient();
+                    }
+                }
+                cout << endl;
+                displayMenu();
+                continue;
+            case 3:
+                cout << "Deleting ingredient..." << endl;
+                cout << endl;
+                deleteIngredient();
+                while (true) {
+                    cout << "Would you like to delete another ingredient in the inventory? (Y/N): ";
+                    string option = "Y";
+                    cin.ignore();
+                    getline(cin, option);
+                    if (cin.fail() || toupper(option[0]) != 'Y') {
+                        break; // Exit the function if the input is not 'Y'
+                    } else {
+                        deleteIngredient();
+                    }
+                }
+                cout << endl;
+                displayMenu();
+                continue;
+            case 4:
+                cout << "Displaying inventory..." << endl;
+                cout << endl;
+                displayInventory();
+                displayMenu();
+                continue;
+            case 5:
+                cout << "Viewing Grocery list..." << endl;
+                return;
+                // gl->run(); // change once grocery list is implemented, currently just returns to main menu screen
+            case 6:
+                cout << "Returning to Main Menu..." << endl;
+                return;
+        }
+    }
 }
 
 Ingredient Inventory::getIngredientFromInventoryList(const string& name) const {
-   string upperName = name;
-   for (char& c : upperName) {
-       c = toupper(c);
-   }
+    string upperName = name;
+    for (char& c : upperName) {
+        c = toupper(c);
+    }
 
-   for (int i = 0; i < inventory.size(); i++) {
-       if (inventory[i].getName() == upperName) {
-           return inventory[i];
-       }
-   }
-   return Ingredient();
+    for (long unsigned int i = 0; i < inventory.size(); i++) {
+        if (inventory[i].getName() == upperName) {
+            return inventory[i];
+        }
+    }
+    return Ingredient();
 }
