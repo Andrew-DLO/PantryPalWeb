@@ -30,7 +30,7 @@ bool GroceryList::isValidQuantity(const double& quantity) const { //DONE
 void GroceryList::addIngredient() {
    cout << "Enter the name of the ingredient you would like to add (singular): ";
    string name;
-   cin >> name;
+   getline(cin >> ws, name);
 
    for (long unsigned int i = 0; i < name.length(); i++) {
        name[i] = toupper(name[i]);
