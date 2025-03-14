@@ -1,10 +1,16 @@
 #include "../header/recipeScreen.h"
+#include <limits>
 #include <fstream>
 
 void RecipeScreen::addRecipe() {
     cout << "Enter the name of the new recipe: ";
     string name;
     getline(cin >> ws, name);
+
+    if (name.empty()) {
+        cout << "Error: Recipe name cannot be empty." << endl;
+        return;
+    }
 
     for (int i = 0; i < name.length(); i++) {
         name[i] = toupper(name[i]);
@@ -16,6 +22,7 @@ void RecipeScreen::addRecipe() {
             return;
         }
     }
+
     Recipe newRecipe(name);
     recipeList.push_back(newRecipe);
     cout << "Recipe '" << name << "' added successfully." << endl;
@@ -31,6 +38,11 @@ void RecipeScreen::editRecipe() {
     string name;
     getline(cin >> ws, name);
 
+    if (name.empty()) {
+        cout << "Error: Recipe name cannot be empty." << endl;
+        return;
+    }
+
     for (int i = 0; i < name.length(); i++) {
         name[i] = toupper(name[i]);
     }
@@ -41,7 +53,15 @@ void RecipeScreen::editRecipe() {
             cout << "Options:" << endl << "1. Add Ingredient" << endl << "2. Update Ingredient" << endl << "3. Delete Ingredient" << endl << "4. Cancel" << endl;
             cout << "Choose an option: ";
             int choice;
-            cin >> choice;
+            while (cin.fail() || choice < 1 || choice > 4) {
+                cout << "Invalid input. Please enter a number between 1 and 4: ";
+                cin.clear();
+                string discard;
+                getline(cin, discard);
+                cin >> choice;
+            }
+            
+            cin.ignore();
             
             switch (choice) {
                 case 1:
