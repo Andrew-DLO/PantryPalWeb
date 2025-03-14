@@ -213,9 +213,6 @@ void RecipeScreen::cook(Inventory& inventory, GroceryList& groceryList) {
     for (char& c : recipeName) {
         c = toupper(c);
     }
-
-    cout << "DEBUG: Cooking recipe: " << recipeName << endl;
-
     bool recipeFound = false;
     for (auto& recipe : recipeList) {
         if (recipe.getName() == recipeName) {
@@ -228,10 +225,6 @@ void RecipeScreen::cook(Inventory& inventory, GroceryList& groceryList) {
             for (int i = 0; i < recipe.getRecipeSize(); i++) {
                 Ingredient needed = recipe.getIngredientAt(i);
                 Ingredient invIngredient = inventory.getIngredientFromInventoryList(needed.getName());
-
-                cout << "DEBUG: Checking ingredient: " << needed.getName()
-                     << " Required: " << needed.getQuantity()
-                     << " In Inventory: " << (invIngredient.getName().empty() ? 0 : invIngredient.getQuantity()) << endl;
 
                 if (invIngredient.getName().empty()) {
                     cout << "Missing ingredient: " << needed.getName() << endl;
@@ -260,7 +253,6 @@ void RecipeScreen::cook(Inventory& inventory, GroceryList& groceryList) {
             } else {
                 cout << "\nCannot cook " << recipeName << " due to missing/expired ingredients.\n";
                 for (const auto& missing : missingIngredients) {
-                    cout << "DEBUG: Adding missing ingredient to grocery list: " << missing.getName() << " (Need " << missing.getQuantity() << ")\n";
                     groceryList.addIngredient(missing.getName(), missing.getQuantity());
                     cout << "Added to grocery list: " << missing.getName() << " (Need " << missing.getQuantity() << ")\n";
                 }
