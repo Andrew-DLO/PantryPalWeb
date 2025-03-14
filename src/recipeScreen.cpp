@@ -165,17 +165,20 @@ void RecipeScreen::loadFromFile(const string& filename) {
     string name;
     int numIngredients;
 
-    while (getline(inFile, name)) {
-        if (!(inFile >> numIngredients)) {
+    while (getline(inFile, name)) {  // Read recipe name
+        if (!(inFile >> numIngredients)) {  // Read number of ingredients
             cerr << "Error reading number of ingredients for recipe: " << name << endl;
             inFile.clear();
             inFile.ignore(numeric_limits<streamsize>::max(), '\n');
             continue;
         }
-        inFile.ignore();  // Ignore newline after number of ingredients
 
-        // **🚨 Validate numIngredients to prevent huge allocations**
-        if (numIngredients < 0 || numIngredients > 100) { 
+        // ✅ Ensure newline after `numIngredients` is consumed properly
+        string temp;
+        getline(inFile, temp);  // Remove newline after numIngredients
+
+        // ✅ Validate numIngredients
+        if (numIngredients < 0 || numIngredients > 100) {
             cerr << "Invalid number of ingredients (" << numIngredients 
                  << ") for recipe: " << name << ". Skipping recipe." << endl;
             inFile.clear();
@@ -184,7 +187,6 @@ void RecipeScreen::loadFromFile(const string& filename) {
         }
 
         Recipe newRecipe(name);
-        inFile.ignore();
 
         for (int i = 0; i < numIngredients; i++) {
             string line;
@@ -196,11 +198,18 @@ void RecipeScreen::loadFromFile(const string& filename) {
             istringstream iss(line);
             vector<string> words;
             string word;
+
             while (iss >> word) {
                 words.push_back(word);
             }
 
-            // Extract the last word as quantity
+            // ✅ Prevent empty ingredient names from breaking
+            if (words.empty()) {
+                cerr << "Skipping empty ingredient in recipe: " << name << endl;
+                continue;
+            }
+
+            // ✅ Extract last word as quantity
             double ingQuantity;
             try {
                 ingQuantity = stod(words.back());  // Convert last word to number
