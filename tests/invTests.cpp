@@ -38,7 +38,7 @@ class InventoryTest : public ::testing::Test {
 
 TEST_F(InventoryTest, GetExpiringSoon_NoExpiringIngredients) {
     Inventory inventory;
-    inventory.addIngredient(Ingredient("FLOUR", 2, Ingredient::userTimeInput("03/15/2026"))); // Far in the future
+    inventory.addIngredient(Ingredient("FLOUR", 2, Ingredient::userTimeInput("03/20/2026"))); // Far in the future
     inventory.addIngredient(Ingredient("EGGS", 12, Ingredient::userTimeInput("04/01/2026"))); // Far in the future
 
     vector<string> expiringItems = inventory.getExpiringSoon();
@@ -48,7 +48,7 @@ TEST_F(InventoryTest, GetExpiringSoon_NoExpiringIngredients) {
 
 TEST_F(InventoryTest, GetExpiringSoon_SomeExpiringIngredients) {
     Inventory inventory;
-    inventory.addIngredient(Ingredient("MILK", 1, Ingredient::userTimeInput("03/15/2025"))); // Close to expiry
+    inventory.addIngredient(Ingredient("MILK", 1, Ingredient::userTimeInput("03/20/2025"))); // Close to expiry
     inventory.addIngredient(Ingredient("YOGURT", 1, Ingredient::userTimeInput("03/20/2026"))); // Not expiring soon
 
     vector<string> expiringItems = inventory.getExpiringSoon();
